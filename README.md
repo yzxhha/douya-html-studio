@@ -4,6 +4,21 @@
 
 不需要懂 HTML/CSS，把「文字 / 按钮 / 图片 / 卡片 / 形状」拖到画布上，右边改颜色字号圆角阴影，选一个入场动效，点「导出网页」就得到一个可以直接双击打开、也能直接发给别人的 `.html` 文件。
 
+![license](https://img.shields.io/badge/license-MIT-green) ![platform](https://img.shields.io/badge/platform-Windows%20%7C%20Android-blue)
+
+---
+
+## 直接下载（不想自己编译）
+
+| 平台 | 安装包 | 说明 |
+| --- | --- | --- |
+| Windows 10/11 | [豆芽HTML编辑器 v1.0.0 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v1.0.0/douya-html-studio-1.0.0-windows-setup.exe) | 双击 → 选安装位置 → 下一步，自动建桌面快捷方式，带卸载器 |
+| Android 7.0+ | [豆芽HTML编辑器 v1.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v1.0.0/douya-html-studio-1.0.0-android.apk) | 手机扫码/传输后安装，允许「安装未知来源应用」即可 |
+
+全部版本见 [Releases](https://github.com/yzxhha/douya-html-studio/releases)。
+
+> 两个安装包都没有做代码签名：Windows 首次运行可能提示 SmartScreen（点「更多信息 → 仍要运行」），Android 会提示「未知来源」。源码就在这里，介意的话可以自己按下面的步骤编译。
+
 ---
 
 ## 截图
