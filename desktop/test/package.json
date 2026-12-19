@@ -1,0 +1,15 @@
+{
+  "name": "douya-html-studio-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "豆芽HTML编辑器 · 桌面版与手机版的自动化测试",
+  "scripts": {
+    "test:desktop": "node test.js",
+    "test:mobile": "node ../android/test/mobile-test.js",
+    "check:responsive": "node ../android/test/resp-check.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "puppeteer-core": "^26.3.0"
+  }
+}

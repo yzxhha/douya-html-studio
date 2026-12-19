@@ -1,0 +1,208 @@
+# 豆芽 HTML 编辑器 · Douya HTML Studio
+
+> 零代码可视化网页编辑器：**拖模块 → 改文字 → 加动效 → 导出 HTML**。同一套前端同时跑在 **Windows 桌面** 和 **Android 手机** 上，面向完全不会写代码的新手。
+
+不需要懂 HTML/CSS，把「文字 / 按钮 / 图片 / 卡片 / 形状」拖到画布上，右边改颜色字号圆角阴影，选一个入场动效，点「导出网页」就得到一个可以直接双击打开、也能直接发给别人的 `.html` 文件。
+
+---
+
+## 截图
+
+桌面版编辑器（模块库 + 画布 + 属性面板）：
+
+![桌面版编辑器](docs/screenshots/desktop-editor.png)
+
+选中元素后的属性面板：
+
+![属性面板](docs/screenshots/desktop-panel.png)
+
+Windows 安装向导：
+
+![安装向导](docs/screenshots/windows-setup.png)
+
+Android 版（画布在上、模块条在下、属性面板从底部弹出）：
+
+| 编辑器 | 属性面板 | 首次引导 |
+| --- | --- | --- |
+| ![安卓编辑器](docs/screenshots/android-editor.png) | ![安卓属性面板](docs/screenshots/android-panel.png) | ![安卓引导](docs/screenshots/android-guide.png) |
+
+---
+
+## 功能特性
+
+**编辑**
+
+- 11 种模块：标题文字、正文、按钮、图片、卡片、形状/色块、输入框、导航条、图标、分隔线、HTML 片段
+- 拖拽摆放，靠近自动吸附对齐并显示粉色参考线；方向键 1px 微调
+- 八向缩放手柄（手机端只留四角，元素太小自动隐藏，避免挡住拖动）
+- 双击直接在画布上改文字（`contenteditable`，所见即所得）
+- 图层列表：重命名、显示/隐藏、锁定、上下调层级
+- 撤销 / 重做 20 步、复制元素、删除、清空、以及每 400ms 防抖自动保存到 localStorage
+
+**样式**
+
+- 字体（系统 / 黑体 / 宋体 / 楷体 / 圆体等）、字号、字重、行高、字距、对齐、垂直居中
+- 背景：透明 / 纯色 / 双色渐变（可调角度）
+- 圆角、边框、阴影（4 档预设）、透明度、内边距
+- 按钮悬停效果（上浮 / 变暗 / 描边）
+
+**动效**
+
+- 12 种入场动效（淡入、上滑、下滑、左滑、右滑、放大、缩小、旋转、翻转、模糊…）
+- 触发方式：进入页面即播 / 滚动到元素时播；可调时长、延迟、缓动曲线、循环
+- 单个元素「播放看看」即时预览
+
+**模板与导出**
+
+- 4 套模板：空白画布、产品落地页、个人主页、活动报名页（一键套用，可撤销）
+- 预览：手机 / 平板 / 电脑 三种宽度实时预览
+- 导出：生成**零依赖**单文件 HTML（内联 CSS + 极简 JS），双击即用，可直接发给别人
+- 项目另存为 `.json`，随时「打开」继续编辑
+
+## 两个平台
+
+| | Windows 桌面版 | Android 手机版 |
+| --- | --- | --- |
+| 运行方式 | Python 启动器起本地 HTTP 服务，用 Edge/Chrome 的 `--app` 无地址栏窗口打开 | WebView 加载 App 内置的本地 HTTP 服务（`127.0.0.1`） |
+| 安装包 | `Setup.exe`（tkinter 安装向导，写注册表 + 快捷方式 + 卸载项） | `apk`（自签名，可直接侧载安装） |
+| 交互 | 鼠标拖拽、右侧属性栏、快捷键 | 手指点选/拖动、底部模块条、底部属性抽屉、双指缩放画布 |
+| 导出文件 | 浏览器下载目录 | 手机「下载/豆芽HTML编辑器」目录 |
+
+两个版本共用同一套编辑器内核（`app/js/core.js`），手机版在此基础上多了一层 `mobile.css` + `mobile.js` 做触屏适配和原生桥接。
+
+---
+
+## 目录结构
+
+```
+.
+├── desktop/                  # Windows 桌面版
+│   ├── app/                  # 前端（纯静态：index.html + css/ + js/）
+│   ├── launcher/launcher.py  # 启动器：本地 HTTP 服务 + Edge --app 窗口 + 配置目录
+│   ├── installer/            # tkinter 安装向导 / 卸载器 / 共用安装逻辑
+│   ├── assets/               # 图标、版本资源、exe 图标
+│   ├── tools/mkpayload.py    # 把安装内容打成 payload.zip
+│   ├── test/                 # Puppeteer 端到端测试
+│   └── build.ps1             # 一键出 Setup.exe
+├── android/                  # Android 版
+│   ├── app/
+│   │   ├── AndroidManifest.xml
+│   │   ├── java/com/douya/htmlstudio/
+│   │   │   ├── MainActivity.java   # WebView、JS 桥、文件选择、返回键、系统弹窗
+│   │   │   └── LocalServer.java    # 内置极简 HTTP 服务器（保证 localStorage 可用）
+│   │   ├── res/                    # 字符串、主题、各密度图标
+│   │   └── assets/www/             # 编辑器前端（与 desktop/app 同源 + mobile.css/js）
+│   ├── tools/make-icons.py   # 生成各密度启动图标
+│   ├── test/                 # 手机视口端到端测试 + LocalServer 的 JVM 测试
+│   └── build.ps1             # 一键出签名 APK（aapt2 + javac + d8 + zipalign + apksigner）
+└── docs/screenshots/
+```
+
+---
+
+## 快速开始
+
+### 桌面版：直接运行源码（不用打包）
+
+```powershell
+cd desktop
+py launcher\launcher.py
+```
+
+前提：Windows + 已安装 Edge 或 Chrome + Python 3.9+（带 tkinter）。程序会起一个只监听 `127.0.0.1` 的本地服务，并用浏览器应用窗口打开编辑器。
+
+### 桌面版：打安装包
+
+```powershell
+py -m pip install --upgrade pyinstaller
+cd desktop
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+# 产物：desktop\build\dist\{DouyaHtmlStudio.exe, Uninstall.exe, Setup.exe}
+```
+
+`Setup.exe` 会：校验安装路径 → 解压 `payload.zip` → 写 `HKCU\...\Uninstall\DouyaHtmlStudio` → 建桌面/开始菜单快捷方式 → 可选择立即启动。卸载走「应用和功能」或安装目录里的 `Uninstall.exe`，会询问是否保留作品数据（`%LOCALAPPDATA%\DouyaHtmlStudio`）。
+
+### Android 版：打 APK
+
+前置：
+
+- JDK 17（`JAVA_HOME`）
+- Android SDK，装好 `platforms;android-34` 与 `build-tools;34.0.0`（`ANDROID_SDK_ROOT`）
+- 不需要 Gradle：脚本直接调 `aapt2 → javac → d8 → zipalign → apksigner`
+
+```powershell
+$env:JAVA_HOME        = "C:\path\to\jdk-17"
+$env:ANDROID_SDK_ROOT = "C:\path\to\android-sdk"
+cd android
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+# 产物：android\豆芽HTML编辑器-1.0.0.apk（已签名，可直接安装）
+```
+
+说明：
+
+- 包名 `com.douya.htmlstudio`，`minSdk 21`、`targetSdk 34`，只申请 `INTERNET`（仅用于 127.0.0.1 回环）与 Android 9 及以下的存储写入权限。
+- 签名默认用脚本自动生成的演示 keystore（`build/douya-debug.keystore`，密码 `douya123`）。**要发布到应用商店请换成你自己的密钥**，否则后续升级会因为签名不一致装不上。
+- 图标由 `android/assets-icon-src.png`（1536×1536）生成：`python tools/make-icons.py`。
+
+---
+
+## 测试
+
+全部是真实浏览器端到端测试，不需要模拟器（Android 版用 Chrome 的手机视口 + 触摸事件模拟）。
+
+```powershell
+# 桌面版前端：18 项（首启模板/引导、点击与拖拽添加、缩放、双击编辑、动效、撤销重做
+#              导出结构、导出页可独立打开、预览、模板、图层、刷新恢复、无 JS 报错）
+cd desktop\test
+npm install
+node test.js
+
+# 安卓版前端：21 项（触摸点击添加、抽屉自动弹出/收起、手指拖动、手柄策略、
+#              原生桥接导出、预览、返回键、模板、刷新恢复、无 JS 报错）
+cd android\test
+npm install
+node mobile-test.js
+
+# 安卓版布局：5 种屏幕（360×640 / 390×844 / 412×915 / 横屏 844×390 / 平板 768×1024）
+node resp-check.js
+
+# 安卓版内置 HTTP 服务器：13 项（路由、MIME、404、SPA 回退、8 并发、端口复用）
+# 在桌面 JVM 上跑，无需设备
+javac -encoding UTF-8 -cp "%ANDROID_SDK_ROOT%\platforms\android-34\android.jar" -d build\stest `
+      app\java\com\douya\htmlstudio\LocalServer.java test\ServerTest.java
+java -cp "build\stest;%ANDROID_SDK_ROOT%\platforms\android-34\android.jar" ServerTest app\assets
+```
+
+测试脚本默认自动查找 Chrome / Edge，也可以设 `CHROME_PATH` 指定浏览器。
+
+---
+
+## 实现要点（给想改代码的人）
+
+- **前端零依赖**：没有框架、没有构建步骤，改完刷新就生效。`core.js` 负责状态与渲染（`state` / `renderPage` / `applyStyles` / 历史栈），`panel.js` 负责属性面板与模块/模板/图层，`main.js` 负责顶栏、快捷键、预览与导出，`templates.js` 是模板数据。
+- **导出原理**：`buildExportHTML()` 把每个元素按其 `props` 还原成绝对定位的 `<div>`，CSS 与运行时动效脚本内联进同一个文件，`RUNTIME_CSS` 保证导出页与画布像素一致。
+- **桌面启动器为什么要有 HTTP 服务**：`file://` 下 localStorage 与下载行为在部分浏览器受限，起一个 `127.0.0.1` 的静态服务最稳；同时用独立 `--user-data-dir` 让编辑器有自己的会话，不污染用户浏览器。
+- **安卓为什么也起 HTTP 服务**：WebView 里 `file://` 的 localStorage 不可靠，而草稿自动保存依赖它；`LocalServer` 固定端口（存在 SharedPreferences 里）是为了**杀进程重开后草稿还在**。
+- **安卓原生桥**：导出时前端不再用 `Blob + a[download]`，而是把内容 base64 交给 `AndroidBridge.saveFile()`，原生侧在 Android 10+ 走 MediaStore 写「下载」，10 以下走公共下载目录。
+- **触屏拖动的取舍**：只有「已选中」的元素才 `touch-action: none` 吞掉手势，其它区域保持可滚动；元素在屏幕上太小时自动隐藏缩放手柄，否则手柄会盖住整个元素让用户拖不动。
+
+## 已知限制
+
+- 画布按 1200px 桌面宽度设计；手机上是等比缩小（默认约 30%）展示，双指可放大到 100% 精修，精细排版建议用桌面版。
+- 单页面，不支持多页面站点、路由和后端；导出的是静态 HTML。
+- Windows 版依赖系统已安装 Edge 或 Chrome（不内置浏览器内核）。
+- APK 自签名，未上架应用商店；部分手机需要手动允许「安装未知来源应用」。
+
+## 贡献
+
+欢迎提 Issue / PR。改前端时请顺手跑一遍上面的测试；提交前请不要把 `build/`、`node_modules/`、`.apk`、`.exe` 提交进来（已在 `.gitignore` 里排除，发布产物请走 Releases）。
+
+## License
+
+[MIT](LICENSE) © 2026 豆芽 Studio
+
+---
+
+### English
+
+**Douya HTML Studio** is a zero-code visual HTML editor that runs both on Windows (Python launcher + Edge app window + tkinter installer) and Android (WebView + built-in local HTTP server + JS bridge). Drag modules onto the canvas, edit text in place, tweak styles and entrance animations, then export a self-contained `.html` file. Pure vanilla JS front-end, no build step, no framework, no network calls — everything stays on your machine.

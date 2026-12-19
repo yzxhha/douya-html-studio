@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>豆芽HTML编辑器</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo">🌱</span>
+      <span class="brand-name">豆芽HTML编辑器</span>
+      <span class="brand-badge">零代码</span>
+    </div>
+
+    <div class="tb-group">
+      <button class="tb" data-act="new" title="新建页面">新建</button>
+      <button class="tb" data-act="project-open" title="打开之前保存的项目文件">打开</button>
+      <button class="tb" data-act="project-save" title="把项目另存为文件（Ctrl+S 直接保存到本机）">另存项目</button>
+    </div>
+
+    <div class="tb-sep"></div>
+
+    <div class="tb-group">
+      <button class="tb tb-icon" data-act="undo" id="btnUndo" title="撤销 (Ctrl+Z)">↶</button>
+      <button class="tb tb-icon" data-act="redo" id="btnRedo" title="重做 (Ctrl+Y)">↷</button>
+    </div>
+
+    <div class="tb-sep"></div>
+
+    <div class="tb-group zoom-group">
+      <button class="tb tb-icon" data-act="zoom-out" title="缩小">−</button>
+      <span class="zoom-val" id="zoomVal">100%</span>
+      <button class="tb tb-icon" data-act="zoom-in" title="放大">+</button>
+      <button class="tb tb-icon" data-act="zoom-reset" title="恢复 100%">⤢</button>
+    </div>
+
+    <div class="tb-spacer"></div>
+
+    <label class="switch" title="显示对齐网格">
+      <input type="checkbox" id="gridToggle">
+      <span>网格</span>
+    </label>
+
+    <button class="tb" data-act="help" title="使用指引">? 指引</button>
+    <button class="tb" data-act="preview" title="预览成品效果">👁 预览</button>
+    <button class="tb tb-primary" data-act="export" title="导出为可用的网页文件">⬇ 导出网页</button>
+  </header>
+
+  <main class="workspace">
+
+    <aside class="sidebar left">
+      <div class="side-tabs" id="leftTabs">
+        <button class="side-tab active" data-tab="modules">模块</button>
+        <button class="side-tab" data-tab="templates">模板</button>
+        <button class="side-tab" data-tab="layers">图层</button>
+      </div>
+      <div class="side-body">
+        <div class="tab-pane active" data-pane="modules">
+          <p class="pane-tip">点击或按住拖动，添加到你想要的位置</p>
+          <div class="module-grid" id="moduleGrid"></div>
+        </div>
+        <div class="tab-pane" data-pane="templates">
+          <p class="pane-tip">一键套用，快速起步</p>
+          <div class="template-list" id="templateList"></div>
+        </div>
+        <div class="tab-pane" data-pane="layers">
+          <p class="pane-tip">从上到下即显示层级</p>
+          <div class="layer-list" id="layerList"></div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="stage" id="stage">
+      <div class="stage-scroll" id="stageScroll">
+        <div class="canvas-holder" id="canvasHolder">
+          <div class="page" id="page"></div>
+        </div>
+      </div>
+      <div class="empty-tip" id="emptyTip">
+        <div class="empty-emoji">🌱</div>
+        <h3>从这里开始你的第一个页面</h3>
+        <p>从左边的「模块」里拖一个文字或按钮到画布上试试</p>
+        <p class="empty-sub">双击文字可以直接修改内容</p>
+      </div>
+    </section>
+
+    <aside class="sidebar right" id="sidebarRight"></aside>
+
+  </main>
+
+  <footer class="statusbar">
+    <span id="statusLeft">就绪</span>
+    <span class="status-dot">·</span>
+    <span id="statusMid">0 个元素</span>
+    <span class="tb-spacer"></span>
+    <span id="statusSave" class="save-state">已自动保存</span>
+  </footer>
+</div>
+
+<div class="modal-root" id="modalRoot"></div>
+<input type="file" id="fileImage" accept="image/*" hidden>
+<input type="file" id="fileProject" accept=".json,application/json" hidden>
+
+<script src="js/core.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
