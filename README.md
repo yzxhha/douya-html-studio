@@ -12,8 +12,8 @@
 
 | 平台 | 安装包 | 说明 |
 | --- | --- | --- |
-| Windows 10/11 | [豆芽HTML编辑器 v1.0.0 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v1.0.0/douya-html-studio-1.0.0-windows-setup.exe) | 双击 → 选安装位置 → 下一步，自动建桌面快捷方式，带卸载器 |
-| Android 7.0+ | [豆芽HTML编辑器 v1.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v1.0.0/douya-html-studio-1.0.0-android.apk) | 手机扫码/传输后安装，允许「安装未知来源应用」即可 |
+| Windows 10/11 | [豆芽HTML编辑器 v1.0.1 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v1.0.1/douya-html-studio-1.0.1-windows-setup.exe) | 双击 → 选安装位置 → 下一步，自动建桌面快捷方式，带卸载器 |
+| Android 7.0+ | [豆芽HTML编辑器 v1.0.1 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v1.0.1/douya-html-studio-1.0.1-android.apk) | 手机扫码/传输后安装，允许「安装未知来源应用」即可 |
 
 全部版本见 [Releases](https://github.com/yzxhha/douya-html-studio/releases)。
 
