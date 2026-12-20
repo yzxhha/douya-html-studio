@@ -74,6 +74,33 @@ Android 版（画布在上、模块条在下、属性面板从底部弹出）：
 - 导出：生成**零依赖**单文件 HTML（内联 CSS + 极简 JS），双击即用，可直接发给别人
 - 项目另存为 `.json`，随时「打开」继续编辑
 
+---
+
+## 和同类项目的区别
+
+GitHub 上做「拖拽建站 / 可视化网页编辑」的项目不少，但绝大多数是**要写代码集成的框架或 SDK**，豆芽是**装完就能用的成品**。常被拿来对比的几个（Star 数为 2026 年 12 月快照）：
+
+| 项目 | Stars | 形态 | 和豆芽的关系 |
+| --- | --- | --- | --- |
+| [GrapesJS](https://github.com/GrapesJS/grapesjs) | 26k+ | TypeScript 建站框架 | 功能最全的同类基座，但要自己写集成代码、自己配后端与 UI |
+| [Puck](https://github.com/puckeditor/puck) | 13k+ | React 可视化编辑器 | 面向 React 项目内嵌，不是独立产品 |
+| [h5-Dooring](https://github.com/MrXujiang/h5-Dooring) | 10k+ | 中文 H5 制作平台 | 最接近的中文项目，但需要 Node + 数据库 + 账号体系 |
+| [Instatic](https://github.com/CoreBunch/Instatic) | 9k+ | 自托管视觉 CMS | 定位 Webflow 开源替代，带 CMS 与多用户协作 |
+| [VvvebJs](https://github.com/givanz/VvvebJs) | 8k+ | 原生 JS 拖拽库 | 技术栈最接近（无依赖、纯静态），但仍是要嵌进网页的库 |
+| [Builder.io](https://github.com/BuilderIO/builder) | 8k+ | 可视化开发 SDK | 给工程团队用的底层能力 |
+| [craft.js](https://github.com/prevwong/craft.js) | 8k+ | React 页面编辑器框架 | 需要 React 工程承载 |
+
+豆芽的四个不同点：
+
+- **是产品，不是库**：提供 Windows 安装程序和 APK，装完即用；上面这些项目 clone 下来要先接进自己的工程。
+- **手机能直接编辑**：同类项目基本只有浏览器 / 桌面端体验；这里为触屏重做了缩放手柄、底部属性抽屉和双指缩放，安卓 App 内可以完整编辑并导出。
+- **真·零依赖零后端**：纯静态前端 + 本地回环 HTTP 服务，不需要 Node、数据库、账号；导出的单文件 HTML 不联网也能打开。
+- **面向完全不会代码的人**：双击改字、首启 5 步引导、4 套模板、12 种动效，没有「先读文档再配置 schema」这一步。
+
+> 需要 CMS、多用户协作、后端数据绑定时，GrapesJS / Instatic / Puck 更合适；只想今天做出一个落地页并发给别人，豆芽更省事。
+
+---
+
 ## 两个平台
 
 | | Windows 桌面版 | Android 手机版 |
@@ -221,3 +248,5 @@ java -cp "build\stest;%ANDROID_SDK_ROOT%\platforms\android-34\android.jar" Serve
 ### English
 
 **Douya HTML Studio** is a zero-code visual HTML editor that runs both on Windows (Python launcher + Edge app window + tkinter installer) and Android (WebView + built-in local HTTP server + JS bridge). Drag modules onto the canvas, edit text in place, tweak styles and entrance animations, then export a self-contained `.html` file. Pure vanilla JS front-end, no build step, no framework, no network calls — everything stays on your machine.
+
+Unlike GrapesJS / Puck / VvvebJs, which are libraries you integrate into your own app, this repo ships ready-to-install builds (Windows installer + Android APK) and a touch-first mobile editor.
