@@ -27,16 +27,16 @@ var TEMPLATES = [
     id: 'blank',
     name: 'Blank canvas',
     desc: 'Start empty and place every element yourself',
-    icon: '⬜',
-    thumbBg: 'linear-gradient(135deg,#f8fafc,#e9edf3)',
+    icon: 'artboard',
+    thumbBg: '#f1f3f6',
     build: function () { return newProject('My page'); }
   },
   {
     id: 'landing',
     name: 'Product landing page',
     desc: 'Hero headline + button + three feature cards, good for a product or service intro',
-    icon: '🚀',
-    thumbBg: 'linear-gradient(135deg,#0f8a5b,#1fc98a)',
+    icon: 'rocket',
+    thumbBg: '#2d5f3f',
     build: function () {
       var els = [];
       els.push(TE('shape', 0, 0, 1200, 600, {
@@ -93,8 +93,8 @@ var TEMPLATES = [
     id: 'personal',
     name: 'Personal page',
     desc: 'Avatar + bio + portfolio grid, good for a portfolio or freelancer page',
-    icon: '🧑‍🎨',
-    thumbBg: 'linear-gradient(135deg,#f3fbf7,#cdeee0)',
+    icon: 'layout',
+    thumbBg: '#e8ede9',
     build: function () {
       var els = [];
       els.push(TE('nav', 60, 20, 1080, 64, {
@@ -155,8 +155,8 @@ var TEMPLATES = [
     id: 'signup',
     name: 'Event sign-up page',
     desc: 'Event details on the left, sign-up form on the right, good for meetups, courses and streams',
-    icon: '🎟️',
-    thumbBg: 'linear-gradient(135deg,#123a5c,#3d7fb8)',
+    icon: 'ticket',
+    thumbBg: '#2c3e50',
     build: function () {
       var els = [];
       els.push(TE('shape', 0, 0, 1200, 760, {

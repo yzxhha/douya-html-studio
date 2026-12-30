@@ -51,7 +51,7 @@
       var x = d.createElement('button');
       x.className = 'sheet-close';
       x.setAttribute('aria-label', 'Collapse the panel');
-      x.textContent = '✕';
+      x.innerHTML = svgIcon('close', 16);
       x.addEventListener('click', function (e) { e.preventDefault(); closeSheet(); });
       sheet.appendChild(x);
     }
@@ -183,8 +183,10 @@
       var tip = d.createElement('div');
       tip.className = 'tip-box';
       tip.style.marginTop = '12px';
-      tip.innerHTML = 'Tip: Preview at the top right of the canvas shows the finished look; if you misclick, use the ↶ undo button in the top bar.';
+      tip.innerHTML = 'Tip: use Preview in the top-right of the canvas to see the result; if you make a mistake, tap Undo in the top bar.';
       wrap.appendChild(tip);
+      /* v3.0.0 changelog (collapsible; content lives in core.js) */
+      wrap.appendChild(buildChangelog());
       body.appendChild(wrap);
     }, {
       title: 'Build your first page in 5 steps', cls: 'guide-modal', dismissable: true,

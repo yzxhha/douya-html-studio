@@ -27,16 +27,16 @@ var TEMPLATES = [
     id: 'blank',
     name: '空白画布',
     desc: '从零开始，自由摆放每一个元素',
-    icon: '⬜',
-    thumbBg: 'linear-gradient(135deg,#f8fafc,#e9edf3)',
+    icon: 'artboard',
+    thumbBg: '#f1f3f6',
     build: function () { return newProject('我的网页'); }
   },
   {
     id: 'landing',
     name: '产品落地页',
     desc: '首屏大标题 + 按钮 + 三张卖点卡片，适合介绍产品或服务',
-    icon: '🚀',
-    thumbBg: 'linear-gradient(135deg,#0f8a5b,#1fc98a)',
+    icon: 'rocket',
+    thumbBg: '#2d5f3f',
     build: function () {
       var els = [];
       els.push(TE('shape', 0, 0, 1200, 600, {
@@ -93,8 +93,8 @@ var TEMPLATES = [
     id: 'personal',
     name: '个人主页',
     desc: '头像 + 简介 + 作品展示，适合作品集、自由职业者',
-    icon: '🧑‍🎨',
-    thumbBg: 'linear-gradient(135deg,#f3fbf7,#cdeee0)',
+    icon: 'layout',
+    thumbBg: '#e8ede9',
     build: function () {
       var els = [];
       els.push(TE('nav', 60, 20, 1080, 64, {
@@ -155,8 +155,8 @@ var TEMPLATES = [
     id: 'signup',
     name: '活动报名页',
     desc: '左侧活动信息 + 右侧报名表单，适合沙龙、课程、直播',
-    icon: '🎟️',
-    thumbBg: 'linear-gradient(135deg,#123a5c,#3d7fb8)',
+    icon: 'ticket',
+    thumbBg: '#2c3e50',
     build: function () {
       var els = [];
       els.push(TE('shape', 0, 0, 1200, 760, {

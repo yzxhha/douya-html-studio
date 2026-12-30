@@ -134,7 +134,8 @@ function openModal(build, opts) {
   if (opts.width) modal.style.width = opts.width;
   var head = mk('div', 'modal-head');
   head.innerHTML = '<h3>' + escapeText(opts.title || '') + '</h3>';
-  var close = mk('button', 'modal-close', '✕');
+  var close = mk('button', 'modal-close', svgIcon('close', 16));
+  close.title = '关闭'; close.setAttribute('aria-label', '关闭');
   close.addEventListener('click', closeModal);
   head.appendChild(close);
   var body = mk('div', 'modal-body');
@@ -167,10 +168,10 @@ function openPreview(device) {
   var r = openModal(function (body, modal) {
     modal.classList.add('preview-modal');
     var tb = mk('div', 'preview-toolbar');
-    tb.innerHTML = '<span style="font-size:12px;color:#6b7280">预览效果（与导出文件一致）</span><span style="flex:1"></span>';
+    tb.innerHTML = '<span class="preview-hint">预览效果与导出文件一致</span><span style="flex:1"></span>';
     var seg = mk('div', 'seg');
-    var bDesk = mk('button', 'active', '🖥 电脑');
-    var bMob = mk('button', '', '📱 手机');
+    var bDesk = mk('button', 'active', '电脑');
+    var bMob = mk('button', '', '手机');
     seg.appendChild(bDesk); seg.appendChild(bMob);
     tb.appendChild(seg);
     var wrap = mk('div', 'preview-stage');
@@ -217,6 +218,10 @@ function openGuide() {
     tip.style.marginTop = '12px';
     tip.innerHTML = '快捷键：Ctrl+Z 撤销 · Ctrl+D 复制 · Delete 删除 · 方向键微调位置 · Ctrl+S 保存';
     wrap.appendChild(tip);
+
+    /* v3.0.0 更新日志（可折叠，内容在 core.js 里维护） */
+    wrap.appendChild(buildChangelog());
+
     body.appendChild(wrap);
   }, {
     title: '5 步做出第一个网页', cls: 'guide-modal', dismissable: true,

@@ -134,7 +134,8 @@ function openModal(build, opts) {
   if (opts.width) modal.style.width = opts.width;
   var head = mk('div', 'modal-head');
   head.innerHTML = '<h3>' + escapeText(opts.title || '') + '</h3>';
-  var close = mk('button', 'modal-close', '✕');
+  var close = mk('button', 'modal-close', svgIcon('close', 16));
+  close.title = 'Close'; close.setAttribute('aria-label', 'Close');
   close.addEventListener('click', closeModal);
   head.appendChild(close);
   var body = mk('div', 'modal-body');
@@ -167,10 +168,10 @@ function openPreview(device) {
   var r = openModal(function (body, modal) {
     modal.classList.add('preview-modal');
     var tb = mk('div', 'preview-toolbar');
-    tb.innerHTML = '<span style="font-size:12px;color:#6b7280">Preview (matches the exported file)</span><span style="flex:1"></span>';
+    tb.innerHTML = '<span class="preview-hint">Preview matches the exported file</span><span style="flex:1"></span>';
     var seg = mk('div', 'seg');
-    var bDesk = mk('button', 'active', '🖥 Desktop');
-    var bMob = mk('button', '', '📱 Phone');
+    var bDesk = mk('button', 'active', 'Desktop');
+    var bMob = mk('button', '', 'Mobile');
     seg.appendChild(bDesk); seg.appendChild(bMob);
     tb.appendChild(seg);
     var wrap = mk('div', 'preview-stage');
@@ -217,6 +218,10 @@ function openGuide() {
     tip.style.marginTop = '12px';
     tip.innerHTML = 'Shortcuts: Ctrl+Z undo · Ctrl+D duplicate · Delete remove · Arrow keys nudge · Ctrl+S save';
     wrap.appendChild(tip);
+
+    /* v3.0.0 changelog (collapsible; content lives in core.js) */
+    wrap.appendChild(buildChangelog());
+
     body.appendChild(wrap);
   }, {
     title: 'Build your first page in 5 steps', cls: 'guide-modal', dismissable: true,

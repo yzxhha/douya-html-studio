@@ -202,13 +202,13 @@ function buildPanel() {
 
 function elementPanel(el) {
   var wrap = document.createDocumentFragment();
-  var p = el.props, meta = TYPE_META[el.type] || { icon: '🧩', name: el.type };
+  var p = el.props, meta = TYPE_META[el.type] || { icon: 'artboard', name: el.type };
 
   var head = mk('div', 'panel-head');
-  head.innerHTML = '<span class="ph-ico">' + meta.icon + '</span><span class="ph-title">' + meta.name + '</span>' +
+  head.innerHTML = '<span class="ph-ico">' + svgIcon(meta.icon, 16) + '</span><span class="ph-title">' + meta.name + '</span>' +
     '<div class="ph-actions">' +
-    '<button class="ph-btn" data-a="dup" title="Duplicate">⧉</button>' +
-    '<button class="ph-btn danger" data-a="del" title="Delete (Delete)">🗑</button>' +
+    '<button class="ph-btn" data-a="dup" title="Duplicate" aria-label="Duplicate">' + svgIcon('duplicate', 16) + '</button>' +
+    '<button class="ph-btn danger" data-a="del" title="Delete (Delete)" aria-label="Delete">' + svgIcon('trash', 16) + '</button>' +
     '</div>';
   head.querySelector('[data-a=dup]').addEventListener('click', function () { duplicateElement(el.id); });
   head.querySelector('[data-a=del]').addEventListener('click', function () { deleteElement(el.id); });
@@ -236,7 +236,7 @@ function elementPanel(el) {
     var imgRow = mk('div', 'row');
     imgRow.appendChild(mk('label', null, 'Image'));
     var imgField = mk('div', 'field');
-    var upBtn = mk('button', 'btn-sm btn-wide', '📁 Choose from computer');
+    var upBtn = mk('button', 'btn-sm btn-wide', svgIcon('folder', 16) + ' Choose image from computer');
     upBtn.type = 'button';
     upBtn.addEventListener('click', function () { pickImageFor(el.id); });
     imgField.appendChild(upBtn);
@@ -312,10 +312,10 @@ function elementPanel(el) {
   ];
   var alignField = mk('div', 'field mini-grid');
   [
-    { t: '⇤', h: 'left', title: 'Left' }, { t: '↔', h: 'centerX', title: 'Center' }, { t: '⇥', h: 'right', title: 'Right' },
-    { t: '⤒', h: 'top', title: 'Top' }, { t: '↕', h: 'centerY', title: 'Middle' }, { t: '⤓', h: 'bottom', title: 'Bottom' }
+    { i: 'alignLeft', h: 'left', title: 'Left' }, { i: 'alignCenterX', h: 'centerX', title: 'Center' }, { i: 'alignRight', h: 'right', title: 'Right' },
+    { i: 'alignTop', h: 'top', title: 'Top' }, { i: 'alignCenterY', h: 'centerY', title: 'Middle' }, { i: 'alignBottom', h: 'bottom', title: 'Bottom' }
   ].forEach(function (b) {
-    var n = mk('button', 'btn-sm', b.t);
+    var n = mk('button', 'btn-sm btn-ico', svgIcon(b.i, 16));
     n.type = 'button'; n.title = b.title;
     n.addEventListener('click', function () { alignEl(b.h); });
     alignField.appendChild(n);
@@ -362,7 +362,7 @@ function elementPanel(el) {
     animRows.push(ctlRange('Delay', el.anim.delay, 0, 2000, 50, function (v) { updAnim({ delay: v }); }, 'ms'));
     animRows.push(ctlSelect('Easing', EASES.map(function (e) { return { v: e.v, label: e.label }; }), el.anim.ease, function (v) { updAnim({ ease: v }); }));
     animRows.push(ctlCheck('Loop', el.anim.loop, function (v) { updAnim({ loop: v }); }));
-    animRows.push(ctlButtons([{ label: '▶ Play preview', wide: true, onClick: function () { playAnim(el.id); } }]));
+    animRows.push(ctlButtons([{ label: 'Play', wide: true, onClick: function () { playAnim(el.id); } }]));
     animRows.push(mk('p', 'hint', 'When scrolled into view suits long pages: the element appears as the user scrolls.'));
   }
   body.appendChild(groupBox('Animation', animRows));
@@ -407,7 +407,7 @@ function pagePanel() {
   var frag = document.createDocumentFragment();
   var p = state.project.page;
   var head = mk('div', 'panel-head');
-  head.innerHTML = '<span class="ph-ico">📄</span><span class="ph-title">Page settings</span>';
+  head.innerHTML = '<span class="ph-ico">' + svgIcon('page', 16) + '</span><span class="ph-title">Page settings</span>';
   frag.appendChild(head);
 
   var body = mk('div', 'pbody');
@@ -441,8 +441,8 @@ function pagePanel() {
 
   body.appendChild(groupBox('Quick start', [
     ctlButtons([
-      { label: '📐 Templates', wide: true, onClick: function () { switchTab('templates'); } },
-      { label: '🖼 Add image', wide: true, onClick: function () { addElement('image'); } }
+      { label: svgIcon('layout', 16) + ' Apply template', wide: true, onClick: function () { switchTab('templates'); } },
+      { label: svgIcon('image', 16) + ' Add image', wide: true, onClick: function () { addElement('image'); } }
     ])
   ]));
 
@@ -469,7 +469,7 @@ function buildModules() {
   if (!grid) return;
   grid.innerHTML = '';
   MODULES.forEach(function (m) {
-    var card = mk('div', 'module-card', '<span class="mi">' + m.icon + '</span><span class="mn">' + m.name + '</span>');
+    var card = mk('div', 'module-card', '<span class="mi">' + svgIcon(m.icon, 20) + '</span><span class="mn">' + m.name + '</span>');
     card.draggable = true;
     card.setAttribute('data-type', m.type);
     card.title = 'Click to add, or drag onto the canvas';
@@ -491,10 +491,10 @@ function buildTemplates() {
     var card = mk('div', 'template-card');
     var thumb = mk('div', 'tpl-thumb');
     thumb.style.background = t.thumbBg;
-    thumb.innerHTML = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px">' + t.icon + '</div>' +
-      '<div style="position:absolute;left:12px;top:12px;width:38px;height:6px;border-radius:3px;background:rgba(255,255,255,.85)"></div>' +
-      '<div style="position:absolute;left:12px;top:26px;width:78px;height:5px;border-radius:3px;background:rgba(255,255,255,.5)"></div>' +
-      '<div style="position:absolute;left:12px;bottom:14px;width:46px;height:14px;border-radius:7px;background:rgba(255,255,255,.9)"></div>';
+    thumb.innerHTML = '<div class="tpl-glyph">' + svgIcon(t.icon, 24) + '</div>' +
+      '<div class="tpl-bar" style="left:12px;top:12px;width:38px;height:6px"></div>' +
+      '<div class="tpl-bar tpl-bar-2" style="left:12px;top:26px;width:78px;height:5px"></div>' +
+      '<div class="tpl-bar tpl-bar-btn" style="left:12px;bottom:14px;width:46px;height:14px"></div>';
     var meta = mk('div', 'tpl-meta');
     meta.innerHTML = '<div class="tpl-name">' + t.name + '</div><div class="tpl-desc">' + t.desc + '</div>';
     card.appendChild(thumb); card.appendChild(meta);
@@ -537,9 +537,9 @@ function refreshLayers() {
   var items = state.project.elements.slice().sort(function (a, b) { return (b.z || 0) - (a.z || 0); });
   items.forEach(function (el) {
     var item = mk('div', 'layer-item' + (el.id === state.selectedId ? ' active' : ''));
-    item.innerHTML = '<span class="li-ico">' + (TYPE_META[el.type] ? TYPE_META[el.type].icon : '🧩') + '</span>' +
+    item.innerHTML = '<span class="li-ico">' + svgIcon(TYPE_META[el.type] ? TYPE_META[el.type].icon : 'artboard', 16) + '</span>' +
       '<span class="li-name">' + escapeText(layerName(el)) + '</span>';
-    var eye = mk('button', 'li-btn', el.hidden ? '🚫' : '👁');
+    var eye = mk('button', 'li-btn', svgIcon(el.hidden ? 'eyeOff' : 'eye', 16));
     eye.title = el.hidden ? 'Show' : 'Hide';
     eye.addEventListener('click', function (e) {
       e.stopPropagation();
@@ -547,7 +547,7 @@ function refreshLayers() {
       el.hidden = !el.hidden;
       renderPage(); refreshLayers(); save();
     });
-    var lock = mk('button', 'li-btn', el.locked ? '🔒' : '🔓');
+    var lock = mk('button', 'li-btn', svgIcon(el.locked ? 'lock' : 'unlock', 16));
     lock.title = el.locked ? 'Unlock' : 'Lock position';
     lock.addEventListener('click', function (e) {
       e.stopPropagation();

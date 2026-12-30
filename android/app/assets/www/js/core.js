@@ -20,6 +20,81 @@ function debounce(fn, ms) {
   var t; return function () { var a = arguments, self = this; clearTimeout(t); t = setTimeout(function () { fn.apply(self, a); }, ms); };
 }
 
+/* ---------- 图标系统（v3.0.0：统一内联 SVG，替代 Emoji） ----------
+   规范：viewBox 0 0 24 24 / fill none / stroke currentColor / stroke-width 1.5
+   尺寸：16 小图标、20 常规、24 大图标，颜色继承父元素 currentColor
+*/
+var ICON_PATHS = {
+  text: '<path d="M5 6h14M12 6v12M9 18h6"/>',
+  button: '<rect x="3.5" y="8" width="17" height="8" rx="4"/><circle cx="9" cy="12" r="1"/>',
+  image: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4.5 17l4.6-4.3 3.4 3.1 2.6-2.2 4.4 3.4"/>',
+  card: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M8 14h8"/>',
+  shape: '<rect x="4" y="4" width="16" height="16" rx="2"/>',
+  input: '<rect x="3.5" y="8" width="17" height="8" rx="2"/><path d="M7 10v4M17 10v4"/>',
+  nav: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9.5h17M6.5 7.2h2M16 7.2h1.6"/>',
+  icon: '<path d="M12 4.5l2.2 4.6 5 .7-3.6 3.6.9 5-4.5-2.4-4.5 2.4.9-5L4.8 9.8l5-.7z"/>',
+  video: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M10 9.2l5 2.8-5 2.8z"/>',
+  divider: '<path d="M4 12h16M7 7h10M7 17h10"/>',
+  html: '<path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/>',
+  undo: '<path d="M8 8H5V5"/><path d="M5.5 8.5A7.5 7.5 0 1 1 6 16"/>',
+  redo: '<path d="M16 8h3V5"/><path d="M18.5 8.5A7.5 7.5 0 1 0 18 16"/>',
+  zoomOut: '<circle cx="11" cy="11" r="6.5"/><path d="M8.5 11h5M16 16l4 4"/>',
+  zoomIn: '<circle cx="11" cy="11" r="6.5"/><path d="M8.5 11h5M11 8.5v5M16 16l4 4"/>',
+  zoomReset: '<path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"/>',
+  preview: '<path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+  export: '<path d="M12 4v10M8 10l4 4 4-4M5 18h14"/>',
+  help: '<circle cx="12" cy="12" r="8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.3M12 16.6v.1"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  trash: '<path d="M5 7h14M9.5 7V5h5v2M7 7l1 12h8l1-12M10.5 10v6M13.5 10v6"/>',
+  duplicate: '<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 5.5H6a1.5 1.5 0 0 0-1.5 1.5v9"/>',
+  folder: '<path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h3.7l1.6 2h7.7A1.5 1.5 0 0 1 20 9.5v8A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5z"/>',
+  page: '<path d="M6 4.5h8l4 4v11H6z"/><path d="M14 4.5v4h4M9 13h6M9 16.5h4"/>',
+  eye: '<path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+  eyeOff: '<path d="M4 5l16 14"/><path d="M9.2 7.3A8.6 8.6 0 0 1 12 6.5c6 0 9.5 5.5 9.5 5.5a17 17 0 0 1-2.9 3.4M6.4 8.7A17 17 0 0 0 2.5 12S6 17.5 12 17.5c1.2 0 2.3-.2 3.3-.6"/>',
+  lock: '<rect x="5.5" y="10.5" width="13" height="9" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 1 1 7 0v2.5"/>',
+  unlock: '<rect x="5.5" y="10.5" width="13" height="9" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.6-1.6"/>',
+  alignLeft: '<path d="M3.5 4v16"/><path d="M7 7h13M7 12h9M7 17h11"/>',
+  alignCenterX: '<path d="M12 3.5v17"/><path d="M5 7h14M3.5 12h17M6.5 17h11"/>',
+  alignRight: '<path d="M20.5 4v16"/><path d="M4 7h13M8 12h9M6 17h11"/>',
+  alignTop: '<path d="M4 3.5h16"/><path d="M7 7v9M12 7v13M17 7v6"/>',
+  alignCenterY: '<path d="M3.5 12h17"/><path d="M7 5v14M12 8v8M17 6v12"/>',
+  alignBottom: '<path d="M4 20.5h16"/><path d="M7 8v9M12 4v13M17 10v7"/>',
+  sprout: '<path d="M12 20V10"/><path d="M12 10C12 6.5 9.6 4.5 6 4.5c0 3.6 2.4 5.5 6 5.5z"/><path d="M12 12.5c0-3 2.2-4.8 5.6-4.8 0 3-2.2 4.8-5.6 4.8z"/>',
+  rocket: '<path d="M13.5 4.5c3.3 0 6 2.7 6 6 0 4-5 8-9 10-1.4.7-2.5 1-2.5 1s-.3-1.1.4-2.5c2-4 6-9 10-9"/><path d="M9 15l-3.5.5.5-3.5"/>',
+  layout: '<rect x="4" y="4.5" width="16" height="15" rx="2"/><path d="M4 9h16M9.5 9v10.5"/>',
+  artboard: '<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 3.5v17M16 3.5v17M3.5 8h17M3.5 16h17"/>',
+  ticket: '<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h13A1.5 1.5 0 0 1 20 8.5v2a1.6 1.6 0 0 0 0 3v2A1.5 1.5 0 0 1 18.5 17h-13A1.5 1.5 0 0 1 4 15.5v-2a1.6 1.6 0 0 0 0-3z"/><path d="M12 9v6"/>'
+};
+function svgIcon(name, size) {
+  var s = size || 20;
+  var d = ICON_PATHS[name] || ICON_PATHS.artboard;
+  return '<svg class="ic" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + d + '</svg>';
+}
+
+/* ---------- v3.0.0 更新日志（帮助弹窗里以可折叠区块展示，桌面端与手机端共用） ---------- */
+/* 版本号单一来源：改版本时只改这里，索引页 meta、状态栏、帮助弹窗都读它 */
+var APP_VERSION = '3.0.0';
+
+var CHANGELOG_V3 = [
+  '去掉发光阴影与装饰渐变，层级改用 1px 实线边框和明度色阶',
+  'Emoji 换成统一的线性 SVG 图标（20 视口 / 1.5 描边 / 继承 currentColor）',
+  '滚动区域预留 8px 滚动条位置，出现滚动条时界面不左右跳动',
+  '卡片不再强制等高，模块与模板卡片由内容自然撑开，常用模块占更大面积',
+  '中性底色加单一深绿强调色（#2D5F3F），用透明度做层次',
+  '删除装饰性胶囊标签，只保留有真实含义的状态显示',
+  '消除卡片套卡片，改用间距与 1px 分割线分区',
+  '文本默认左对齐，只有缺省插画使用居中',
+  '圆角三级规范：控件 6px、容器 12px、圆形 50%',
+  '空泛文案改成具体动作，例如「套用模板」「从电脑选择图片」'
+];
+function buildChangelog() {
+  var log = document.createElement('details');
+  log.className = 'changelog';
+  log.innerHTML = '<summary>v3.0.0 更新日志（视觉重构 10 项）</summary><ol>' +
+    CHANGELOG_V3.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>';
+  return log;
+}
+
 var FONTS = {
   system: '"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif',
   yahei: '"Microsoft YaHei","PingFang SC",system-ui,sans-serif',
@@ -78,30 +153,30 @@ function animDef(v) { for (var i = 0; i < ANIMATIONS.length; i++) if (ANIMATIONS
 function easeCss(v) { for (var i = 0; i < EASES.length; i++) if (EASES[i].v === v) return EASES[i].css; return 'cubic-bezier(.22,1,.36,1)'; }
 
 var MODULES = [
-  { type: 'text', icon: '🔤', name: '文字' },
-  { type: 'button', icon: '🔘', name: '按钮' },
-  { type: 'image', icon: '🖼️', name: '图片' },
-  { type: 'card', icon: '🗂️', name: '卡片' },
-  { type: 'shape', icon: '⬛', name: '形状' },
-  { type: 'input', icon: '⌨️', name: '输入框' },
-  { type: 'nav', icon: '🧭', name: '导航栏' },
-  { type: 'icon', icon: '✨', name: '图标' },
-  { type: 'video', icon: '🎬', name: '视频' },
-  { type: 'divider', icon: '➖', name: '分隔线' },
-  { type: 'html', icon: '🧩', name: 'HTML代码' }
+  { type: 'text', icon: 'text', name: '文字' },
+  { type: 'button', icon: 'button', name: '按钮' },
+  { type: 'image', icon: 'image', name: '图片' },
+  { type: 'card', icon: 'card', name: '卡片' },
+  { type: 'shape', icon: 'shape', name: '形状' },
+  { type: 'input', icon: 'input', name: '输入框' },
+  { type: 'nav', icon: 'nav', name: '导航栏' },
+  { type: 'icon', icon: 'icon', name: '图标' },
+  { type: 'video', icon: 'video', name: '视频' },
+  { type: 'divider', icon: 'divider', name: '分隔线' },
+  { type: 'html', icon: 'html', name: 'HTML代码' }
 ];
 var TYPE_META = {
-  text: { icon: '🔤', name: '文字' },
-  button: { icon: '🔘', name: '按钮' },
-  image: { icon: '🖼️', name: '图片' },
-  card: { icon: '🗂️', name: '卡片' },
-  shape: { icon: '⬛', name: '形状' },
-  input: { icon: '⌨️', name: '输入框' },
-  nav: { icon: '🧭', name: '导航栏' },
-  icon: { icon: '✨', name: '图标' },
-  video: { icon: '🎬', name: '视频' },
-  divider: { icon: '➖', name: '分隔线' },
-  html: { icon: '🧩', name: 'HTML代码' }
+  text: { icon: 'text', name: '文字' },
+  button: { icon: 'button', name: '按钮' },
+  image: { icon: 'image', name: '图片' },
+  card: { icon: 'card', name: '卡片' },
+  shape: { icon: 'shape', name: '形状' },
+  input: { icon: 'input', name: '输入框' },
+  nav: { icon: 'nav', name: '导航栏' },
+  icon: { icon: 'icon', name: '图标' },
+  video: { icon: 'video', name: '视频' },
+  divider: { icon: 'divider', name: '分隔线' },
+  html: { icon: 'html', name: 'HTML代码' }
 };
 var FLEX_TYPES = { text: 1, button: 1, icon: 1, input: 1, nav: 1 };
 
@@ -333,7 +408,7 @@ function buildInner(node, el, opts) {
         html = '<img src="' + escapeAttr(p.src) + '" alt="' + escapeAttr(p.alt || '') +
           '" style="width:100%;height:100%;object-fit:' + (p.fit || 'cover') + ';display:block;border-radius:inherit">';
       } else if (!opts.export) {
-        html = '<div class="da-img-ph">🖼<span>在右侧上传或粘贴图片地址</span></div>';
+        html = '<div class="da-img-ph">' + svgIcon('image', 24) + '<span>在右侧上传或粘贴图片地址</span></div>';
       }
       break;
     case 'video':
@@ -341,7 +416,7 @@ function buildInner(node, el, opts) {
         html = '<iframe src="' + escapeAttr(p.src) + '" allowfullscreen frameborder="0" ' +
           'style="width:100%;height:100%;border:0;display:block;border-radius:inherit' + (opts.export ? '' : ';pointer-events:none') + '"></iframe>';
       } else if (!opts.export) {
-        html = '<div class="da-img-ph">🎬<span>在右侧粘贴视频嵌入地址</span></div>';
+        html = '<div class="da-img-ph">' + svgIcon('video', 24) + '<span>在右侧粘贴视频嵌入地址</span></div>';
       }
       break;
     case 'input':

@@ -14,8 +14,8 @@
 
 | 平台 | 中文版 | English edition |
 | --- | --- | --- |
-| Windows 10/11 | [豆芽HTML编辑器 v2.0.0 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v2.0.0/douya-html-studio-2.0.0-windows-setup.exe) | [Douya HTML Studio v2.0.0 Setup](https://github.com/yzxhha/douya-html-studio/releases/download/v2.0.0/douya-html-studio-2.0.0-en-windows-setup.exe) |
-| Android 7.0+ | [豆芽HTML编辑器 v2.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v2.0.0/douya-html-studio-2.0.0-android.apk) | [Douya HTML Studio v2.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v2.0.0/douya-html-studio-2.0.0-en-android.apk) |
+| Windows 10/11 | [豆芽HTML编辑器 v3.0.0 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v3.0.0/douya-html-studio-3.0.0-windows-setup.exe) | [Douya HTML Studio v3.0.0 Setup](https://github.com/yzxhha/douya-html-studio/releases/download/v3.0.0/douya-html-studio-3.0.0-en-windows-setup.exe) |
+| Android 7.0+ | [豆芽HTML编辑器 v3.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v3.0.0/douya-html-studio-3.0.0-android.apk) | [Douya HTML Studio v3.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v3.0.0/douya-html-studio-3.0.0-en-android.apk) |
 
 Windows 安装程序：双击 → 选安装位置 → 下一步，自动建桌面快捷方式，带卸载器。Android：手机扫码/传输后安装，允许「安装未知来源应用」即可。
 
@@ -23,13 +23,30 @@ The English edition is a **separate app**, not a language switch: it installs to
 
 全部版本见 [Releases](https://github.com/yzxhha/douya-html-studio/releases)。
 
-> **装过 v1.0.x 的安卓用户请先卸载旧版再装 2.0.0**：v1.0.x 的 APK 里资源路径是坏的（打开只显示 `Not Found`，见 [issue #1](https://github.com/yzxhha/douya-html-studio/issues/1)），而且签名密钥与 2.0.0 不同，直接覆盖安装会报「签名冲突」。
+> **装过 v1.0.x 的安卓用户请先卸载旧版再装 3.0.0**：v1.0.x 的 APK 里资源路径是坏的（打开只显示 `Not Found`，见 [issue #1](https://github.com/yzxhha/douya-html-studio/issues/1)），而且签名密钥与 3.0.0 不同，直接覆盖安装会报「签名冲突」。
 
 > 两个安装包都没有做代码签名：Windows 首次运行可能提示 SmartScreen（点「更多信息 → 仍要运行」），Android 会提示「未知来源」。源码就在这里，介意的话可以自己按下面的步骤编译。
 
 ---
 
 ## 更新日志
+
+### v3.0.0（2026-12-31）· 视觉重构版
+
+一次**只改外观**的升级：界面重新做了视觉层，功能、交互、导出的 HTML、页面内容全部与 v2.0.0 完全一致。
+
+- **去掉发光阴影与装饰渐变**，层级改用 1px 实线边框与明度色阶表达；画布底、顶栏、弹窗都不再叠阴影。
+- **Emoji 全部换成内联 SVG 图标**（24 视口、`fill:none`、`stroke-width:1.5`、颜色继承 `currentColor`），图标集中在 `core.js` 的 `ICON_PATHS` 里维护，尺寸只有 16 / 20 / 24 三档；模块库、顶栏、图层面板、属性面板、按钮都用同一套线条。
+- **滚动容器统一预留 8px 滚动条宽度**（`scrollbar-gutter: stable` + 8px 细滚动条），出现滚动条时界面不再左右跳动。
+- **卡片不再强制等高**：模块卡由内容撑开，「文字」作为最常用模块占整行、其余两列；模板卡高度随内容走。
+- **中性灰底 + 单一深绿强调色 `#2D5F3F`**，层次用透明度表达，不再出现第二种彩色。
+- **删掉装饰性胶囊标签**（顶栏的「零代码」），只保留有真实含义的状态：保存状态与版本号。
+- **消除卡片套卡片**：属性面板分组改成间距 + 1px 分割线，提示文字去掉底色只留左侧 3px 色条。
+- **文本默认左对齐**，只有空状态插画居中。
+- **圆角三级规范**：控件 6px、容器 12px、圆形 50%。
+- **空泛文案改成具体动作**：「套用模板」「添加图片」「从电脑选择图片」「播放看看」。
+- 版本号 `3.0.0`：`index.html` 增加 `<meta name="version">`，`core.js` 增加 `APP_VERSION`，状态栏显示当前版本，使用指引里新增可折叠的「v3.0.0 更新日志」。
+- 中英文两版、Windows 与 Android 四套安装包同步重建，桌面端 18 / 19 项、安卓端 21 / 22 项浏览器测试全部通过。
 
 ### v2.0.0（2026-12-30）
 
@@ -67,6 +84,10 @@ The English edition is a **separate app**, not a language switch: it installs to
 
 ![属性面板](docs/screenshots/desktop-panel.png)
 
+模板库（4 个内置模板，点一下套用到画布）：
+
+![模板库](docs/screenshots/desktop-templates.png)
+
 Windows 安装向导：
 
 ![安装向导](docs/screenshots/windows-setup.png)
@@ -86,6 +107,10 @@ Desktop editor (module library + canvas + properties panel):
 Properties panel after selecting an element:
 
 ![English properties panel](docs/screenshots/en-desktop-panel.png)
+
+Template library (4 built-in templates, one click to apply):
+
+![English template library](docs/screenshots/en-desktop-templates.png)
 
 Windows setup wizard:
 
@@ -241,7 +266,7 @@ $env:JAVA_HOME        = "C:\path\to\jdk-17"
 $env:ANDROID_SDK_ROOT = "C:\path\to\android-sdk"
 cd android
 powershell -ExecutionPolicy Bypass -File .\build.ps1
-# 产物：android\豆芽HTML编辑器-2.0.0.apk（已签名，可直接安装）
+# 产物：android\豆芽HTML编辑器-3.0.0.apk（已签名，可直接安装）
 ```
 
 说明：
@@ -270,7 +295,7 @@ $env:JAVA_HOME        = "C:\path\to\jdk-17"
 $env:ANDROID_SDK_ROOT = "C:\path\to\android-sdk"
 cd android
 pwsh -File .\build-en.ps1
-# 产物：android\DouyaHtmlStudio-2.0.0-en.apk
+# 产物：android\DouyaHtmlStudio-3.0.0-en.apk
 ```
 
 英文版与中文版的隔离点：Windows 侧 `APP_ID=DouyaHtmlStudioEN`、主程序 `DouyaHtmlStudioEN.exe`、安装目录 `Programs\Douya HTML Studio`、草稿目录 `%LOCALAPPDATA%\DouyaHtmlStudioEN`；Android 侧包名加 `.en`、label 为 `Douya HTML Studio`、导出目录为「下载/Douya HTML Studio」。
@@ -358,4 +383,6 @@ pwsh -File shot-installer.ps1 -Exe ..\build-en\dist\Setup.exe `
 
 Unlike GrapesJS / Puck / VvvebJs, which are libraries you integrate into your own app, this repo ships ready-to-install builds (Windows installer + Android APK) and a touch-first mobile editor.
 
-An **English edition** ships in the same v2.0.0 release: the whole UI, the Windows setup wizard and the user guide are in English, and it installs next to the Chinese build without touching it. It is generated from the Chinese sources by a dictionary-driven script (`node tools/i18n/make-en.mjs`) instead of being a second codebase, and every generated file is checked for left-over CJK text by the automated browser tests.
+An **English edition** ships in the same v3.0.0 release: the whole UI, the Windows setup wizard and the user guide are in English, and it installs next to the Chinese build without touching it. It is generated from the Chinese sources by a dictionary-driven script (`node tools/i18n/make-en.mjs`) instead of being a second codebase, and every generated file is checked for left-over CJK text by the automated browser tests.
+
+**v3.0.0 is a visual-only release.** Same features, same interactions, same exported HTML and page content as v2.0.0 — the chrome was redesigned: no glow shadows or decorative gradients (hierarchy is 1px borders plus lightness steps), every emoji replaced by one consistent inline SVG icon set (ICON_PATHS in core.js), 8px scrollbar gutters so nothing shifts sideways, cards that size to their content instead of forced equal heights, neutral surfaces with a single deep-green accent (#2D5F3F), no nested cards and no decorative pill badges, left-aligned text, and a three-level radius scale (6 / 12 / 50%). The version shows up in <meta name="version">, in APP_VERSION, in the status bar, and as a collapsible "What's new in v3.0.0" block inside the in-app guide.

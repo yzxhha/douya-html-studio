@@ -51,7 +51,7 @@
       var x = d.createElement('button');
       x.className = 'sheet-close';
       x.setAttribute('aria-label', '收起属性面板');
-      x.textContent = '✕';
+      x.innerHTML = svgIcon('close', 16);
       x.addEventListener('click', function (e) { e.preventDefault(); closeSheet(); });
       sheet.appendChild(x);
     }
@@ -183,8 +183,10 @@
       var tip = d.createElement('div');
       tip.className = 'tip-box';
       tip.style.marginTop = '12px';
-      tip.innerHTML = '小提示：画布右上角「预览」可以先看成品效果；误操作可以点顶栏的 ↶ 撤销。';
+      tip.innerHTML = '小提示：画布右上角「预览」可以先看成品效果；误操作可以点顶栏的撤销按钮。';
       wrap.appendChild(tip);
+      /* v3.0.0 更新日志（可折叠，内容在 core.js 里维护） */
+      wrap.appendChild(buildChangelog());
       body.appendChild(wrap);
     }, {
       title: '5 步做出第一个网页', cls: 'guide-modal', dismissable: true,

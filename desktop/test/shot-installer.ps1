@@ -18,6 +18,8 @@ public class W32b {
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
     [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
     [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+    [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
+    [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
 }
 "@
 
@@ -26,13 +28,19 @@ public class W32b {
 $env:__DPI_AWARE = '1'
 
 $exeName = [System.IO.Path]::GetFileNameWithoutExtension($Exe)
+# 先清掉同标题的残留安装程序（只认标题完全一致的自身进程），否则会截到上次遗留的最小化窗口
+Get-Process -Name $exeName -ErrorAction SilentlyContinue |
+    Where-Object { $_.MainWindowTitle -eq $ExactTitle } |
+    ForEach-Object { Write-Host "清理残留安装程序 pid=$($_.Id)"; try { Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue } catch {} }
+Start-Sleep -Milliseconds 600
+$before = @(Get-Process -Name $exeName -ErrorAction SilentlyContinue | ForEach-Object { $_.Id })
 $started = Start-Process -FilePath $Exe -PassThru
 $win = $null
-# 只在自己启动的进程（同名 Setup 进程）里找窗口，绝不碰其它程序
+# 只在自己这次启动的进程里找窗口，绝不碰其它程序
 for ($i = 0; $i -lt 60; $i++) {
     Start-Sleep -Milliseconds 500
     $win = Get-Process -Name $exeName -ErrorAction SilentlyContinue |
-        Where-Object { $_.MainWindowHandle -ne 0 -and $_.MainWindowTitle -eq $ExactTitle } |
+        Where-Object { $before -notcontains $_.Id -and $_.MainWindowHandle -ne 0 -and $_.MainWindowTitle -eq $ExactTitle } |
         Select-Object -First 1
     if ($win) { break }
 }
@@ -43,23 +51,49 @@ if (-not $win) {
 }
 
 Write-Host "window: $($win.MainWindowTitle)  pid=$($win.Id)"
+# 先把窗口置顶，保证截到的是它自己：SetForegroundWindow 在别的程序占着前台时会失败
+$HWND_TOPMOST = [IntPtr](-1)
+$HWND_NOTOPMOST = [IntPtr](-2)
+$SWP_NOMOVE_NOSIZE = 0x0003
 [void][W32b]::ShowWindow($win.MainWindowHandle, 9)
 [void][W32b]::SetForegroundWindow($win.MainWindowHandle)
-Start-Sleep -Milliseconds 1500
+Start-Sleep -Milliseconds 800
+[void][W32b]::SetWindowPos($win.MainWindowHandle, $HWND_TOPMOST, 0, 0, 0, 0, $SWP_NOMOVE_NOSIZE)
+Start-Sleep -Milliseconds 900
+$fg = [W32b]::GetForegroundWindow()
+Write-Host "foreground match: $($fg -eq $win.MainWindowHandle)"
 
+# 等窗口尺寸稳定（刚唤起时可能还在动画/还原中），连续两次一致且足够大再截图
 $r = New-Object W32b+RECT
-[void][W32b]::GetWindowRect($win.MainWindowHandle, [ref]$r)
-$inset = 14  # GetWindowRect 含 DWM 阴影与圆角外溢，向内裁掉一圈，避免带出桌面背景
-$r.Left += $inset; $r.Top += $inset; $r.Right -= $inset; $r.Bottom -= $inset
-$w = $r.Right - $r.Left
-$h = $r.Bottom - $r.Top
+$prevKey = ''
+for ($i = 0; $i -lt 30; $i++) {
+    [void][W32b]::GetWindowRect($win.MainWindowHandle, [ref]$r)
+    $key = "$($r.Left),$($r.Top),$($r.Right),$($r.Bottom)"
+    if (($r.Right - $r.Left) -gt 600 -and ($r.Bottom - $r.Top) -gt 400 -and $key -eq $prevKey) { break }
+    $prevKey = $key
+    Start-Sleep -Milliseconds 300
+}
+# 前台被别的程序占着时 SetForegroundWindow 会静默失败，这里重试到真正拿到前台再截屏
+$rF = New-Object W32b+RECT
+[void][W32b]::GetWindowRect($win.MainWindowHandle, [ref]$rF)
+$insetL = 14; $insetT = 10; $insetR = 14; $insetB = 14
+$w = ($rF.Right - $rF.Left) - $insetL - $insetR
+$h = ($rF.Bottom - $rF.Top) - $insetT - $insetB
 if ($w -le 100 -or $h -le 100) { Write-Error "窗口尺寸异常 ${w}x${h}"; exit 1 }
-Write-Host "rect: $($r.Left),$($r.Top) ${w}x${h}"
 
-$bmp = New-Object System.Drawing.Bitmap $w, $h
-$g = [System.Drawing.Graphics]::FromImage($bmp)
-# 屏幕拷贝（本进程已 DPI 感知，坐标即物理像素，比例正确）
-$g.CopyFromScreen($r.Left, $r.Top, 0, 0, $bmp.Size)
+$bmp = $null
+for ($try = 1; $try -le 10; $try++) {
+    [void][W32b]::SetForegroundWindow($win.MainWindowHandle)
+    Start-Sleep -Milliseconds 450
+    if ([W32b]::GetForegroundWindow() -eq $win.MainWindowHandle) {
+        $bmp = New-Object System.Drawing.Bitmap $w, $h
+        $g = [System.Drawing.Graphics]::FromImage($bmp)
+        $g.CopyFromScreen(($rF.Left + $insetL), ($rF.Top + $insetT), 0, 0, $bmp.Size)
+        Write-Host "foreground ok at try $try"
+        break
+    }
+}
+if (-not $bmp) { Write-Error "窗口始终没到前台（可能有人正在操作这台电脑），稍后重试"; exit 1 }
 $dir = Split-Path -Parent $Out
 if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir | Out-Null }
 # 圆角处会透出桌面背景，用窗口内部邻近像素把四个角补平（都是纯色区域，看不出接缝）
@@ -79,9 +113,11 @@ foreach ($f in $fills) {
     $brush.Dispose()
 }
 $bmp.Save($Out, [System.Drawing.Imaging.ImageFormat]::Png)
+$bmp.Save($Out, [System.Drawing.Imaging.ImageFormat]::Png)
 $g.Dispose(); $bmp.Dispose()
 Write-Host "saved: $Out  ${w}x${h}"
 
+[void][W32b]::SetWindowPos($win.MainWindowHandle, $HWND_NOTOPMOST, 0, 0, 0, 0, $SWP_NOMOVE_NOSIZE)
 [void][W32b]::PostMessage($win.MainWindowHandle, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero)
 Start-Sleep -Milliseconds 900
 # 只清理自己启动的安装程序进程
