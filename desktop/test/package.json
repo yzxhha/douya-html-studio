@@ -1,6 +1,6 @@
 {
   "name": "douya-html-studio-tests",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "豆芽HTML编辑器 · 桌面版与手机版的自动化测试",
   "scripts": {

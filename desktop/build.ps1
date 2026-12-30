@@ -22,11 +22,11 @@ $py = 'py'
 if (-not (Get-Command py -ErrorAction SilentlyContinue)) { $py = 'python' }
 
 function Invoke-PyInstaller {
-    param([string[]]$Args)
+    param([string[]]$PyArgs)
     $all = @('-m', 'PyInstaller', '--noconfirm', '--clean', '--onefile', '--windowed',
-             '--distpath', $dist, '--workpath', $work, '--specpath', $spec) + $Args
+             '--distpath', $dist, '--workpath', $work, '--specpath', $spec) + $PyArgs
     & $py @all
-    if ($LASTEXITCODE -ne 0) { throw "PyInstaller 打包失败：$($Args -join ' ')" }
+    if ($LASTEXITCODE -ne 0) { throw "PyInstaller 打包失败：$($PyArgs -join ' ')" }
 }
 
 Write-Host "== 清理 ==" -ForegroundColor Cyan

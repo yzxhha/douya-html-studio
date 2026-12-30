@@ -12,12 +12,35 @@
 
 | 平台 | 安装包 | 说明 |
 | --- | --- | --- |
-| Windows 10/11 | [豆芽HTML编辑器 v1.0.1 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v1.0.1/douya-html-studio-1.0.1-windows-setup.exe) | 双击 → 选安装位置 → 下一步，自动建桌面快捷方式，带卸载器 |
-| Android 7.0+ | [豆芽HTML编辑器 v1.0.1 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v1.0.1/douya-html-studio-1.0.1-android.apk) | 手机扫码/传输后安装，允许「安装未知来源应用」即可 |
+| Windows 10/11 | [豆芽HTML编辑器 v2.0.0 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v2.0.0/douya-html-studio-2.0.0-windows-setup.exe) | 双击 → 选安装位置 → 下一步，自动建桌面快捷方式，带卸载器 |
+| Android 7.0+ | [豆芽HTML编辑器 v2.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v2.0.0/douya-html-studio-2.0.0-android.apk) | 手机扫码/传输后安装，允许「安装未知来源应用」即可 |
 
 全部版本见 [Releases](https://github.com/yzxhha/douya-html-studio/releases)。
 
+> **装过 v1.0.x 的安卓用户请先卸载旧版再装 2.0.0**：v1.0.x 的 APK 里资源路径是坏的（打开只显示 `Not Found`，见 [issue #1](https://github.com/yzxhha/douya-html-studio/issues/1)），而且签名密钥与 2.0.0 不同，直接覆盖安装会报「签名冲突」。
+
 > 两个安装包都没有做代码签名：Windows 首次运行可能提示 SmartScreen（点「更多信息 → 仍要运行」），Android 会提示「未知来源」。源码就在这里，介意的话可以自己按下面的步骤编译。
+
+---
+
+## 更新日志
+
+### v2.0.0（2026-12-30）
+
+修掉 v1.0.1 安卓版「安装后只显示 Not Found」的问题，并让打包过程自己把这类问题拦下来：
+
+- **修复 issue #1：APK 内 assets 条目名用了反斜杠**。Windows 上的 `aapt2` 会把 `-A assets` 打成 `assets\www\index.html`，而 Android 的 `AssetManager` 只认 `assets/www/index.html`，读不到就抛 `IOException`，`LocalServer` 于是回了 404，页面上就是一行 `Not Found`。现在 `android/build.ps1` 在 zipalign 之前会用 `Repair-ApkEntryNames` 重写一遍 zip 条目名（压缩方式、时间戳原样保留，`resources.arsc` 与 PNG 仍是存储），并且打包时自检：只要还有反斜杠条目、或 `assets/www/index.html` 不在包里，直接构建失败。
+- **签名密钥改为固定存放**（`android/keystore/douya-debug.keystore`，不进 Git）。以前密钥生成在 `build/` 里，每次清理构建目录就换一把新钥匙，导致新版本装不上旧版本；现在同一台机器反复构建签名一致。
+- 版本号单一来源：`android/build.ps1` 顶部的 `$VERSION` / `$VERSION_CODE`，APK 文件名、`versionCode`、`versionName` 一起变。
+- 桌面版与安卓版统一到 2.0.0（程序内版本号、EXE 文件属性、安装程序标题同步更新）。
+
+### v1.0.1（2026-12-20）
+
+首发版本的文档与下载入口完善。
+
+### v1.0.0（2026-12-19）
+
+首发：Windows 桌面版 + Android 版。
 
 ---
 
@@ -177,13 +200,13 @@ $env:JAVA_HOME        = "C:\path\to\jdk-17"
 $env:ANDROID_SDK_ROOT = "C:\path\to\android-sdk"
 cd android
 powershell -ExecutionPolicy Bypass -File .\build.ps1
-# 产物：android\豆芽HTML编辑器-1.0.0.apk（已签名，可直接安装）
+# 产物：android\豆芽HTML编辑器-2.0.0.apk（已签名，可直接安装）
 ```
 
 说明：
 
 - 包名 `com.douya.htmlstudio`，`minSdk 21`、`targetSdk 34`，只申请 `INTERNET`（仅用于 127.0.0.1 回环）与 Android 9 及以下的存储写入权限。
-- 签名默认用脚本自动生成的演示 keystore（`build/douya-debug.keystore`，密码 `douya123`）。**要发布到应用商店请换成你自己的密钥**，否则后续升级会因为签名不一致装不上。
+- 签名默认用脚本首次运行时生成的演示 keystore（`android/keystore/douya-debug.keystore`，密码 `douya123`），这个文件已在 `.gitignore` 里，`build/` 被清理也不会丢，所以同一台机器反复构建签名一致。**要发布到应用商店请换成你自己的密钥**。
 - 图标由 `android/assets-icon-src.png`（1536×1536）生成：`python tools/make-icons.py`。
 
 ---

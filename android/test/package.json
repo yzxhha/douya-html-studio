@@ -1,6 +1,6 @@
 {
   "name": "douya-html-studio-android-tests",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "豆芽HTML编辑器 · 安卓版前端自动化测试（无需模拟器，用 Chrome 模拟手机视口）",
   "scripts": {

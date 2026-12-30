@@ -17,7 +17,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 APP_ID = "DouyaHtmlStudio"
 APP_TITLE = "豆芽HTML编辑器"
-VERSION = "1.0.0"
+VERSION = "2.0.0"
 CREATE_NO_WINDOW = 0x08000000 if os.name == "nt" else 0
 
 LAST_ACTIVITY = [time.time()]
