@@ -81,6 +81,22 @@ const shot = (page, name) => page.screenshot({ path: path.join(OUT, `${lang}-${n
         await page.evaluate(() => switchTab('templates'));
         await wait(700);
         await shot(page, 'desktop-templates');
+
+        // 深色模式（画布保持白底）
+        await page.evaluate(() => applyTheme('dark'));
+        await wait(600);
+        await shot(page, 'desktop-dark');
+
+        // 导出前确认：整屏预览 + 平板宽度
+        await page.evaluate(() => { applyTheme('light'); openExportConfirm(); });
+        await wait(900);
+        await page.evaluate(() => {
+            const bs = [...document.querySelectorAll('.preview-toolbar .seg button')];
+            if (bs[1]) bs[1].click();
+        });
+        await wait(700);
+        await shot(page, 'desktop-export');
+        await page.evaluate(() => closeModal());
         await page.close();
         server.close();
     }

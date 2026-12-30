@@ -63,6 +63,8 @@ var ICON_PATHS = {
   rocket: '<path d="M13.5 4.5c3.3 0 6 2.7 6 6 0 4-5 8-9 10-1.4.7-2.5 1-2.5 1s-.3-1.1.4-2.5c2-4 6-9 10-9"/><path d="M9 15l-3.5.5.5-3.5"/>',
   layout: '<rect x="4" y="4.5" width="16" height="15" rx="2"/><path d="M4 9h16M9.5 9v10.5"/>',
   artboard: '<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 3.5v17M16 3.5v17M3.5 8h17M3.5 16h17"/>',
+  carousel: '<rect x="3.5" y="6" width="13" height="12" rx="2"/><path d="M19.5 9.5v5A1.5 1.5 0 0 1 18 16"/><circle cx="7.6" cy="12" r="1"/><circle cx="12.4" cy="12" r="1"/>',
+  theme: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
   ticket: '<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h13A1.5 1.5 0 0 1 20 8.5v2a1.6 1.6 0 0 0 0 3v2A1.5 1.5 0 0 1 18.5 17h-13A1.5 1.5 0 0 1 4 15.5v-2a1.6 1.6 0 0 0 0-3z"/><path d="M12 9v6"/>'
 };
 function svgIcon(name, size) {
@@ -71,26 +73,26 @@ function svgIcon(name, size) {
   return '<svg class="ic" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + d + '</svg>';
 }
 
-/* ---------- v3.0.0 更新日志（帮助弹窗里以可折叠区块展示，桌面端与手机端共用） ---------- */
+/* ---------- 更新日志（帮助弹窗里以可折叠区块展示，桌面端与手机端共用） ---------- */
 /* 版本号单一来源：改版本时只改这里，索引页 meta、状态栏、帮助弹窗都读它 */
-var APP_VERSION = '3.0.0';
+var APP_VERSION = '3.1.0';
 
-var CHANGELOG_V3 = [
-  '去掉发光阴影与装饰渐变，层级改用 1px 实线边框和明度色阶',
-  'Emoji 换成统一的线性 SVG 图标（20 视口 / 1.5 描边 / 继承 currentColor）',
-  '滚动区域预留 8px 滚动条位置，出现滚动条时界面不左右跳动',
-  '卡片不再强制等高，模块与模板卡片由内容自然撑开，常用模块占更大面积',
-  '中性底色加单一深绿强调色（#2D5F3F），用透明度做层次',
-  '删除装饰性胶囊标签，只保留有真实含义的状态显示',
-  '消除卡片套卡片，改用间距与 1px 分割线分区',
-  '文本默认左对齐，只有缺省插画使用居中',
-  '圆角三级规范：控件 6px、容器 12px、圆形 50%',
-  '空泛文案改成具体动作，例如「套用模板」「从电脑选择图片」'
+var CHANGELOG_V31 = [
+  '撤销历史改为 30 步，长页面连续操作时内存不再持续上涨',
+  '新增深色模式：顶栏一键切换，选择会记住，首次启动跟随系统主题；画布与导出页面仍是白底',
+  '新增两个模板：作品集、简易博客',
+  '预览支持平板宽度（768），导出前先在整屏预览里确认再保存',
+  '吸附新增页面三分点与中线，出现彩色参考线时显示“居中 / 三分点”',
+  '新增轮播图模块：纯 CSS 滚动吸附，点小圆点切换，导出仍是单文件',
+  '编辑器界面支持中英即时切换（词典见 js/i18n-dict.js），不影响画布内容与导出结果',
+  '状态栏显示上次自动保存的时间'
 ];
+var CHANGELOG_V3 = CHANGELOG_V31.slice();
+
 function buildChangelog() {
   var log = document.createElement('details');
   log.className = 'changelog';
-  log.innerHTML = '<summary>v3.0.0 更新日志（视觉重构 10 项）</summary><ol>' +
+  log.innerHTML = '<summary>v' + APP_VERSION + ' 更新日志</summary><ol>' +
     CHANGELOG_V3.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>';
   return log;
 }
@@ -161,6 +163,7 @@ var MODULES = [
   { type: 'input', icon: 'input', name: '输入框' },
   { type: 'nav', icon: 'nav', name: '导航栏' },
   { type: 'icon', icon: 'icon', name: '图标' },
+  { type: 'carousel', icon: 'carousel', name: '轮播图' },
   { type: 'video', icon: 'video', name: '视频' },
   { type: 'divider', icon: 'divider', name: '分隔线' },
   { type: 'html', icon: 'html', name: 'HTML代码' }
@@ -174,6 +177,7 @@ var TYPE_META = {
   input: { icon: 'input', name: '输入框' },
   nav: { icon: 'nav', name: '导航栏' },
   icon: { icon: 'icon', name: '图标' },
+  carousel: { icon: 'carousel', name: '轮播图' },
   video: { icon: 'video', name: '视频' },
   divider: { icon: 'divider', name: '分隔线' },
   html: { icon: 'html', name: 'HTML代码' }
@@ -195,6 +199,13 @@ var RUNTIME_CSS = [
   '.da-hover-underline:hover .da-btn-txt{text-decoration:underline;text-underline-offset:4px}',
   '.da-input{width:100%;height:100%;border:0;background:transparent;color:inherit;font:inherit;outline:none;padding:0}',
   '.da-input::placeholder{color:#9aa4b2}',
+  '.da-carousel{position:relative;width:100%;height:100%;overflow:hidden;border-radius:inherit}',
+  '.da-carousel-track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}',
+  '.da-carousel-track::-webkit-scrollbar{display:none}',
+  '.da-slide{flex:0 0 100%;height:100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:24px;font-weight:600;letter-spacing:.02em;padding:0 24px}',
+  '.da-carousel-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;gap:6px;justify-content:center}',
+  '.da-dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer}',
+  '.da-dot.on{background:#fff}',
   '@keyframes daFadeIn{from{opacity:0}to{opacity:1}}',
   '@keyframes daFadeUp{from{opacity:0;transform:translateY(42px)}to{opacity:1;transform:none}}',
   '@keyframes daFadeDown{from{opacity:0;transform:translateY(-42px)}to{opacity:1;transform:none}}',
@@ -293,6 +304,10 @@ function createElement(type, x, y) {
     case 'icon':
       size = { w: 84, h: 84 };
       p.text = '🌱'; p.fontSize = 48; p.align = 'center'; p.valign = 'center';
+      break;
+    case 'carousel':
+      size = { w: 640, h: 320 };
+      p.slides = '第一屏\n第二屏\n第三屏'; p.radius = 12; p.shadow = 'md';
       break;
     case 'video':
       size = { w: 560, h: 315 };
@@ -436,6 +451,22 @@ function buildInner(node, el, opts) {
       break;
     case 'divider':
       html = '';
+      break;
+    case 'carousel':
+      var CAR_PALETTE = ['#2d5f3f', '#c2477a', '#23282b', '#3b6ea5', '#8a5a2b'];
+      var slides = String(p.slides || '').split('\n').filter(function (line, i) {
+        return i < 6 && String(line).trim() !== '';
+      });
+      if (!slides.length) slides = ['第一屏'];
+      html = '<div class="da-carousel"><div class="da-carousel-track">' +
+        slides.map(function (s, i) {
+          return '<div class="da-slide" style="background:' + CAR_PALETTE[i % CAR_PALETTE.length] + '">' +
+            escapeText(String(s).trim()) + '</div>';
+        }).join('') + '</div><div class="da-carousel-dots">' +
+        slides.map(function (s, i) {
+          return '<button class="da-dot' + (i === 0 ? ' on' : '') + '" type="button" data-index="' + i +
+            '" aria-label="slide ' + (i + 1) + '"></button>';
+        }).join('') + '</div></div>';
       break;
     case 'html':
       html = '<div style="width:100%' + (opts.export ? '' : ';pointer-events:none') + '">' + (p.code || '') + '</div>';
@@ -585,8 +616,16 @@ function flashSave() {
   clearTimeout(flashSave._t);
   flashSave._t = setTimeout(function () {
     s.classList.remove('pending');
-    s.textContent = '已自动保存';
+    s.textContent = savedTimeText();
   }, 420);
+}
+/* 状态栏显示上次保存到本机的时间，让人知道草稿有多新 */
+function savedTimeText() {
+  var t = Number(LS.get('douya_saved_at') || 0);
+  if (!t) return '已自动保存';
+  var d = new Date(t);
+  var p = function (n) { return (n < 10 ? '0' : '') + n; };
+  return '已自动保存 ' + p(d.getHours()) + ':' + p(d.getMinutes());
 }
 
 /* ---------- 本机存储（file:// 下也安全） ---------- */
@@ -598,8 +637,10 @@ var LS = {
 /* ---------- 保存 / 读取 ---------- */
 var doSave = debounce(function () {
   if (!state.ready) return;
-  if (LS.set(APP_KEY, JSON.stringify(state.project))) flashSave();
-  else toast('本机存储不可用，请用「另存项目」备份');
+  if (LS.set(APP_KEY, JSON.stringify(state.project))) {
+    LS.set('douya_saved_at', String(Date.now()));
+    flashSave();
+  } else toast('本机存储不可用，请用「另存项目」备份');
 }, 260);
 function save() { doSave(); }
 
@@ -632,7 +673,7 @@ function pushHistory(tag) {
   if (tag && lastHistory.tag === tag && (now - lastHistory.time) < 900) { lastHistory.time = now; return; }
   lastHistory = { tag: tag || null, time: now };
   hist.undo.push(JSON.stringify(state.project));
-  if (hist.undo.length > 60) hist.undo.shift();
+  if (hist.undo.length > 30) hist.undo.shift();  /* 30 步足够，长期编辑不涨内存 */
   hist.redo.length = 0;
   updateHistoryButtons();
 }
@@ -820,13 +861,15 @@ function onPagePointerDown(e) {
 
 function snapTargets(el) {
   var W = state.project.page.width;
-  var xs = [0, W / 2, W], ys = [];
+  var H = state.project.page.minHeight || 900;
+  /* 页面三分点 + 中线都参与吸附：排版的常见落点 */
+  var xs = [0, Math.round(W / 3), W / 2, Math.round(W * 2 / 3), W];
+  var ys = [0, Math.round(H / 3), H / 2, Math.round(H * 2 / 3)];
   state.project.elements.forEach(function (o) {
     if (o.id === el.id || o.hidden) return;
     xs.push(o.x, o.x + o.w / 2, o.x + o.w);
     ys.push(o.y, o.y + o.h / 2, o.y + o.h);
   });
-  ys.push(0);
   return { xs: xs, ys: ys };
 }
 function snapAxis(val, size, targets, tol) {
@@ -840,10 +883,28 @@ function snapAxis(val, size, targets, tol) {
   });
   return best;
 }
+/* 对齐到页面中线/三分点时给出文字提示，其它情况只画线 */
+function guideLabel(axis, pos) {
+  var W = state.project.page.width, H = state.project.page.minHeight || 900;
+  var mid = axis === 'x' ? W / 2 : H / 2;
+  if (Math.abs(pos - mid) < 1) return '居中';
+  var third = axis === 'x' ? W / 3 : H / 3;
+  if (Math.abs(pos - third) < 1.5 || Math.abs(pos - third * 2) < 1.5) return '三分点';
+  return '';
+}
 function showGuide(axis, pos) {
   var gx = $('#guideX'), gy = $('#guideY');
-  if (axis === 'x' && gx) { gx.style.display = 'block'; gx.style.left = pos + 'px'; }
-  if (axis === 'y' && gy) { gy.style.display = 'block'; gy.style.top = pos + 'px'; }
+  var label = guideLabel(axis, pos);
+  if (axis === 'x' && gx) {
+    gx.style.display = 'block';
+    gx.style.left = pos + 'px';
+    gx.setAttribute('data-label', label);
+  }
+  if (axis === 'y' && gy) {
+    gy.style.display = 'block';
+    gy.style.top = pos + 'px';
+    gy.setAttribute('data-label', label);
+  }
 }
 function hideGuides() {
   var gx = $('#guideX'), gy = $('#guideY');

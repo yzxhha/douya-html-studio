@@ -279,6 +279,20 @@ function elementPanel(el) {
     contentRows.push(codeRow);
     contentRows.push(mk('p', 'hint', 'The content goes into the page as-is; handy for analytics code or third-party widgets.'));
   }
+  if (el.type === 'carousel') {
+    var slideRow = mk('div', 'row');
+    slideRow.style.alignItems = 'flex-start';
+    slideRow.appendChild(mk('label', null, 'Slide text'));
+    var sf = mk('div', 'field');
+    var sta = mk('textarea', 'inp');
+    sta.rows = 4;
+    sta.value = String(p.slides || '');
+    sta.addEventListener('input', function () { upd({ slides: sta.value }, false); });
+    sf.appendChild(sta);
+    slideRow.appendChild(sf);
+    contentRows.push(slideRow);
+    contentRows.push(mk('p', 'hint', 'One slide per line, up to 6. Background colours are assigned in order, and the dots switch slides in the exported file.'));
+  }
   if (el.type === 'card' || el.type === 'shape' || el.type === 'divider') {
     contentRows.push(mk('p', 'hint', el.type === 'card'
       ? 'A card is a solid or gradient container: add the card first, then layer text and images on top (adjust layer order below).'
@@ -488,6 +502,8 @@ function buildTemplates() {
   if (!list) return;
   list.innerHTML = '';
   (window.TEMPLATES || []).forEach(function (t) {
+    var en = window.TEMPLATE_EN && window.TEMPLATE_EN[t.id];
+    var useEn = !!(en && window.I18N && I18N.getLang() === 'en');
     var card = mk('div', 'template-card');
     var thumb = mk('div', 'tpl-thumb');
     thumb.style.background = t.thumbBg;
@@ -496,7 +512,8 @@ function buildTemplates() {
       '<div class="tpl-bar tpl-bar-2" style="left:12px;top:26px;width:78px;height:5px"></div>' +
       '<div class="tpl-bar tpl-bar-btn" style="left:12px;bottom:14px;width:46px;height:14px"></div>';
     var meta = mk('div', 'tpl-meta');
-    meta.innerHTML = '<div class="tpl-name">' + t.name + '</div><div class="tpl-desc">' + t.desc + '</div>';
+    meta.innerHTML = '<div class="tpl-name">' + (useEn ? en.name : t.name) + '</div><div class="tpl-desc">' +
+      (useEn ? en.desc : t.desc) + '</div>';
     card.appendChild(thumb); card.appendChild(meta);
     card.addEventListener('click', function () { applyTemplate(t); });
     list.appendChild(card);

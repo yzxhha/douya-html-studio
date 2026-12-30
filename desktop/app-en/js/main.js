@@ -47,6 +47,15 @@ var EXPORT_JS = [
   '  [].slice.call(document.querySelectorAll(\'.da-el[data-trigger="click"]\')).forEach(function(n){',
   '    n.addEventListener("click",function(){n.classList.remove("da-clicked");void n.offsetWidth;n.classList.add("da-clicked");});',
   '  });',
+  '  [].slice.call(document.querySelectorAll(".da-carousel")).forEach(function(c){',
+  '    var track=c.querySelector(".da-carousel-track"),dots=c.querySelectorAll(".da-dot");',
+  '    if(!track||!dots.length)return;',
+  '    function paint(){var i=Math.round(track.scrollLeft/(track.clientWidth||1));',
+  '      [].forEach.call(dots,function(d,k){d.className="da-dot"+(k===i?" on":"");});}',
+  '    [].forEach.call(dots,function(d){d.addEventListener("click",function(){',
+  '      track.scrollTo({left:track.clientWidth*Number(d.dataset.index||0),behavior:"smooth"});});});',
+  '    track.addEventListener("scroll",function(){clearTimeout(c._t);c._t=setTimeout(paint,90);});',
+  '  });',
   '})();'
 ].join('\n');
 
@@ -162,23 +171,37 @@ function openModal(build, opts) {
   return { modal: modal, body: body };
 }
 
-/* ---------- preview ---------- */
-function openPreview(device) {
-  var html = buildExportHTML();
-  var r = openModal(function (body, modal) {
+/* ---------- Preview (desktop / tablet / phone) ---------- */
+var PREVIEW_DEVICES = [
+  { label: 'Desktop', cls: '' },
+  { label: 'Tablet', cls: 'tablet' },
+  { label: 'Mobile', cls: 'mobile' }
+];
+
+function previewBody(html, opts) {
+  opts = opts || {};
+  return function (body, modal) {
     modal.classList.add('preview-modal');
+    if (opts.cls) modal.classList.add(opts.cls);
     var tb = mk('div', 'preview-toolbar');
-    tb.innerHTML = '<span class="preview-hint">Preview matches the exported file</span><span style="flex:1"></span>';
+    tb.innerHTML = '<span class="preview-hint">' + escapeText(opts.hint || 'The preview matches the exported file') + '</span><span style="flex:1"></span>';
     var seg = mk('div', 'seg');
-    var bDesk = mk('button', 'active', 'Desktop');
-    var bMob = mk('button', '', 'Mobile');
-    seg.appendChild(bDesk); seg.appendChild(bMob);
-    tb.appendChild(seg);
     var wrap = mk('div', 'preview-stage');
     var iframe = mk('iframe', 'preview-frame');
     iframe.setAttribute('title', 'Preview');
     iframe.srcdoc = html;
     wrap.appendChild(iframe);
+    var btns = PREVIEW_DEVICES.map(function (d) {
+      var b = mk('button', d.cls ? '' : 'active', d.label);
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        iframe.className = 'preview-frame' + (d.cls ? ' ' + d.cls : '');
+      });
+      seg.appendChild(b);
+      return b;
+    });
+    tb.appendChild(seg);
     body.appendChild(tb);
     body.appendChild(wrap);
     body.style.padding = '0';
@@ -186,16 +209,63 @@ function openPreview(device) {
     body.style.display = 'flex';
     body.style.flexDirection = 'column';
     body.style.minHeight = '0';
-    bDesk.addEventListener('click', function () {
-      bDesk.classList.add('active'); bMob.classList.remove('active');
-      iframe.classList.remove('mobile');
-    });
-    bMob.addEventListener('click', function () {
-      bMob.classList.add('active'); bDesk.classList.remove('active');
-      iframe.classList.add('mobile');
-    });
-  }, { title: 'Page preview', width: 'min(1280px,94vw)' });
+  };
+}
+
+function openPreview() {
+  var html = buildExportHTML();
+  var r = openModal(previewBody(html, {}), { title: 'Page preview', width: 'min(1280px,94vw)' });
   r.modal.style.height = 'min(880px,92vh)';
+}
+
+/* Export confirmation: see the whole page first, then decide to save */
+function openExportConfirm() {
+  var html = buildExportHTML();
+  var r = openModal(previewBody(html, { hint: 'This is the file that will be saved to your computer', cls: 'export-confirm' }), {
+    title: 'Confirm export', width: 'min(1280px,94vw)',
+    footer: [
+      { label: 'Back to editing', onClick: closeModal },
+      { label: 'Export', primary: true, onClick: function () { closeModal(); exportHTML(); } }
+    ]
+  });
+  r.modal.style.height = 'min(880px,92vh)';
+}
+
+/* ---------- Light / dark theme ---------- */
+var THEME_KEY = 'douya_theme';
+
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+  var b = $('#btnTheme');
+  if (!b) return;
+  if (window.I18N) { I18N.syncTitles(); return; }
+  b.title = t === 'dark' ? 'Switch to light' : 'Switch to dark';
+  b.setAttribute('aria-label', b.title);
+}
+
+function toggleTheme() {
+  var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  LS.set(THEME_KEY, next);
+  toast(next === 'dark' ? 'Switched to dark mode' : 'Switched to light mode');
+}
+
+function bootTheme() {
+  var saved = LS.get(THEME_KEY);
+  var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(saved || (sysDark ? 'dark' : 'light'));
+}
+
+/* ---------- Interface language ---------- */
+function toggleLang() {
+  if (!window.I18N) return;
+  var next = I18N.toggle();
+  buildModules();
+  buildTemplates();
+  buildPanel();
+  refreshLayers();
+  updateStatus();
+  toast(next === 'en' ? 'Interface switched to English' : 'Interface switched to Chinese');
 }
 
 /* ---------- guide ---------- */
@@ -279,7 +349,9 @@ function wireTopbar() {
       else if (act === 'zoom-out') setZoom(state.zoom - 0.1);
       else if (act === 'zoom-reset') fitZoom();
       else if (act === 'preview') openPreview();
-      else if (act === 'export') exportHTML();
+      else if (act === 'export') openExportConfirm();
+      else if (act === 'theme') toggleTheme();
+      else if (act === 'lang') toggleLang();
       else if (act === 'help') openGuide();
       else if (act === 'project-save') saveProjectFile();
       else if (act === 'project-open') openProjectFile();
@@ -427,6 +499,7 @@ function wirePage() {
 /* ---------- boot ---------- */
 function init() {
   injectRuntimeCss();
+  bootTheme();
   state.project = loadProject();
   state.grid = false;
   state.ready = true;

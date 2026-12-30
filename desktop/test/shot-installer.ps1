@@ -83,6 +83,8 @@ if ($w -le 100 -or $h -le 100) { Write-Error "窗口尺寸异常 ${w}x${h}"; exi
 
 $bmp = $null
 for ($try = 1; $try -le 10; $try++) {
+    # 前台锁：先给系统发一次 ALT（用户输入才算"用户操作"），SetForegroundWindow 才不会被静默拒绝
+    try { [System.Windows.Forms.SendKeys]::SendWait('%') } catch {}
     [void][W32b]::SetForegroundWindow($win.MainWindowHandle)
     Start-Sleep -Milliseconds 450
     if ([W32b]::GetForegroundWindow() -eq $win.MainWindowHandle) {

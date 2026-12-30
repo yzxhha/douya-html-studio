@@ -17,7 +17,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 APP_ID = "DouyaHtmlStudioEN"
 APP_TITLE = "Douya HTML Studio"
-VERSION = "3.0.0"
+VERSION = "3.1.0"
 CREATE_NO_WINDOW = 0x08000000 if os.name == "nt" else 0
 
 LAST_ACTIVITY = [time.time()]

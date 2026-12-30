@@ -208,5 +208,100 @@ var TEMPLATES = [
         minHeight: 980, bgType: 'gradient', bgColor: '#f4f9fc', bgColor2: '#e8f2f8', bgAngle: 170
       });
     }
+  },
+  {
+    id: 'portfolio',
+    name: 'Portfolio',
+    desc: 'Name banner plus three project cards, good for job hunting or freelance work',
+    icon: 'artboard',
+    thumbBg: '#23282b',
+    build: function () {
+      var els = [];
+      els.push(TE('shape', 0, 0, 1200, 250, {
+        bgType: 'color', bgColor: '#1f2426', radius: 0
+      }));
+      els.push(TE('text', 80, 64, 720, 56, {
+        text: 'Li Ming · Front-end developer', fontSize: 34, fontWeight: 700, color: '#ffffff', lineHeight: 1.35
+      }, A('fadeUp')));
+      els.push(TE('text', 80, 132, 640, 44, {
+        text: 'I build pages that work, without the fluff.', fontSize: 16, color: '#b7c0ba'
+      }, A('fadeUp', 90)));
+      els.push(TE('text', 80, 186, 640, 32, {
+        text: 'hello@example.com · open to remote work', fontSize: 13, color: '#8b968f'
+      }, A('fadeUp', 150)));
+      var works = [
+        { t: 'Tool site', d: 'Everyday utilities gathered into one page that works offline.' },
+        { t: 'Component library', d: 'Thirty pure-CSS components with no framework.' },
+        { t: 'Small plugin', d: 'A drag-to-sort helper that weighs 4 KB.' }
+      ];
+      works.forEach(function (w, i) {
+        var x = 80 + i * 380;
+        els.push(TE('card', x, 330, 320, 250, {
+          bgType: 'color', bgColor: '#ffffff', radius: 12, borderWidth: 1, borderColor: '#e3e8e5', shadow: 'sm'
+        }, A('fadeUp', i * 110)));
+        els.push(TE('text', x + 24, 360, 272, 40, {
+          text: w.t, fontSize: 20, fontWeight: 700, color: '#1a1f24'
+        }, A('fadeUp', i * 110 + 40)));
+        els.push(TE('text', x + 24, 408, 272, 120, {
+          text: w.d, fontSize: 14, color: '#4d565f', lineHeight: 1.85
+        }, A('fadeUp', i * 110 + 90)));
+        els.push(TE('button', x + 24, 512, 132, 42, {
+          text: 'View details', fontSize: 13, fontWeight: 600, color: '#ffffff',
+          bgType: 'color', bgColor: '#2d5f3f', radius: 6, align: 'center', valign: 'center',
+          href: '#', target: '_self', hover: 'darken'
+        }, A('fadeUp', i * 110 + 140)));
+      });
+      els.push(TE('divider', 80, 640, 1040, 1, { bgType: 'color', bgColor: '#e3e8e5' }));
+      els.push(TE('text', 80, 664, 640, 32, {
+        text: 'Looking for front-end or full-stack work — happy to talk any time.', fontSize: 15, color: '#4d565f'
+      }));
+      return mkProject('My portfolio', els, { minHeight: 800, bgColor: '#ffffff' });
+    }
+  },
+  {
+    id: 'blog',
+    name: 'Simple blog',
+    desc: 'Title, post list and dividers. One page is enough to start writing.',
+    icon: 'page',
+    thumbBg: '#f1f3f6',
+    build: function () {
+      var els = [];
+      els.push(TE('text', 80, 60, 800, 56, {
+        text: 'Notes', fontSize: 36, fontWeight: 800, color: '#1a1f24', lineHeight: 1.3
+      }, A('fadeUp')));
+      els.push(TE('text', 80, 122, 700, 36, {
+        text: 'Updated whenever something comes to mind.', fontSize: 15, color: '#8a929b'
+      }, A('fadeUp', 80)));
+      var posts = [
+        { d: '2026-12-01', t: 'How to build a landing page', s: 'Say the one thing clearly first; colours and motion come later.' },
+        { d: '2026-12-08', t: 'Why I skip frameworks', s: 'Not against frameworks — this kind of tool just doesn\'t need one.' },
+        { d: '2026-12-15', t: 'Export a page as a single file', s: 'One .html file you can send to anyone and open with a double click.' }
+      ];
+      posts.forEach(function (p, i) {
+        var y = 200 + i * 190;
+        els.push(TE('text', 80, y, 160, 26, { text: p.d, fontSize: 13, color: '#8a929b' }));
+        els.push(TE('text', 80, y + 30, 800, 44, {
+          text: p.t, fontSize: 24, fontWeight: 700, color: '#1a1f24', lineHeight: 1.4
+        }, A('fadeUp', i * 100)));
+        els.push(TE('text', 80, y + 78, 860, 56, {
+          text: p.s, fontSize: 15, color: '#4d565f', lineHeight: 1.8
+        }, A('fadeUp', i * 100 + 50)));
+        els.push(TE('divider', 80, y + 148, 1040, 1, { bgType: 'color', bgColor: '#e3e8e5' }));
+      });
+      els.push(TE('text', 80, 800, 1040, 30, {
+        text: '© 2026 My blog · made with Douya HTML Studio', fontSize: 13, color: '#9aa4b2'
+      }));
+      return mkProject('My blog', els, { minHeight: 900, bgColor: '#ffffff' });
+    }
   }
 ];
+
+/* Template names for the runtime English switch (the English package is already English; this only serves the live switch in the Chinese package) */
+var TEMPLATE_EN = {
+  blank: { name: 'Blank canvas', desc: 'Start from scratch and place every element yourself.' },
+  landing: { name: 'Product landing page', desc: 'Hero headline, two buttons and three feature cards.' },
+  personal: { name: 'Personal page', desc: 'Avatar, short intro and work samples for freelancers.' },
+  signup: { name: 'Event sign-up', desc: 'Event details on the left, sign-up form on the right.' },
+  portfolio: { name: 'Portfolio', desc: 'Name banner plus three project cards for showing your work.' },
+  blog: { name: 'Simple blog', desc: 'Title, post list and dividers. One page is enough to start.' }
+};

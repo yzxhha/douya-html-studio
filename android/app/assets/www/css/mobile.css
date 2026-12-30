@@ -115,3 +115,13 @@ html.mobile-ui button,html.mobile-ui .module-card,html.mobile-ui .template-card{
   .mobile-fab{bottom:64px}
   .side-body{max-height:96px}
 }
+
+/* ---------- 深色模式：手机端白底容器跟着主题变，画布仍是白底（所见即所得） ---------- */
+:root[data-theme="dark"] .sidebar.left,
+:root[data-theme="dark"] .sidebar.right,
+:root[data-theme="dark"] .sheet-grip{background:var(--panel)}
+:root[data-theme="dark"] .sheet-close{background:var(--surface);border-color:var(--line);color:var(--ink-2)}
+:root[data-theme="dark"] .sheet-grip::before{background:var(--line)}
+:root[data-theme="dark"] .mobile-fab{color:#12181a}
+/* 手机上不显示语言切换：英文用独立的英文安装包 */
+@media (max-width: 900px){ [data-act="lang"]{display:none !important} }

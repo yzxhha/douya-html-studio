@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="version" content="3.0.0">
+<meta name="version" content="3.1.0">
 <title>Douya HTML Studio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232d5f3f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20V10'/%3E%3Cpath d='M12 10C12 6.5 9.6 4.5 6 4.5c0 3.6 2.4 5.5 6 5.5z'/%3E%3Cpath d='M12 12.5c0-3 2.2-4.8 5.6-4.8 0 3-2.2 4.8-5.6 4.8z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/mobile.css">
+<script src="js/i18n-dict.js"></script>
+<script src="js/i18n.js"></script>
 </head>
 <body>
 <div id="app">
@@ -19,46 +21,49 @@
     </div>
 
     <div class="tb-group">
-      <button class="tb" data-act="new" title="New page">New</button>
-      <button class="tb" data-act="project-open" title="Open a saved project file">Open</button>
-      <button class="tb" data-act="project-save" title="Save the project to a file (Ctrl+S saves to this computer)">Save project</button>
+      <button class="tb" data-act="new" data-i18n="New" title="New page">New</button>
+      <button class="tb" data-act="project-open" data-i18n="Open" title="Open a saved project file">Open</button>
+      <button class="tb" data-act="project-save" data-i18n="Save project" title="Save the project to a file (Ctrl+S saves to this computer)">Save project</button>
     </div>
 
     <div class="tb-sep"></div>
 
     <div class="tb-group">
-      <button class="tb tb-icon" data-act="undo" id="btnUndo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8H5V5"/><path d="M5.5 8.5A7.5 7.5 0 1 1 6 16"/></svg></button>
-      <button class="tb tb-icon" data-act="redo" id="btnRedo" title="Redo (Ctrl+Y)" aria-label="Redo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8h3V5"/><path d="M18.5 8.5A7.5 7.5 0 1 0 18 16"/></svg></button>
+      <button class="tb tb-icon" data-act="undo" id="btnUndo" title="Undo (Ctrl+Z)" aria-label="Undo" data-i18n-title="Undo (Ctrl+Z)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8H5V5"/><path d="M5.5 8.5A7.5 7.5 0 1 1 6 16"/></svg></button>
+      <button class="tb tb-icon" data-act="redo" id="btnRedo" title="Redo (Ctrl+Y)" aria-label="Redo" data-i18n-title="Redo (Ctrl+Y)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8h3V5"/><path d="M18.5 8.5A7.5 7.5 0 1 0 18 16"/></svg></button>
     </div>
 
     <div class="tb-sep"></div>
 
     <div class="tb-group zoom-group">
-      <button class="tb tb-icon" data-act="zoom-out" title="Shrink" aria-label="Shrink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M8.5 11h5M16 16l4 4"/></svg></button>
+      <button class="tb tb-icon" data-act="zoom-out" title="Shrink" aria-label="Shrink" data-i18n-title="Shrink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M8.5 11h5M16 16l4 4"/></svg></button>
       <span class="zoom-val" id="zoomVal">100%</span>
-      <button class="tb tb-icon" data-act="zoom-in" title="Grow" aria-label="Grow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M8.5 11h5M11 8.5v5M16 16l4 4"/></svg></button>
-      <button class="tb tb-icon" data-act="zoom-reset" title="Reset to 100%" aria-label="Reset to 100%"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"/></svg></button>
+      <button class="tb tb-icon" data-act="zoom-in" title="Grow" aria-label="Grow" data-i18n-title="Grow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M8.5 11h5M11 8.5v5M16 16l4 4"/></svg></button>
+      <button class="tb tb-icon" data-act="zoom-reset" title="Reset to 100%" aria-label="Reset to 100%" data-i18n-title="Reset to 100%"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"/></svg></button>
     </div>
 
     <div class="tb-spacer"></div>
 
     <label class="switch" title="Show alignment grid">
       <input type="checkbox" id="gridToggle">
-      <span>Grid</span>
+      <span data-i18n="Grid">Grid</span>
     </label>
 
-    <button class="tb" data-act="help" title="Guide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.3M12 16.6v.1"/></svg> Guide</button>
-    <button class="tb" data-act="preview" title="Preview the result"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg> Preview</button>
-    <button class="tb tb-primary" data-act="export" title="Export a ready-to-use page file"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 10l4 4 4-4M5 18h14"/></svg> Export page</button>
+    <button class="tb tb-icon" data-act="theme" id="btnTheme" data-no-i18n="1" title="Toggle light/dark" aria-label="Toggle light/dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+
+    <button class="tb" data-act="help" title="Guide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.3M12 16.6v.1"/></svg> <span data-i18n="Guide">Guide</span></button>
+    <button class="tb" data-act="preview" title="Preview the result"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg> <span data-i18n="Preview">Preview</span></button>
+    <button class="tb tb-primary" data-act="export" title="Export a ready-to-use page file"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 10l4 4 4-4M5 18h14"/></svg> <span data-i18n="Export page">Export page</span></button>
+    <button class="tb tb-icon tb-lang" data-act="lang" id="btnLang" data-no-i18n="1" title="Switch interface language" aria-label="Switch interface language">EN</button>
   </header>
 
   <main class="workspace">
 
     <aside class="sidebar left">
       <div class="side-tabs" id="leftTabs">
-        <button class="side-tab active" data-tab="modules">Modules</button>
-        <button class="side-tab" data-tab="templates">Templates</button>
-        <button class="side-tab" data-tab="layers">Layers</button>
+        <button class="side-tab active" data-tab="modules" data-i18n="Modules">Modules</button>
+        <button class="side-tab" data-tab="templates" data-i18n="Templates">Templates</button>
+        <button class="side-tab" data-tab="layers" data-i18n="Layers">Layers</button>
       </div>
       <div class="side-body">
         <div class="tab-pane active" data-pane="modules">
@@ -100,7 +105,7 @@
     <span id="statusMid">0 elements</span>
     <span class="tb-spacer"></span>
     <span id="statusSave" class="save-state">Auto-saved</span>
-    <span class="status-ver" title="Current version">v3.0.0</span>
+    <span class="status-ver" title="Current version">v3.1.0</span>
   </footer>
 </div>
 

@@ -26,8 +26,8 @@ $env:PATH = (Join-Path $env:JAVA_HOME 'bin') + ';' + $env:PATH
 
 $proj = $PSScriptRoot
 # 版本号单一来源：改这里即可（APK 文件名、versionCode、versionName 都跟着变）
-$VERSION = '3.0.0'
-$VERSION_CODE = 300
+$VERSION = '3.1.0'
+$VERSION_CODE = 310
 $app = Join-Path $proj 'app'
 $out = Join-Path $proj 'build'
 $res = Join-Path $app 'res'

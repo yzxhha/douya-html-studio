@@ -279,6 +279,20 @@ function elementPanel(el) {
     contentRows.push(codeRow);
     contentRows.push(mk('p', 'hint', '这里的内容会原样放进网页，适合粘贴统计代码、第三方组件。'));
   }
+  if (el.type === 'carousel') {
+    var slideRow = mk('div', 'row');
+    slideRow.style.alignItems = 'flex-start';
+    slideRow.appendChild(mk('label', null, '每屏文字'));
+    var sf = mk('div', 'field');
+    var sta = mk('textarea', 'inp');
+    sta.rows = 4;
+    sta.value = String(p.slides || '');
+    sta.addEventListener('input', function () { upd({ slides: sta.value }, false); });
+    sf.appendChild(sta);
+    slideRow.appendChild(sf);
+    contentRows.push(slideRow);
+    contentRows.push(mk('p', 'hint', '每行一屏，最多 6 屏；背景色按顺序自动分配，导出后点小圆点就能切换。'));
+  }
   if (el.type === 'card' || el.type === 'shape' || el.type === 'divider') {
     contentRows.push(mk('p', 'hint', el.type === 'card'
       ? '卡片是一个纯色/渐变容器：先放卡片，再把文字图片叠在它上面（图层顺序在下方调整）。'
@@ -488,6 +502,8 @@ function buildTemplates() {
   if (!list) return;
   list.innerHTML = '';
   (window.TEMPLATES || []).forEach(function (t) {
+    var en = window.TEMPLATE_EN && window.TEMPLATE_EN[t.id];
+    var useEn = !!(en && window.I18N && I18N.getLang() === 'en');
     var card = mk('div', 'template-card');
     var thumb = mk('div', 'tpl-thumb');
     thumb.style.background = t.thumbBg;
@@ -496,7 +512,8 @@ function buildTemplates() {
       '<div class="tpl-bar tpl-bar-2" style="left:12px;top:26px;width:78px;height:5px"></div>' +
       '<div class="tpl-bar tpl-bar-btn" style="left:12px;bottom:14px;width:46px;height:14px"></div>';
     var meta = mk('div', 'tpl-meta');
-    meta.innerHTML = '<div class="tpl-name">' + t.name + '</div><div class="tpl-desc">' + t.desc + '</div>';
+    meta.innerHTML = '<div class="tpl-name">' + (useEn ? en.name : t.name) + '</div><div class="tpl-desc">' +
+      (useEn ? en.desc : t.desc) + '</div>';
     card.appendChild(thumb); card.appendChild(meta);
     card.addEventListener('click', function () { applyTemplate(t); });
     list.appendChild(card);

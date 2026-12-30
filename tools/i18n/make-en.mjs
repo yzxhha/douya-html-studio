@@ -309,6 +309,15 @@ const files = [];
 for (const [srcDir, dstDir] of COPY_TREES) {
     for (const file of walk(path.join(ROOT, srcDir))) {
         const rel = path.relative(srcDir, file).split(path.sep).join('/');
+        // 英文包整份文案已是英文，不需要「中文 -> 英文」查表：
+        // 这里写成空词典，既避免把中文键带进英文安装包，也让 i18n.js 的加载与调用照常工作。
+        if (rel === 'js/i18n-dict.js') {
+            writeFile(path.join(ROOT, dstDir, rel),
+                '/* Douya HTML Studio (English build) - the interface is English in source, so no runtime dictionary is needed. */\n' +
+                'window.I18N_DICT = {};\n');
+            files.push(`${dstDir}/${rel}`);
+            continue;
+        }
         let out = translateFile(`${dstDir}/${rel}`, fs.readFileSync(file, 'utf8'), leftover);
         out = polish(`${dstDir}/${rel}`, out);
         writeFile(path.join(ROOT, dstDir, rel), out);

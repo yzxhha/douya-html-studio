@@ -42,3 +42,4 @@ desktop/test/en-*.png
 
 # apksigner 生成的调试文件
 *.idsig
+desktop/test/result-v31*.json

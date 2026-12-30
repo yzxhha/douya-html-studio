@@ -115,3 +115,13 @@ html.mobile-ui button,html.mobile-ui .module-card,html.mobile-ui .template-card{
   .mobile-fab{bottom:64px}
   .side-body{max-height:96px}
 }
+
+/* ---------- Dark mode: white containers follow the theme on mobile; the canvas stays white (WYSIWYG) ---------- */
+:root[data-theme="dark"] .sidebar.left,
+:root[data-theme="dark"] .sidebar.right,
+:root[data-theme="dark"] .sheet-grip{background:var(--panel)}
+:root[data-theme="dark"] .sheet-close{background:var(--surface);border-color:var(--line);color:var(--ink-2)}
+:root[data-theme="dark"] .sheet-grip::before{background:var(--line)}
+:root[data-theme="dark"] .mobile-fab{color:#12181a}
+/* No language switch on mobile: English ships as a separate English package */
+@media (max-width: 900px){ [data-act="lang"]{display:none !important} }

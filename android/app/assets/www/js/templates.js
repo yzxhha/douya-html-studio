@@ -208,5 +208,100 @@ var TEMPLATES = [
         minHeight: 980, bgType: 'gradient', bgColor: '#f4f9fc', bgColor2: '#e8f2f8', bgAngle: 170
       });
     }
+  },
+  {
+    id: 'portfolio',
+    name: '作品集',
+    desc: '顶部身份条 + 三格作品，适合求职、接活时展示做过的东西',
+    icon: 'artboard',
+    thumbBg: '#23282b',
+    build: function () {
+      var els = [];
+      els.push(TE('shape', 0, 0, 1200, 250, {
+        bgType: 'color', bgColor: '#1f2426', radius: 0
+      }));
+      els.push(TE('text', 80, 64, 720, 56, {
+        text: '李明 · 前端开发', fontSize: 34, fontWeight: 700, color: '#ffffff', lineHeight: 1.35
+      }, A('fadeUp')));
+      els.push(TE('text', 80, 132, 640, 44, {
+        text: '做能直接用的网页，不写废话。', fontSize: 16, color: '#b7c0ba'
+      }, A('fadeUp', 90)));
+      els.push(TE('text', 80, 186, 640, 32, {
+        text: 'hello@example.com · 接受远程合作', fontSize: 13, color: '#8b968f'
+      }, A('fadeUp', 150)));
+      var works = [
+        { t: '工具站', d: '把常用小工具收进一个页面，离线也能用。' },
+        { t: '组件库', d: '30 个纯 CSS 组件，不依赖任何框架。' },
+        { t: '小插件', d: '一个拖拽排序的小库，压缩后 4KB。' }
+      ];
+      works.forEach(function (w, i) {
+        var x = 80 + i * 380;
+        els.push(TE('card', x, 330, 320, 250, {
+          bgType: 'color', bgColor: '#ffffff', radius: 12, borderWidth: 1, borderColor: '#e3e8e5', shadow: 'sm'
+        }, A('fadeUp', i * 110)));
+        els.push(TE('text', x + 24, 360, 272, 40, {
+          text: w.t, fontSize: 20, fontWeight: 700, color: '#1a1f24'
+        }, A('fadeUp', i * 110 + 40)));
+        els.push(TE('text', x + 24, 408, 272, 120, {
+          text: w.d, fontSize: 14, color: '#4d565f', lineHeight: 1.85
+        }, A('fadeUp', i * 110 + 90)));
+        els.push(TE('button', x + 24, 512, 132, 42, {
+          text: '看详情', fontSize: 13, fontWeight: 600, color: '#ffffff',
+          bgType: 'color', bgColor: '#2d5f3f', radius: 6, align: 'center', valign: 'center',
+          href: '#', target: '_self', hover: 'darken'
+        }, A('fadeUp', i * 110 + 140)));
+      });
+      els.push(TE('divider', 80, 640, 1040, 1, { bgType: 'color', bgColor: '#e3e8e5' }));
+      els.push(TE('text', 80, 664, 640, 32, {
+        text: '正在找前端或全栈的机会，随时可以聊。', fontSize: 15, color: '#4d565f'
+      }));
+      return mkProject('我的作品集', els, { minHeight: 800, bgColor: '#ffffff' });
+    }
+  },
+  {
+    id: 'blog',
+    name: '简易博客',
+    desc: '标题 + 文章列表 + 分割线，一个页面就能开始写东西',
+    icon: 'page',
+    thumbBg: '#f1f3f6',
+    build: function () {
+      var els = [];
+      els.push(TE('text', 80, 60, 800, 56, {
+        text: '写点东西', fontSize: 36, fontWeight: 800, color: '#1a1f24', lineHeight: 1.3
+      }, A('fadeUp')));
+      els.push(TE('text', 80, 122, 700, 36, {
+        text: '不定期更新，想到就写。', fontSize: 15, color: '#8a929b'
+      }, A('fadeUp', 80)));
+      var posts = [
+        { d: '2026-12-01', t: '怎么做一个落地页', s: '先把一句话讲清楚，再考虑配色和动效。' },
+        { d: '2026-12-08', t: '我为什么不用框架', s: '不是反对框架，是这种小工具不需要它。' },
+        { d: '2026-12-15', t: '把网页导出成单个文件', s: '一个 .html 文件就能发给别人，双击就能看。' }
+      ];
+      posts.forEach(function (p, i) {
+        var y = 200 + i * 190;
+        els.push(TE('text', 80, y, 160, 26, { text: p.d, fontSize: 13, color: '#8a929b' }));
+        els.push(TE('text', 80, y + 30, 800, 44, {
+          text: p.t, fontSize: 24, fontWeight: 700, color: '#1a1f24', lineHeight: 1.4
+        }, A('fadeUp', i * 100)));
+        els.push(TE('text', 80, y + 78, 860, 56, {
+          text: p.s, fontSize: 15, color: '#4d565f', lineHeight: 1.8
+        }, A('fadeUp', i * 100 + 50)));
+        els.push(TE('divider', 80, y + 148, 1040, 1, { bgType: 'color', bgColor: '#e3e8e5' }));
+      });
+      els.push(TE('text', 80, 800, 1040, 30, {
+        text: '© 2026 我的博客 · 用豆芽HTML编辑器制作', fontSize: 13, color: '#9aa4b2'
+      }));
+      return mkProject('我的博客', els, { minHeight: 900, bgColor: '#ffffff' });
+    }
   }
 ];
+
+/* 运行期切英文时用的模板名（英文安装包本身已是英文，这里只服务中文包里的即时切换） */
+var TEMPLATE_EN = {
+  blank: { name: 'Blank canvas', desc: 'Start from scratch and place every element yourself.' },
+  landing: { name: 'Product landing page', desc: 'Hero headline, two buttons and three feature cards.' },
+  personal: { name: 'Personal page', desc: 'Avatar, short intro and work samples for freelancers.' },
+  signup: { name: 'Event sign-up', desc: 'Event details on the left, sign-up form on the right.' },
+  portfolio: { name: 'Portfolio', desc: 'Name banner plus three project cards for showing your work.' },
+  blog: { name: 'Simple blog', desc: 'Title, post list and dividers. One page is enough to start.' }
+};

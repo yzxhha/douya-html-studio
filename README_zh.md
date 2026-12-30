@@ -6,7 +6,7 @@
 
 不需要懂 HTML/CSS，把「文字 / 按钮 / 图片 / 卡片 / 形状」拖到画布上，右边改颜色字号圆角阴影，选一个入场动效，点「导出网页」就得到一个可以直接双击打开、也能直接发给别人的 `.html` 文件。
 
-界面有 **中文版** 与 **English edition** 两个独立安装包，可同时装在一台机器上，互不影响（下载入口见下方表格）。
+界面有 **中文版** 与 **English edition** 两个独立安装包，可同时装在一台机器上，互不影响（下载入口见下方表格）。中文版的界面本身也能在顶栏一键切换中 / 英，但那只是给编辑器换一层外壳，画布内容与导出结果都不会变。
 
 ![license](https://img.shields.io/badge/license-MIT-green) ![platform](https://img.shields.io/badge/platform-Windows%20%7C%20Android-blue)
 
@@ -16,8 +16,8 @@
 
 | 平台 | 中文版 | English edition |
 | --- | --- | --- |
-| Windows 10/11 | [豆芽HTML编辑器 v3.0.0 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v3.0.0/douya-html-studio-3.0.0-windows-setup.exe) | [Douya HTML Studio v3.0.0 Setup](https://github.com/yzxhha/douya-html-studio/releases/download/v3.0.0/douya-html-studio-3.0.0-en-windows-setup.exe) |
-| Android 7.0+ | [豆芽HTML编辑器 v3.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v3.0.0/douya-html-studio-3.0.0-android.apk) | [Douya HTML Studio v3.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v3.0.0/douya-html-studio-3.0.0-en-android.apk) |
+| Windows 10/11 | [豆芽HTML编辑器 v3.1.0 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v3.1.0/douya-html-studio-3.1.0-windows-setup.exe) | [Douya HTML Studio v3.1.0 Setup](https://github.com/yzxhha/douya-html-studio/releases/download/v3.1.0/douya-html-studio-3.1.0-en-windows-setup.exe) |
+| Android 7.0+ | [豆芽HTML编辑器 v3.1.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v3.1.0/douya-html-studio-3.1.0-android.apk) | [Douya HTML Studio v3.1.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v3.1.0/douya-html-studio-3.1.0-en-android.apk) |
 
 Windows 安装程序：双击 → 选安装位置 → 下一步，自动建桌面快捷方式，带卸载器。Android：手机扫码/传输后安装，允许「安装未知来源应用」即可。
 
@@ -25,13 +25,28 @@ The English edition is a **separate app**, not a language switch: it installs to
 
 全部版本见 [Releases](https://github.com/yzxhha/douya-html-studio/releases)。
 
-> **装过 v1.0.x 的安卓用户请先卸载旧版再装 3.0.0**：v1.0.x 的 APK 里资源路径是坏的（打开只显示 `Not Found`，见 [issue #1](https://github.com/yzxhha/douya-html-studio/issues/1)），而且签名密钥与 3.0.0 不同，直接覆盖安装会报「签名冲突」。
+> **装过 v1.0.x 的安卓用户请先卸载旧版再装 3.1.0**：v1.0.x 的 APK 里资源路径是坏的（打开只显示 `Not Found`，见 [issue #1](https://github.com/yzxhha/douya-html-studio/issues/1)），而且签名密钥与 3.x 不同，直接覆盖安装会报「签名冲突」。
 
 > 两个安装包都没有做代码签名：Windows 首次运行可能提示 SmartScreen（点「更多信息 → 仍要运行」），Android 会提示「未知来源」。源码就在这里，介意的话可以自己按下面的步骤编译。
 
 ---
 
 ## 更新日志
+
+### v3.1.0（2026-12-31）· 好用版
+
+这一版只做一件事：把「改东西」这件事做顺，让新手不再怕改坏。
+
+- **撤销 / 重做扩到 30 步**，历史里存的是整页快照；一次拖动只记一条（按下鼠标时记），不会一像素一条把内存吃满。`Ctrl+Z` / `Ctrl+Y`（也认 `Ctrl+Shift+Z`）。
+- **状态栏显示上次自动保存的时间**（`已自动保存 14:32`），不用再猜「我刚才改的东西还在不在」。
+- **深色模式**：顶栏月亮按钮一键切换，选择按安装记住，首次启动跟随系统设置；**画布与预览始终保持白底**，因为导出的是白底页面，画布不能骗人。
+- **新增两套模板**：作品集（顶部身份条 + 三格作品卡）、简易博客（标题 + 文章列表 + 分割线），加上原来四套共 6 套。
+- **吸附有名字了**：拖到距页面中线 / 三分点 5px 内会出现参考线，并标出「居中」「三分点」；按住 `Alt` 拖动可临时关掉吸附。
+- **新增轮播图模块**：一行文字就是一屏（最多 6 屏），导出物里靠 CSS `scroll-snap` 实现，唯一的脚本是一个 90ms 防抖的小圆点指示器 —— 依然零依赖、不需要图床。
+- **预览分三档 + 导出前确认**：预览可在电脑 / 平板（768）/ 手机宽度之间切；点「导出网页」先弹整屏真实导出效果，看过再保存。
+- **中文版界面可在顶栏切换中 / 英**：558 条运行期词典由 `tools/i18n` 的同一批翻译文件生成，只替换界面文字与 `title` / `placeholder` / `aria-label`，绝不碰画布和导出内容；英文版仍是独立安装包（且英文包里这份词典是空的）。
+- 版本号统一到 `3.1.0`（`AndroidManifest` 的 `versionCode=310`、安装包文件属性、安装向导标题、安卓 `versionName` 全部同步），四套安装包重建。
+- 测试：桌面中文 18 项 + 新增功能 33 项、桌面英文 19 项 + 27 项、安卓中文 21 项、安卓英文 22 项、安卓布局 5 项，全部通过。
 
 ### v3.0.0（2026-12-31）· 视觉重构版
 
@@ -86,9 +101,17 @@ The English edition is a **separate app**, not a language switch: it installs to
 
 ![属性面板](docs/screenshots/desktop-panel.png)
 
-模板库（4 个内置模板，点一下套用到画布）：
+模板库（6 个内置模板，点一下套用到画布）：
 
 ![模板库](docs/screenshots/desktop-templates.png)
+
+深色模式（界面变暗，画布仍然是白底）：
+
+![深色模式](docs/screenshots/desktop-dark.png)
+
+导出前确认（整屏看真实导出效果，可切平板宽度）：
+
+![导出确认](docs/screenshots/desktop-export.png)
 
 Windows 安装向导：
 
@@ -110,9 +133,17 @@ Properties panel after selecting an element:
 
 ![English properties panel](docs/screenshots/en-desktop-panel.png)
 
-Template library (4 built-in templates, one click to apply):
+Template library (6 built-in templates, one click to apply):
 
 ![English template library](docs/screenshots/en-desktop-templates.png)
+
+Dark editor theme (the canvas stays white):
+
+![English dark mode](docs/screenshots/en-desktop-dark.png)
+
+Confirm export, tablet width:
+
+![English export confirmation](docs/screenshots/en-desktop-export.png)
 
 Windows setup wizard:
 
@@ -130,15 +161,17 @@ Android edition (canvas on top, module bar at the bottom, properties panel slidi
 
 **编辑**
 
-- 11 种模块：标题文字、正文、按钮、图片、卡片、形状/色块、输入框、导航条、图标、分隔线、HTML 片段
-- 拖拽摆放，靠近自动吸附对齐并显示粉色参考线；方向键 1px 微调
+- 12 种模块：标题文字、正文、按钮、图片、卡片、形状/色块、输入框、导航条、图标、轮播图、分隔线、HTML 片段
+- 拖拽摆放，距页面中线 / 三分点 5px 内自动吸附，参考线会标出「居中」或「三分点」；按住 `Alt` 拖动可临时关闭吸附；方向键 1px 微调
 - 八向缩放手柄（手机端只留四角，元素太小自动隐藏，避免挡住拖动）
 - 双击直接在画布上改文字（`contenteditable`，所见即所得）
 - 图层列表：重命名、显示/隐藏、锁定、上下调层级
-- 撤销 / 重做 20 步、复制元素、删除、清空、以及每 400ms 防抖自动保存到 localStorage
+- 撤销 / 重做 30 步（存整页快照，一次拖动只记一条）、复制元素、删除、清空
+- 每次改动自动保存到 localStorage，状态栏显示上次保存时间
 
 **样式**
 
+- 界面深 / 浅色主题（`:root` CSS 变量切换），画布与预览固定白底，避免所见与导出不一致
 - 字体（系统 / 黑体 / 宋体 / 楷体 / 圆体等）、字号、字重、行高、字距、对齐、垂直居中
 - 背景：透明 / 纯色 / 双色渐变（可调角度）
 - 圆角、边框、阴影（4 档预设）、透明度、内边距
@@ -152,8 +185,9 @@ Android edition (canvas on top, module bar at the bottom, properties panel slidi
 
 **模板与导出**
 
-- 4 套模板：空白画布、产品落地页、个人主页、活动报名页（一键套用，可撤销）
-- 预览：手机 / 平板 / 电脑 三种宽度实时预览
+- 6 套模板：空白画布、产品落地页、个人主页、活动报名页、作品集、简易博客（一键套用，可撤销）
+- 预览：电脑 / 平板（768）/ 手机 三种宽度实时预览
+- 导出前先弹整屏确认，看到的就是最终文件
 - 导出：生成**零依赖**单文件 HTML（内联 CSS + 极简 JS），双击即用，可直接发给别人
 - 项目另存为 `.json`，随时「打开」继续编辑
 
@@ -178,7 +212,7 @@ GitHub 上做「拖拽建站 / 可视化网页编辑」的项目不少，但绝�
 - **是产品，不是库**：提供 Windows 安装程序和 APK，装完即用；上面这些项目 clone 下来要先接进自己的工程。
 - **手机能直接编辑**：同类项目基本只有浏览器 / 桌面端体验；这里为触屏重做了缩放手柄、底部属性抽屉和双指缩放，安卓 App 内可以完整编辑并导出。
 - **真·零依赖零后端**：纯静态前端 + 本地回环 HTTP 服务，不需要 Node、数据库、账号；导出的单文件 HTML 不联网也能打开。
-- **面向完全不会代码的人**：双击改字、首启 5 步引导、4 套模板、12 种动效，没有「先读文档再配置 schema」这一步。
+- **面向完全不会代码的人**：双击改字、首启 5 步引导、6 套模板、12 种动效，没有「先读文档再配置 schema」这一步。
 
 > 需要 CMS、多用户协作、后端数据绑定时，GrapesJS / Instatic / Puck 更合适；只想今天做出一个落地页并发给别人，豆芽更省事。
 
@@ -227,7 +261,8 @@ GitHub 上做「拖拽建站 / 可视化网页编辑」的项目不少，但绝�
 │   ├── test/                 # 手机视口端到端测试 + LocalServer 的 JVM 测试
 │   ├── build.ps1             # 一键出签名 APK（aapt2 + javac + d8 + zipalign + apksigner）
 │   └── build-en.ps1          # 一键出英文版签名 APK（包名 .en，可与中文版共存）
-├── tools/i18n/               # 中文清单 + 英译词典 + 英文版生成脚本
+├── tools/i18n/               # 中文清单 + 英译词典 + 英文版生成脚本 + 运行期界面词典
+├── tools/sync-www.mjs        # desktop/app 前端同步进安卓 assets/www（只维护一份编辑器代码）
 └── docs/screenshots/         # README 截图：中文版一套 + en-* 英文版一套
 ```
 
@@ -268,7 +303,7 @@ $env:JAVA_HOME        = "C:\path\to\jdk-17"
 $env:ANDROID_SDK_ROOT = "C:\path\to\android-sdk"
 cd android
 powershell -ExecutionPolicy Bypass -File .\build.ps1
-# 产物：android\豆芽HTML编辑器-3.0.0.apk（已签名，可直接安装）
+# 产物：android\豆芽HTML编辑器-3.1.0.apk（已签名，可直接安装）
 ```
 
 说明：
@@ -282,22 +317,28 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 英文版不维护第二套代码：`tools/i18n/raw-zh.json` 是中文清单，`en-1.tsv` / `en-2.tsv` / `extra-zh-en.json` 是逐条英译，`make-en.mjs` 按字面量（JS 字符串、模板串、HTML 文本节点与属性、CSS/Python 注释、Python 字符串）精确替换整条条目，不做事后正则替换，所以短词不会误伤句子。
 
 ```powershell
-# 1. 生成英文资源（已生成并入库，改中文源后需要重跑）
+# 1. 改过 desktop/app 之后，先把前端同步进安卓（编辑器代码只维护这一份）
+node tools/sync-www.mjs
+
+# 2. 生成运行期界面词典（中文版顶栏切中 / 英用它，558 条）
+node tools/i18n/make-dict.mjs
+
+# 3. 生成英文资源（已生成并入库，改中文源后需要重跑）
 node tools/i18n/make-en.mjs
 # 产物：desktop/app-en、android/app/assets/www-en、desktop/launcher-en、desktop/installer-en
 # 脚本会打印仍未翻译的条目；有残留时退出码为 2
 
-# 2. Windows 英文版安装包
+# 4. Windows 英文版安装包
 cd desktop
 pwsh -File .\build-en.ps1
 # 产物：desktop\build-en\dist\{DouyaHtmlStudioEN.exe, Uninstall.exe, Setup.exe}
 
-# 3. Android 英文版 APK（包名 com.douya.htmlstudio.en，可与中文版同时安装）
+# 5. Android 英文版 APK（包名 com.douya.htmlstudio.en，可与中文版同时安装）
 $env:JAVA_HOME        = "C:\path\to\jdk-17"
 $env:ANDROID_SDK_ROOT = "C:\path\to\android-sdk"
 cd android
 pwsh -File .\build-en.ps1
-# 产物：android\DouyaHtmlStudio-3.0.0-en.apk
+# 产物：android\DouyaHtmlStudio-3.1.0-en.apk
 ```
 
 英文版与中文版的隔离点：Windows 侧 `APP_ID=DouyaHtmlStudioEN`、主程序 `DouyaHtmlStudioEN.exe`、安装目录 `Programs\Douya HTML Studio`、草稿目录 `%LOCALAPPDATA%\DouyaHtmlStudioEN`；Android 侧包名加 `.en`、label 为 `Douya HTML Studio`、导出目录为「下载/Douya HTML Studio」。
@@ -318,6 +359,14 @@ node test.js
 # 英文版桌面前端：同上 18 项 + 「界面无中文残留」，共 19 项
 $env:DOUYA_TEST_APP='app-en'; $env:DOUYA_TEST_PORT='8900'; $env:DOUYA_TEST_CJK='1'
 node test.js
+
+# 桌面版 v3.1.0 新功能：33 项（吸附与辅助线标签、30 步历史、保存时间、深色模式、
+#              6 套模板、轮播图、三档预览、导出确认、界面中英切换、Alt 临时关闭吸附）
+node test-v31.js
+
+# 英文版新功能：同上，共 27 项
+$env:DOUYA_TEST_APP='app-en'; $env:DOUYA_TEST_PORT='8901'; $env:DOUYA_TEST_CJK='1'
+node test-v31.js
 
 # 安卓版前端：21 项（触摸点击添加、抽屉自动弹出/收起、手指拖动、手柄策略、
 #              原生桥接导出、预览、返回键、模板、刷新恢复、无 JS 报错）
@@ -355,7 +404,7 @@ pwsh -File shot-installer.ps1 -Exe ..\build-en\dist\Setup.exe `
 
 ## 实现要点（给想改代码的人）
 
-- **前端零依赖**：没有框架、没有构建步骤，改完刷新就生效。`core.js` 负责状态与渲染（`state` / `renderPage` / `applyStyles` / 历史栈），`panel.js` 负责属性面板与模块/模板/图层，`main.js` 负责顶栏、快捷键、预览与导出，`templates.js` 是模板数据。
+- **前端零依赖**：没有框架、没有构建步骤，改完刷新就生效。`core.js` 负责状态与渲染（`state` / `renderPage` / `applyStyles` / 历史栈），`panel.js` 负责属性面板与模块/模板/图层，`main.js` 负责顶栏、快捷键、预览与导出，`templates.js` 是模板数据，`i18n.js` 是运行期界面语言切换。
 - **导出原理**：`buildExportHTML()` 把每个元素按其 `props` 还原成绝对定位的 `<div>`，CSS 与运行时动效脚本内联进同一个文件，`RUNTIME_CSS` 保证导出页与画布像素一致。
 - **桌面启动器为什么要有 HTTP 服务**：`file://` 下 localStorage 与下载行为在部分浏览器受限，起一个 `127.0.0.1` 的静态服务最稳；同时用独立 `--user-data-dir` 让编辑器有自己的会话，不污染用户浏览器。
 - **安卓为什么也起 HTTP 服务**：WebView 里 `file://` 的 localStorage 不可靠，而草稿自动保存依赖它；`LocalServer` 固定端口（存在 SharedPreferences 里）是为了**杀进程重开后草稿还在**。

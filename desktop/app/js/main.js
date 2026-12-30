@@ -47,6 +47,15 @@ var EXPORT_JS = [
   '  [].slice.call(document.querySelectorAll(\'.da-el[data-trigger="click"]\')).forEach(function(n){',
   '    n.addEventListener("click",function(){n.classList.remove("da-clicked");void n.offsetWidth;n.classList.add("da-clicked");});',
   '  });',
+  '  [].slice.call(document.querySelectorAll(".da-carousel")).forEach(function(c){',
+  '    var track=c.querySelector(".da-carousel-track"),dots=c.querySelectorAll(".da-dot");',
+  '    if(!track||!dots.length)return;',
+  '    function paint(){var i=Math.round(track.scrollLeft/(track.clientWidth||1));',
+  '      [].forEach.call(dots,function(d,k){d.className="da-dot"+(k===i?" on":"");});}',
+  '    [].forEach.call(dots,function(d){d.addEventListener("click",function(){',
+  '      track.scrollTo({left:track.clientWidth*Number(d.dataset.index||0),behavior:"smooth"});});});',
+  '    track.addEventListener("scroll",function(){clearTimeout(c._t);c._t=setTimeout(paint,90);});',
+  '  });',
   '})();'
 ].join('\n');
 
@@ -162,23 +171,37 @@ function openModal(build, opts) {
   return { modal: modal, body: body };
 }
 
-/* ---------- 预览 ---------- */
-function openPreview(device) {
-  var html = buildExportHTML();
-  var r = openModal(function (body, modal) {
+/* ---------- 预览（电脑 / 平板 / 手机 三档） ---------- */
+var PREVIEW_DEVICES = [
+  { label: '电脑', cls: '' },
+  { label: '平板', cls: 'tablet' },
+  { label: '手机', cls: 'mobile' }
+];
+
+function previewBody(html, opts) {
+  opts = opts || {};
+  return function (body, modal) {
     modal.classList.add('preview-modal');
+    if (opts.cls) modal.classList.add(opts.cls);
     var tb = mk('div', 'preview-toolbar');
-    tb.innerHTML = '<span class="preview-hint">预览效果与导出文件一致</span><span style="flex:1"></span>';
+    tb.innerHTML = '<span class="preview-hint">' + escapeText(opts.hint || '预览效果与导出文件一致') + '</span><span style="flex:1"></span>';
     var seg = mk('div', 'seg');
-    var bDesk = mk('button', 'active', '电脑');
-    var bMob = mk('button', '', '手机');
-    seg.appendChild(bDesk); seg.appendChild(bMob);
-    tb.appendChild(seg);
     var wrap = mk('div', 'preview-stage');
     var iframe = mk('iframe', 'preview-frame');
     iframe.setAttribute('title', '预览');
     iframe.srcdoc = html;
     wrap.appendChild(iframe);
+    var btns = PREVIEW_DEVICES.map(function (d) {
+      var b = mk('button', d.cls ? '' : 'active', d.label);
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        iframe.className = 'preview-frame' + (d.cls ? ' ' + d.cls : '');
+      });
+      seg.appendChild(b);
+      return b;
+    });
+    tb.appendChild(seg);
     body.appendChild(tb);
     body.appendChild(wrap);
     body.style.padding = '0';
@@ -186,16 +209,63 @@ function openPreview(device) {
     body.style.display = 'flex';
     body.style.flexDirection = 'column';
     body.style.minHeight = '0';
-    bDesk.addEventListener('click', function () {
-      bDesk.classList.add('active'); bMob.classList.remove('active');
-      iframe.classList.remove('mobile');
-    });
-    bMob.addEventListener('click', function () {
-      bMob.classList.add('active'); bDesk.classList.remove('active');
-      iframe.classList.add('mobile');
-    });
-  }, { title: '网页预览', width: 'min(1280px,94vw)' });
+  };
+}
+
+function openPreview() {
+  var html = buildExportHTML();
+  var r = openModal(previewBody(html, {}), { title: '网页预览', width: 'min(1280px,94vw)' });
   r.modal.style.height = 'min(880px,92vh)';
+}
+
+/* 导出前确认：先看整屏效果，再决定是否保存 */
+function openExportConfirm() {
+  var html = buildExportHTML();
+  var r = openModal(previewBody(html, { hint: '这就是要导出的文件，确认后保存到本机', cls: 'export-confirm' }), {
+    title: '导出前确认', width: 'min(1280px,94vw)',
+    footer: [
+      { label: '返回编辑', onClick: closeModal },
+      { label: '确认导出', primary: true, onClick: function () { closeModal(); exportHTML(); } }
+    ]
+  });
+  r.modal.style.height = 'min(880px,92vh)';
+}
+
+/* ---------- 深浅色 ---------- */
+var THEME_KEY = 'douya_theme';
+
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+  var b = $('#btnTheme');
+  if (!b) return;
+  if (window.I18N) { I18N.syncTitles(); return; }
+  b.title = t === 'dark' ? '切换到浅色' : '切换到深色';
+  b.setAttribute('aria-label', b.title);
+}
+
+function toggleTheme() {
+  var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  LS.set(THEME_KEY, next);
+  toast(next === 'dark' ? '已切换到深色模式' : '已切换到浅色模式');
+}
+
+function bootTheme() {
+  var saved = LS.get(THEME_KEY);
+  var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(saved || (sysDark ? 'dark' : 'light'));
+}
+
+/* ---------- 界面语言 ---------- */
+function toggleLang() {
+  if (!window.I18N) return;
+  var next = I18N.toggle();
+  buildModules();
+  buildTemplates();
+  buildPanel();
+  refreshLayers();
+  updateStatus();
+  toast(next === 'en' ? '界面已切换为英文' : '界面已切换为中文');
 }
 
 /* ---------- 使用指引 ---------- */
@@ -279,7 +349,9 @@ function wireTopbar() {
       else if (act === 'zoom-out') setZoom(state.zoom - 0.1);
       else if (act === 'zoom-reset') fitZoom();
       else if (act === 'preview') openPreview();
-      else if (act === 'export') exportHTML();
+      else if (act === 'export') openExportConfirm();
+      else if (act === 'theme') toggleTheme();
+      else if (act === 'lang') toggleLang();
       else if (act === 'help') openGuide();
       else if (act === 'project-save') saveProjectFile();
       else if (act === 'project-open') openProjectFile();
@@ -427,6 +499,7 @@ function wirePage() {
 /* ---------- 启动 ---------- */
 function init() {
   injectRuntimeCss();
+  bootTheme();
   state.project = loadProject();
   state.grid = false;
   state.ready = true;
