@@ -40,6 +40,8 @@ The English edition is a **separate app**, not a language switch: it installs to
 - 版本号单一来源：`android/build.ps1` 顶部的 `$VERSION` / `$VERSION_CODE`，APK 文件名、`versionCode`、`versionName` 一起变。
 - 桌面版与安卓版统一到 2.0.0（程序内版本号、EXE 文件属性、安装程序标题同步更新）。
 - **新增英文版（English edition）**：Windows 安装包 + 安卓 APK，界面、安装向导、使用说明全部英文，与中文版并存安装。英文版不是另写一套代码，而是由 `tools/i18n` 的词典从中文源生成（`node tools/i18n/make-en.mjs` → `desktop/app-en`、`android/app/assets/www-en`、`desktop/launcher-en`、`desktop/installer-en`），生成后跑 `node --check`、`py_compile` 和浏览器端到端测试，并断言渲染出的界面里没有任何 CJK 字符，保证两种语言不会跑偏。
+- **手机端状态栏改成单行显示**：英文文案比中文长，窄屏上「元素个数」「已自动保存」会被挤成两行并压到模块条上；现在左侧提示可以省略号截断，右侧统计与保存状态一律不换行（中英文两版同时生效）。
+- README 截图补上英文版一整套（`docs/screenshots/en-*.png`），由 `desktop/test/shot-readme.js`（界面）与 `desktop/test/shot-installer.ps1`（安装向导实拍）生成。
 
 ### v1.0.1（2026-12-20）
 
@@ -51,7 +53,11 @@ The English edition is a **separate app**, not a language switch: it installs to
 
 ---
 
-## 截图
+## 截图 / Screenshots
+
+两个版本的界面各一套截图，功能完全相同，只是界面语言不同。
+
+### 中文版（Chinese edition）
 
 桌面版编辑器（模块库 + 画布 + 属性面板）：
 
@@ -70,6 +76,26 @@ Android 版（画布在上、模块条在下、属性面板从底部弹出）：
 | 编辑器 | 属性面板 | 首次引导 |
 | --- | --- | --- |
 | ![安卓编辑器](docs/screenshots/android-editor.png) | ![安卓属性面板](docs/screenshots/android-panel.png) | ![安卓引导](docs/screenshots/android-guide.png) |
+
+### 英文版（English edition）
+
+Desktop editor (module library + canvas + properties panel):
+
+![English desktop editor](docs/screenshots/en-desktop-editor.png)
+
+Properties panel after selecting an element:
+
+![English properties panel](docs/screenshots/en-desktop-panel.png)
+
+Windows setup wizard:
+
+![English setup wizard](docs/screenshots/en-windows-setup.png)
+
+Android edition (canvas on top, module bar at the bottom, properties panel sliding up from below):
+
+| Editor | Properties panel | First-run guide |
+| --- | --- | --- |
+| ![English Android editor](docs/screenshots/en-android-editor.png) | ![English Android properties panel](docs/screenshots/en-android-panel.png) | ![English Android guide](docs/screenshots/en-android-guide.png) |
 
 ---
 
@@ -175,7 +201,7 @@ GitHub 上做「拖拽建站 / 可视化网页编辑」的项目不少，但绝�
 │   ├── build.ps1             # 一键出签名 APK（aapt2 + javac + d8 + zipalign + apksigner）
 │   └── build-en.ps1          # 一键出英文版签名 APK（包名 .en，可与中文版共存）
 ├── tools/i18n/               # 中文清单 + 英译词典 + 英文版生成脚本
-└── docs/screenshots/
+└── docs/screenshots/         # README 截图：中文版一套 + en-* 英文版一套
 ```
 
 ---
@@ -287,6 +313,16 @@ java -cp "build\stest;%ANDROID_SDK_ROOT%\platforms\android-34\android.jar" Serve
 ```
 
 测试脚本默认自动查找 Chrome / Edge，也可以设 `CHROME_PATH` 指定浏览器。
+
+README 里的截图也能重新生成（安装向导要真跑 GUI，所以得在 Windows 上做）：
+
+```powershell
+cd desktop\test
+node shot-readme.js --lang=zh          # 中文版：docs\screenshots\desktop-*.png / android-*.png
+node shot-readme.js --lang=en          # 英文版：docs\screenshots\en-*.png
+pwsh -File shot-installer.ps1 -Exe ..\build-en\dist\Setup.exe `
+     -Out ..\..\docs\screenshots\en-windows-setup.png -ExactTitle "Douya HTML Studio Setup"
+```
 
 ---
 

@@ -14,8 +14,11 @@ html.mobile-ui button,html.mobile-ui .module-card,html.mobile-ui .template-card{
   .tb{height:34px;padding:0 9px;font-size:12.5px}
   .tb-icon{width:30px}
   .zoom-group,.switch,[data-act="project-open"],[data-act="project-save"],[data-act="help"],[data-act="zoom-in"],[data-act="zoom-out"],[data-act="zoom-reset"]{display:none !important}
-  .statusbar{height:24px;flex:0 0 24px;font-size:10.5px;padding:0 8px}
-  #statusLeft{max-width:62vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* 状态栏：整条单行显示，左侧提示可省略，右侧统计与保存状态不换行 */
+  .statusbar{height:24px;flex:0 0 24px;font-size:10.5px;padding:0 8px;gap:5px;overflow:hidden}
+  .statusbar>span{white-space:nowrap}
+  #statusLeft{flex:1 1 auto;min-width:0;max-width:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #statusMid,.save-state,.status-dot{flex:0 0 auto}
 
   /* ---------- 主体：画布在上，模块条在下 ---------- */
   .workspace{flex-direction:column}

@@ -63,5 +63,6 @@
   "---------------- 5. 图片选择：原生选择器 ----------------": "---------------- 5. image picker: native selector ----------------",
   "---------------- 6. 供原生调用 ----------------": "---------------- 6. called from native ----------------",
   "返回键：先关弹窗/抽屉，再退出": "back key: close modals/drawer first, then exit",
-  "---------------- 7. 启动 ----------------": "---------------- 7. boot ----------------"
+  "---------------- 7. 启动 ----------------": "---------------- 7. boot ----------------",
+  "状态栏：整条单行显示，左侧提示可省略，右侧统计与保存状态不换行": "status bar: one single line; the left tip may be ellipsized, but the element count and save state never wrap"
 }

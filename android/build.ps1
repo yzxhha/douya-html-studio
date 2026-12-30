@@ -37,6 +37,14 @@ Write-Host "== 清理输出 ==" -ForegroundColor Cyan
 if (Test-Path $out) { Remove-Item $out -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $out, "$out\gen", "$out\classes", "$out\dex" | Out-Null
 
+# app\assets 下除了中文前端 www，还有英文版的 www-en（生成物）。中文包只打 www，
+# 否则会把整份英文前端也塞进中文 APK（体积 +40KB，且包里出现用不到的资源）。
+$assetsStage = Join-Path $out 'assets-stage'
+New-Item -ItemType Directory -Force -Path $assetsStage | Out-Null
+Copy-Item -Path (Join-Path $assets 'www') -Destination (Join-Path $assetsStage 'www') -Recurse -Force
+if (-not (Test-Path (Join-Path $assetsStage 'www\index.html'))) { throw '打包暂存区缺少 www\index.html' }
+if (Test-Path (Join-Path $assetsStage 'www-en')) { throw '打包暂存区不应包含 www-en' }
+
 Write-Host "== aapt2 compile 资源 ==" -ForegroundColor Cyan
 & "$BT\aapt2.exe" compile --dir $res -o "$out\res.zip"
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 compile 失败' }
@@ -45,7 +53,7 @@ Write-Host "== aapt2 link 生成 APK 骨架 ==" -ForegroundColor Cyan
 & "$BT\aapt2.exe" link -o "$out\base-unsigned.apk" `
     -I $PLATFORM `
     --manifest "$app\AndroidManifest.xml" `
-    -A $assets `
+    -A $assetsStage `
     --java "$out\gen" `
     --min-sdk-version 21 --target-sdk-version 34 `
     --version-code $VERSION_CODE --version-name $VERSION `
@@ -172,6 +180,8 @@ foreach ($need in @('AndroidManifest.xml', 'resources.arsc', 'classes.dex',
     if (-not ($names -contains $need)) { throw "最终 APK 缺少 $need" }
 }
 Write-Host ("   条目 " + $names.Count + " 个，assets/www/index.html 等关键文件齐全") -ForegroundColor DarkGray
+$stray = @($names | Where-Object { $_ -like 'assets/www-en/*' })
+if ($stray.Count -gt 0) { throw ('中文 APK 里混入了英文前端：' + ($stray -join ', ')) }
 
 Write-Host "== 校验 zipalign ==" -ForegroundColor Cyan
 & "$BT\zipalign.exe" -c -p 4 $final
