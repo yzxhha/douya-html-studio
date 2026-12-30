@@ -1,5 +1,6 @@
 # 构建产物
 build/
+build-en/
 dist/
 *.spec
 *.exe
@@ -32,6 +33,12 @@ desktop.ini
 # 测试临时产物
 *.log
 test-output/
+desktop/test/result.json
+desktop/test/preview-export.html
+desktop/test/shot-*.png
+android/test/mobile-result.json
+android/test/m-*.png
+desktop/test/en-*.png
 
 # apksigner 生成的调试文件
 *.idsig

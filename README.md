@@ -4,16 +4,22 @@
 
 不需要懂 HTML/CSS，把「文字 / 按钮 / 图片 / 卡片 / 形状」拖到画布上，右边改颜色字号圆角阴影，选一个入场动效，点「导出网页」就得到一个可以直接双击打开、也能直接发给别人的 `.html` 文件。
 
+**English** — Douya HTML Studio is a zero-code visual web page editor: drag modules onto the canvas, edit text in place, tweak styles and entrance animations, then export a self-contained `.html` file. The same front-end runs on Windows desktop and Android, built for people who have never written code. An **English edition** with an entirely English UI ships alongside the Chinese one (see [downloads](#直接下载不想自己编译)); both apps can be installed at the same time.
+
 ![license](https://img.shields.io/badge/license-MIT-green) ![platform](https://img.shields.io/badge/platform-Windows%20%7C%20Android-blue)
 
 ---
 
-## 直接下载（不想自己编译）
+## 直接下载（不想自己编译） / Downloads
 
-| 平台 | 安装包 | 说明 |
+| 平台 | 中文版 | English edition |
 | --- | --- | --- |
-| Windows 10/11 | [豆芽HTML编辑器 v2.0.0 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v2.0.0/douya-html-studio-2.0.0-windows-setup.exe) | 双击 → 选安装位置 → 下一步，自动建桌面快捷方式，带卸载器 |
-| Android 7.0+ | [豆芽HTML编辑器 v2.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v2.0.0/douya-html-studio-2.0.0-android.apk) | 手机扫码/传输后安装，允许「安装未知来源应用」即可 |
+| Windows 10/11 | [豆芽HTML编辑器 v2.0.0 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v2.0.0/douya-html-studio-2.0.0-windows-setup.exe) | [Douya HTML Studio v2.0.0 Setup](https://github.com/yzxhha/douya-html-studio/releases/download/v2.0.0/douya-html-studio-2.0.0-en-windows-setup.exe) |
+| Android 7.0+ | [豆芽HTML编辑器 v2.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v2.0.0/douya-html-studio-2.0.0-android.apk) | [Douya HTML Studio v2.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v2.0.0/douya-html-studio-2.0.0-en-android.apk) |
+
+Windows 安装程序：双击 → 选安装位置 → 下一步，自动建桌面快捷方式，带卸载器。Android：手机扫码/传输后安装，允许「安装未知来源应用」即可。
+
+The English edition is a **separate app**, not a language switch: it installs to its own folder (`%LOCALAPPDATA%\Programs\Douya HTML Studio`), keeps its own drafts (`%LOCALAPPDATA%\DouyaHtmlStudioEN`) and uses the Android package `com.douya.htmlstudio.en`, so the Chinese version keeps working untouched and both can be installed side by side.
 
 全部版本见 [Releases](https://github.com/yzxhha/douya-html-studio/releases)。
 
@@ -33,6 +39,7 @@
 - **签名密钥改为固定存放**（`android/keystore/douya-debug.keystore`，不进 Git）。以前密钥生成在 `build/` 里，每次清理构建目录就换一把新钥匙，导致新版本装不上旧版本；现在同一台机器反复构建签名一致。
 - 版本号单一来源：`android/build.ps1` 顶部的 `$VERSION` / `$VERSION_CODE`，APK 文件名、`versionCode`、`versionName` 一起变。
 - 桌面版与安卓版统一到 2.0.0（程序内版本号、EXE 文件属性、安装程序标题同步更新）。
+- **新增英文版（English edition）**：Windows 安装包 + 安卓 APK，界面、安装向导、使用说明全部英文，与中文版并存安装。英文版不是另写一套代码，而是由 `tools/i18n` 的词典从中文源生成（`node tools/i18n/make-en.mjs` → `desktop/app-en`、`android/app/assets/www-en`、`desktop/launcher-en`、`desktop/installer-en`），生成后跑 `node --check`、`py_compile` 和浏览器端到端测试，并断言渲染出的界面里没有任何 CJK 字符，保证两种语言不会跑偏。
 
 ### v1.0.1（2026-12-20）
 
@@ -143,12 +150,17 @@ GitHub 上做「拖拽建站 / 可视化网页编辑」的项目不少，但绝�
 .
 ├── desktop/                  # Windows 桌面版
 │   ├── app/                  # 前端（纯静态：index.html + css/ + js/）
+│   ├── app-en/               # 英文版前端（由 tools/i18n 生成，勿手改）
 │   ├── launcher/launcher.py  # 启动器：本地 HTTP 服务 + Edge --app 窗口 + 配置目录
+│   ├── launcher-en/          # 英文版启动器（生成物）
 │   ├── installer/            # tkinter 安装向导 / 卸载器 / 共用安装逻辑
-│   ├── assets/               # 图标、版本资源、exe 图标
+│   ├── installer-en/         # 英文版安装向导与卸载器（生成物）
+│   ├── assets/               # 图标、版本资源（含 *_en.txt）、exe 图标
 │   ├── tools/mkpayload.py    # 把安装内容打成 payload.zip
+│   ├── ReadMe_en.txt         # 英文版使用说明（打包后改名 ReadMe.txt）
 │   ├── test/                 # Puppeteer 端到端测试
-│   └── build.ps1             # 一键出 Setup.exe
+│   ├── build.ps1             # 一键出中文版 Setup.exe
+│   └── build-en.ps1          # 一键出英文版 Setup.exe
 ├── android/                  # Android 版
 │   ├── app/
 │   │   ├── AndroidManifest.xml
@@ -157,9 +169,12 @@ GitHub 上做「拖拽建站 / 可视化网页编辑」的项目不少，但绝�
 │   │   │   └── LocalServer.java    # 内置极简 HTTP 服务器（保证 localStorage 可用）
 │   │   ├── res/                    # 字符串、主题、各密度图标
 │   │   └── assets/www/             # 编辑器前端（与 desktop/app 同源 + mobile.css/js）
+│   │   └── assets/www-en/          # 英文版前端（生成物，打包时映射为 assets/www）
 │   ├── tools/make-icons.py   # 生成各密度启动图标
 │   ├── test/                 # 手机视口端到端测试 + LocalServer 的 JVM 测试
-│   └── build.ps1             # 一键出签名 APK（aapt2 + javac + d8 + zipalign + apksigner）
+│   ├── build.ps1             # 一键出签名 APK（aapt2 + javac + d8 + zipalign + apksigner）
+│   └── build-en.ps1          # 一键出英文版签名 APK（包名 .en，可与中文版共存）
+├── tools/i18n/               # 中文清单 + 英译词典 + 英文版生成脚本
 └── docs/screenshots/
 ```
 
@@ -209,6 +224,31 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 - 签名默认用脚本首次运行时生成的演示 keystore（`android/keystore/douya-debug.keystore`，密码 `douya123`），这个文件已在 `.gitignore` 里，`build/` 被清理也不会丢，所以同一台机器反复构建签名一致。**要发布到应用商店请换成你自己的密钥**。
 - 图标由 `android/assets-icon-src.png`（1536×1536）生成：`python tools/make-icons.py`。
 
+### 英文版（English edition）：生成 + 打包
+
+英文版不维护第二套代码：`tools/i18n/raw-zh.json` 是中文清单，`en-1.tsv` / `en-2.tsv` / `extra-zh-en.json` 是逐条英译，`make-en.mjs` 按字面量（JS 字符串、模板串、HTML 文本节点与属性、CSS/Python 注释、Python 字符串）精确替换整条条目，不做事后正则替换，所以短词不会误伤句子。
+
+```powershell
+# 1. 生成英文资源（已生成并入库，改中文源后需要重跑）
+node tools/i18n/make-en.mjs
+# 产物：desktop/app-en、android/app/assets/www-en、desktop/launcher-en、desktop/installer-en
+# 脚本会打印仍未翻译的条目；有残留时退出码为 2
+
+# 2. Windows 英文版安装包
+cd desktop
+pwsh -File .\build-en.ps1
+# 产物：desktop\build-en\dist\{DouyaHtmlStudioEN.exe, Uninstall.exe, Setup.exe}
+
+# 3. Android 英文版 APK（包名 com.douya.htmlstudio.en，可与中文版同时安装）
+$env:JAVA_HOME        = "C:\path\to\jdk-17"
+$env:ANDROID_SDK_ROOT = "C:\path\to\android-sdk"
+cd android
+pwsh -File .\build-en.ps1
+# 产物：android\DouyaHtmlStudio-2.0.0-en.apk
+```
+
+英文版与中文版的隔离点：Windows 侧 `APP_ID=DouyaHtmlStudioEN`、主程序 `DouyaHtmlStudioEN.exe`、安装目录 `Programs\Douya HTML Studio`、草稿目录 `%LOCALAPPDATA%\DouyaHtmlStudioEN`；Android 侧包名加 `.en`、label 为 `Douya HTML Studio`、导出目录为「下载/Douya HTML Studio」。
+
 ---
 
 ## 测试
@@ -222,10 +262,18 @@ cd desktop\test
 npm install
 node test.js
 
+# 英文版桌面前端：同上 18 项 + 「界面无中文残留」，共 19 项
+$env:DOUYA_TEST_APP='app-en'; $env:DOUYA_TEST_PORT='8900'; $env:DOUYA_TEST_CJK='1'
+node test.js
+
 # 安卓版前端：21 项（触摸点击添加、抽屉自动弹出/收起、手指拖动、手柄策略、
 #              原生桥接导出、预览、返回键、模板、刷新恢复、无 JS 报错）
 cd android\test
 npm install
+node mobile-test.js
+
+# 英文版安卓前端：同上 21 项 + 「界面无中文残留」，共 22 项
+$env:DOUYA_TEST_WWW='www-en'; $env:DOUYA_TEST_PORT='8894'; $env:DOUYA_TEST_CJK='1'
 node mobile-test.js
 
 # 安卓版布局：5 种屏幕（360×640 / 390×844 / 412×915 / 横屏 844×390 / 平板 768×1024）
@@ -273,3 +321,5 @@ java -cp "build\stest;%ANDROID_SDK_ROOT%\platforms\android-34\android.jar" Serve
 **Douya HTML Studio** is a zero-code visual HTML editor that runs both on Windows (Python launcher + Edge app window + tkinter installer) and Android (WebView + built-in local HTTP server + JS bridge). Drag modules onto the canvas, edit text in place, tweak styles and entrance animations, then export a self-contained `.html` file. Pure vanilla JS front-end, no build step, no framework, no network calls — everything stays on your machine.
 
 Unlike GrapesJS / Puck / VvvebJs, which are libraries you integrate into your own app, this repo ships ready-to-install builds (Windows installer + Android APK) and a touch-first mobile editor.
+
+An **English edition** ships in the same v2.0.0 release: the whole UI, the Windows setup wizard and the user guide are in English, and it installs next to the Chinese build without touching it. It is generated from the Chinese sources by a dictionary-driven script (`node tools/i18n/make-en.mjs`) instead of being a second codebase, and every generated file is checked for left-over CJK text by the automated browser tests.

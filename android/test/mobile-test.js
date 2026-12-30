@@ -4,8 +4,8 @@ const fs = require('fs');
 const path = require('path');
 const puppeteer = require('puppeteer-core');
 
-const ROOT = path.join(__dirname, '..', 'app', 'assets', 'www');
-const PORT = 8893;
+const ROOT = path.join(__dirname, '..', 'app', 'assets', process.env.DOUYA_TEST_WWW || 'www');
+const PORT = Number(process.env.DOUYA_TEST_PORT || 8893);
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png' };
 
 const server = http.createServer((req, res) => {
@@ -62,9 +62,17 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   /* 2. 首启引导弹窗出现 */
   const guide = await page.evaluate(() => !!document.querySelector('#modalRoot .modal'));
   ok('首启出现引导弹窗', guide);
+  if (process.env.DOUYA_TEST_CJK) {
+    const cjk = await page.evaluate(() => {
+      const bad = (document.body.innerText + ' ' + document.title).match(/[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]+/g);
+      return bad ? bad.slice(0, 10).join(' | ') : '';
+    });
+    ok('界面无中文残留', cjk === '', cjk);
+  }
   if (guide) {
     const btn = await page.evaluate(() => {
-      const b = [...document.querySelectorAll('#modalRoot button')].find(x => /开始制作|开始|知道了/.test(x.textContent));
+      const list = [...document.querySelectorAll('#modalRoot button')];
+      const b = list.find(x => /primary/i.test(x.className)) || list[0];
       if (!b) return null;
       b.click(); return b.textContent.trim();
     });

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Douya HTML Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo">🌱</span>
+      <span class="brand-name">Douya HTML Studio</span>
+      <span class="brand-badge">No code</span>
+    </div>
+
+    <div class="tb-group">
+      <button class="tb" data-act="new" title="New page">New</button>
+      <button class="tb" data-act="project-open" title="Open a saved project file">Open</button>
+      <button class="tb" data-act="project-save" title="Save the project to a file (Ctrl+S saves to this computer)">Save project</button>
+    </div>
+
+    <div class="tb-sep"></div>
+
+    <div class="tb-group">
+      <button class="tb tb-icon" data-act="undo" id="btnUndo" title="Undo (Ctrl+Z)">↶</button>
+      <button class="tb tb-icon" data-act="redo" id="btnRedo" title="Redo (Ctrl+Y)">↷</button>
+    </div>
+
+    <div class="tb-sep"></div>
+
+    <div class="tb-group zoom-group">
+      <button class="tb tb-icon" data-act="zoom-out" title="Shrink">−</button>
+      <span class="zoom-val" id="zoomVal">100%</span>
+      <button class="tb tb-icon" data-act="zoom-in" title="Grow">+</button>
+      <button class="tb tb-icon" data-act="zoom-reset" title="Reset to 100%">⤢</button>
+    </div>
+
+    <div class="tb-spacer"></div>
+
+    <label class="switch" title="Show alignment grid">
+      <input type="checkbox" id="gridToggle">
+      <span>Grid</span>
+    </label>
+
+    <button class="tb" data-act="help" title="Guide">? Guide</button>
+    <button class="tb" data-act="preview" title="Preview the result">👁 Preview</button>
+    <button class="tb tb-primary" data-act="export" title="Export a ready-to-use page file">⬇ Export page</button>
+  </header>
+
+  <main class="workspace">
+
+    <aside class="sidebar left">
+      <div class="side-tabs" id="leftTabs">
+        <button class="side-tab active" data-tab="modules">Modules</button>
+        <button class="side-tab" data-tab="templates">Templates</button>
+        <button class="side-tab" data-tab="layers">Layers</button>
+      </div>
+      <div class="side-body">
+        <div class="tab-pane active" data-pane="modules">
+          <p class="pane-tip">Click, or press and drag, to place it where you want</p>
+          <div class="module-grid" id="moduleGrid"></div>
+        </div>
+        <div class="tab-pane" data-pane="templates">
+          <p class="pane-tip">One-click templates for a quick start</p>
+          <div class="template-list" id="templateList"></div>
+        </div>
+        <div class="tab-pane" data-pane="layers">
+          <p class="pane-tip">Top to bottom is the layer order</p>
+          <div class="layer-list" id="layerList"></div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="stage" id="stage">
+      <div class="stage-scroll" id="stageScroll">
+        <div class="canvas-holder" id="canvasHolder">
+          <div class="page" id="page"></div>
+        </div>
+      </div>
+      <div class="empty-tip" id="emptyTip">
+        <div class="empty-emoji">🌱</div>
+        <h3>Start your first page here</h3>
+        <p>Drag a text or button module from the left onto the canvas</p>
+        <p class="empty-sub">Double-click text to edit it</p>
+      </div>
+    </section>
+
+    <aside class="sidebar right" id="sidebarRight"></aside>
+
+  </main>
+
+  <footer class="statusbar">
+    <span id="statusLeft">Ready</span>
+    <span class="status-dot">·</span>
+    <span id="statusMid">0 elements</span>
+    <span class="tb-spacer"></span>
+    <span id="statusSave" class="save-state">Auto-saved</span>
+  </footer>
+</div>
+
+<div class="modal-root" id="modalRoot"></div>
+<input type="file" id="fileImage" accept="image/*" hidden>
+<input type="file" id="fileProject" accept=".json,application/json" hidden>
+
+<script src="js/core.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

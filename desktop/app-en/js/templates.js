@@ -1,0 +1,212 @@
+/* ===================================================================
+   Douya HTML Studio · built-in templates
+   =================================================================== */
+'use strict';
+
+function TE(type, x, y, w, h, props, anim) {
+  return {
+    id: uid(), type: type, x: x, y: y, w: w, h: h, z: 0,
+    locked: false, hidden: false,
+    props: Object.assign(baseProps(), props || {}),
+    anim: Object.assign(defaultAnim(), anim || {})
+  };
+}
+function mkProject(title, els, page) {
+  var p = newProject(title);
+  Object.assign(p.page, page || {});
+  p.elements = els;
+  els.forEach(function (e, i) { e.z = i + 1; });
+  return p;
+}
+function A(type, delay) {
+  return { type: type, trigger: 'scroll', duration: 780, delay: delay || 0, ease: 'easeOut', loop: false };
+}
+
+var TEMPLATES = [
+  {
+    id: 'blank',
+    name: 'Blank canvas',
+    desc: 'Start empty and place every element yourself',
+    icon: '⬜',
+    thumbBg: 'linear-gradient(135deg,#f8fafc,#e9edf3)',
+    build: function () { return newProject('My page'); }
+  },
+  {
+    id: 'landing',
+    name: 'Product landing page',
+    desc: 'Hero headline + button + three feature cards, good for a product or service intro',
+    icon: '🚀',
+    thumbBg: 'linear-gradient(135deg,#0f8a5b,#1fc98a)',
+    build: function () {
+      var els = [];
+      els.push(TE('shape', 0, 0, 1200, 600, {
+        bgType: 'gradient', bgColor: '#0b7d52', bgColor2: '#22c58b', bgAngle: 150, radius: 0
+      }));
+      els.push(TE('nav', 40, 24, 1120, 68, {
+        bgType: 'none', borderWidth: 0, brand: 'Douya Studio', links: 'Home,Features,Pricing,Contact',
+        brandColor: '#ffffff', linkColor: '#d8f8ea', fontSize: 14
+      }));
+      els.push(TE('text', 120, 168, 780, 150, {
+        text: 'Turn an idea<br>into a real web page',
+        fontSize: 52, fontWeight: 800, color: '#ffffff', lineHeight: 1.24, letterSpacing: 0
+      }, A('fadeUp')));
+      els.push(TE('text', 122, 336, 640, 66, {
+        text: 'No code needed: drag, edit the words, and share a page in ten minutes.',
+        fontSize: 18, color: '#e2fbf0', lineHeight: 1.75
+      }, A('fadeUp', 120)));
+      els.push(TE('button', 122, 436, 184, 56, {
+        text: 'Start for free', fontSize: 16, fontWeight: 600, color: '#0b7d52',
+        bgType: 'color', bgColor: '#ffffff', radius: 12, shadow: 'md',
+        align: 'center', valign: 'center', href: '#', target: '_self', hover: 'lift'
+      }, A('fadeUp', 220)));
+      els.push(TE('button', 322, 436, 156, 56, {
+        text: 'See the example', fontSize: 16, fontWeight: 600, color: '#ffffff',
+        bgType: 'none', borderWidth: 1, borderColor: '#8fdcbc', radius: 12,
+        align: 'center', valign: 'center', href: '#', target: '_self', hover: 'glow'
+      }, A('fadeUp', 300)));
+      els.push(TE('text', 120, 682, 700, 52, {
+        text: 'Three reasons you can publish today', fontSize: 34, fontWeight: 700, color: '#111827', lineHeight: 1.4
+      }, A('fadeUp')));
+      var cards = [
+        { x: 120, t: 'Drag and see it', d: 'Modules on the left, styles on the right, and the canvas is the final result.' },
+        { x: 480, t: 'Effect summary', d: 'Pick an effect, adjust the duration, and it appears as you scroll.' },
+        { x: 840, t: 'One click to a page', d: 'Exports standard HTML you can send to friends or publish.' }
+      ];
+      cards.forEach(function (c, i) {
+        els.push(TE('card', c.x, 770, 320, 220, {
+          bgType: 'color', bgColor: '#ffffff', radius: 20, shadow: 'md', borderWidth: 1, borderColor: '#eef1f5'
+        }, A('fadeUp', i * 110)));
+        els.push(TE('text', c.x + 28, 806, 250, 34, {
+          text: c.t, fontSize: 20, fontWeight: 700, color: '#111827', lineHeight: 1.4
+        }, A('fadeUp', i * 110 + 60)));
+        els.push(TE('text', c.x + 28, 852, 266, 110, {
+          text: c.d, fontSize: 14, color: '#6b7280', lineHeight: 1.85
+        }, A('fadeUp', i * 110 + 110)));
+      });
+      els.push(TE('text', 380, 1070, 440, 28, {
+        text: '© 2026 Douya Studio · Made with Douya HTML Studio', fontSize: 13, color: '#9aa4b2', align: 'center'
+      }));
+      return mkProject('Product landing page', els, { minHeight: 1180, bgColor: '#ffffff' });
+    }
+  },
+  {
+    id: 'personal',
+    name: 'Personal page',
+    desc: 'Avatar + bio + portfolio grid, good for a portfolio or freelancer page',
+    icon: '🧑‍🎨',
+    thumbBg: 'linear-gradient(135deg,#f3fbf7,#cdeee0)',
+    build: function () {
+      var els = [];
+      els.push(TE('nav', 60, 20, 1080, 64, {
+        bgType: 'none', borderWidth: 0, brand: 'Xiaoman Lin', links: 'Work,About,Contact',
+        brandColor: '#0f3d2c', linkColor: '#4b6b5e', fontSize: 14
+      }));
+      els.push(TE('shape', 120, 150, 96, 96, {
+        bgType: 'gradient', bgColor: '#18a06b', bgColor2: '#7ee2b8', bgAngle: 140, radius: 48, shadow: 'md'
+      }));
+      els.push(TE('text', 248, 156, 520, 52, {
+        text: 'Xiaoman Lin · Visual Designer', fontSize: 34, fontWeight: 800, color: '#10241c', lineHeight: 1.35
+      }, A('fadeUp')));
+      els.push(TE('text', 250, 212, 600, 30, {
+        text: 'I do brands, interfaces, and small things that make people smile.', fontSize: 15, color: '#5b7a6d'
+      }, A('fadeUp', 90)));
+      els.push(TE('text', 120, 300, 680, 110, {
+        text: 'Eight years in design, 30+ brands served. I like turning complex ideas into one simple sentence.<br>Open to remote work — let us talk about your project.',
+        fontSize: 16, color: '#41564c', lineHeight: 1.95
+      }, A('fadeUp', 160)));
+      els.push(TE('button', 120, 446, 168, 50, {
+        text: 'View work', fontSize: 15, fontWeight: 600, color: '#ffffff',
+        bgType: 'color', bgColor: '#10241c', radius: 10, align: 'center', valign: 'center',
+        href: '#', target: '_self', hover: 'lift'
+      }, A('fadeUp', 220)));
+      var works = [
+        { x: 120, c1: '#1d7a5a', c2: '#4fd1a0', t: 'Tea brand identity' },
+        { x: 480, c1: '#26406b', c2: '#6f9ce8', t: 'The app interface' },
+        { x: 840, c1: '#6b3f2a', c2: '#e0a97b', t: 'Cafe wayfinding' }
+      ];
+      works.forEach(function (w, i) {
+        els.push(TE('shape', w.x, 560, 320, 224, {
+          bgType: 'gradient', bgColor: w.c1, bgColor2: w.c2, bgAngle: 140, radius: 18, shadow: 'md'
+        }, A('zoomIn', i * 120)));
+        els.push(TE('text', w.x + 22, 722, 260, 32, {
+          text: w.t, fontSize: 16, fontWeight: 600, color: '#ffffff', lineHeight: 1.4
+        }, A('fadeUp', i * 120 + 80)));
+      });
+      els.push(TE('card', 120, 860, 960, 150, {
+        bgType: 'color', bgColor: '#ffffff', radius: 20, shadow: 'md', borderWidth: 1, borderColor: '#e6f1ec'
+      }, A('fadeUp')));
+      els.push(TE('text', 160, 896, 520, 32, {
+        text: 'Have a project in mind?', fontSize: 20, fontWeight: 700, color: '#10241c'
+      }, A('fadeUp', 80)));
+      els.push(TE('text', 160, 938, 560, 30, {
+        text: 'Email hello@example.com, usually a reply within 24 hours.', fontSize: 14, color: '#5b7a6d'
+      }, A('fadeUp', 130)));
+      els.push(TE('button', 900, 900, 140, 46, {
+        text: 'Contact me', fontSize: 14, fontWeight: 600, color: '#ffffff',
+        bgType: 'color', bgColor: '#18a06b', radius: 10, align: 'center', valign: 'center',
+        href: 'mailto:hello@example.com', target: '_self', hover: 'lift'
+      }, A('fadeUp', 180)));
+      return mkProject('Personal page', els, {
+        minHeight: 1100, bgType: 'gradient', bgColor: '#f7fdfa', bgColor2: '#e3f6ee', bgAngle: 165
+      });
+    }
+  },
+  {
+    id: 'signup',
+    name: 'Event sign-up page',
+    desc: 'Event details on the left, sign-up form on the right, good for meetups, courses and streams',
+    icon: '🎟️',
+    thumbBg: 'linear-gradient(135deg,#123a5c,#3d7fb8)',
+    build: function () {
+      var els = [];
+      els.push(TE('shape', 0, 0, 1200, 760, {
+        bgType: 'gradient', bgColor: '#0f2f4a', bgColor2: '#2f7ea8', bgAngle: 155, radius: 0
+      }));
+      els.push(TE('text', 110, 170, 500, 34, {
+        text: 'In-person meetup · 40 seats', fontSize: 14, fontWeight: 600, color: '#a9e2ff', letterSpacing: 2
+      }, A('fadeUp')));
+      els.push(TE('text', 110, 214, 480, 150, {
+        text: 'From 0 to 1<br>your first website', fontSize: 46, fontWeight: 800, color: '#ffffff', lineHeight: 1.3
+      }, A('fadeUp', 100)));
+      els.push(TE('text', 112, 386, 460, 120, {
+        text: 'December 28 (Sunday) 14:00 - 17:00<br>Heping District, Tianjin · 2F Sharing Space<br>Free entry, please register in advance',
+        fontSize: 15, color: '#d3ecff', lineHeight: 2
+      }, A('fadeUp', 180)));
+      els.push(TE('card', 660, 150, 440, 520, {
+        bgType: 'color', bgColor: '#ffffff', radius: 24, shadow: 'lg'
+      }, A('fadeUp', 120)));
+      els.push(TE('text', 700, 196, 360, 36, {
+        text: 'Reserve a seat', fontSize: 22, fontWeight: 700, color: '#0f2f4a'
+      }, A('fadeUp', 200)));
+      els.push(TE('text', 700, 238, 360, 28, {
+        text: 'Fill in and submit; we send a confirmation text.', fontSize: 13, color: '#7b8b9a'
+      }, A('fadeUp', 250)));
+      var fields = [
+        { y: 286, ph: 'Your name' },
+        { y: 350, ph: 'Phone' },
+        { y: 414, ph: 'Email (to receive details)' }
+      ];
+      fields.forEach(function (f, i) {
+        els.push(TE('input', 700, f.y, 360, 48, {
+          placeholder: f.ph, inputType: i === 1 ? 'tel' : 'text', fontSize: 14,
+          bgType: 'color', bgColor: '#f7f9fb', borderWidth: 1, borderColor: '#e3e8ee',
+          radius: 10, padding: 14, valign: 'center', color: '#0f2f4a'
+        }));
+      });
+      els.push(TE('button', 700, 494, 360, 52, {
+        text: 'Submit', fontSize: 16, fontWeight: 600, color: '#ffffff',
+        bgType: 'gradient', bgColor: '#1b5c86', bgColor2: '#2f9ec4', bgAngle: 120, radius: 100,
+        align: 'center', valign: 'center', href: '#', target: '_self', hover: 'lift', shadow: 'md'
+      }, A('fadeUp', 320)));
+      els.push(TE('text', 700, 566, 360, 26, {
+        text: 'Submitting means you agree to the event terms', fontSize: 12, color: '#9aa8b4', align: 'center'
+      }));
+      els.push(TE('text', 110, 810, 700, 60, {
+        text: 'Bring a laptop and we build a page together on site.', fontSize: 16, color: '#5d7386', lineHeight: 1.8
+      }, A('fadeUp')));
+      return mkProject('Event sign-up page', els, {
+        minHeight: 980, bgType: 'gradient', bgColor: '#f4f9fc', bgColor2: '#e8f2f8', bgAngle: 170
+      });
+    }
+  }
+];

@@ -1,0 +1,239 @@
+1	<div style="padding:16px;background:#f4fbf7;border-radius:12px;color:#2f7a5c">You can paste any HTML snippet here</div>
+2	<span style="font-size:12px;color:#6b7280">Preview (matches the exported file)</span><span style="flex:1"></span>
+3	<button class="ph-btn danger" data-a="del" title="Delete (Delete)">🗑</button>
+4	① Drag text / button / image from the left
+② Double-click text to edit it, change colors and animation on the right
+③ Click Export in the top right to get a .html file
+5	<span class="ph-ico">📄</span><span class="ph-title">Page settings</span>
+6	Otherwise zipfile.extract in installer_core.py yields backslash file names on Windows).
+7	<button class="ph-btn" data-a="dup" title="Duplicate">⧉</button>
+8	December 28 (Sunday) 14:00 - 17:00<br>Heping District, Tianjin · 2F Sharing Space<br>Free entry, please register in advance
+9	Shortcuts: Ctrl+Z undo · Ctrl+D duplicate · Delete remove · Arrow keys nudge · Ctrl+S save
+10	Eight years in design, 30+ brands served. I like turning complex ideas into one simple sentence.<br>Open to remote work — let us talk about your project.
+11	<div class="da-img-ph">🖼<span>Upload an image or paste a URL on the right</span></div>
+12	<div class="da-img-ph">🎬<span>Paste a video embed URL on the right</span></div>
+13	<div class="layer-empty">No elements yet<br>Add one from Modules</div>
+14	Starts a local server and opens the editor in an Edge / Chrome app window (no address bar, like a native app).
+15	Douya HTML Studio · install/uninstall core (shared by setup.py and uninstall.py)
+16	For platforms that give you an embed code (Bilibili, Tencent Video, YouTube...), paste the iframe src URL here.
+17	Usage: python tools/mkpayload.py <payload dir> <output zip>
+18	Click Export in the top right to get a .html file. Double-click it to open in a browser, or send it to anyone.
+19	Tap Export in the top right; the file is saved to the Download/Douya HTML Studio folder on your phone. Open it in a browser to view.
+20	Press and hold a selected element to drag it; it snaps to guides (pink lines) when close. Pinch to zoom the canvas if it is hard to see.
+21	Zip the install payload directory into payload.zip (always use / inside the zip,
+22	===== Douya HTML Studio · mobile layout (loaded by the Android build only) =====
+23	In the panel open Animation, pick an effect such as Slide up + When scrolled into view, then click Play preview.
+24	Double-tap text on the canvas to type; selecting an element opens the panel at the bottom where you can change color, size, radius, shadow and more.
+25	Selection handles: only the four corners on phones so they do not block dragging; hidden when the element is tiny — resize from the panel instead
+26	Fallback when Edge/Chrome is missing: open in the default browser and keep a small window with a note.
+27	Drag an element to move it, drag the 8 handles to resize. Pink guide lines appear when it snaps aligned.
+28	Local images are embedded into the page, so the export does not depend on the original file. Please keep images under 1.5MB.
+29	Tap text, button or image in the Modules bar below and the element lands in the middle of the canvas. You can also press and drag it where you want.
+30	A card is a solid or gradient container: add the card first, then layer text and images on top (adjust layer order below).
+31	Pick an effect under Animation on the right, such as Slide up + When scrolled into view, then click Play preview.
+32	Double-click text on the canvas to type; select an element and change color, size, radius, shadow on the right.
+33	Install is incomplete: app/index.html is missing.
+Please run the installer again.
+34	Tip: Preview at the top right of the canvas shows the finished look; if you misclick, use the ↶ undo button in the top bar.
+35	<h4>Stats</h4><p class="hint">This page has <b>
+36	---------- Body: canvas on top, module bar below ----------
+37	Email hello@example.com, usually a reply within 24 hours.
+38	1. This is a free visual web page editor for personal and commercial projects.
+39	Pre-seed the browser profile before first run so Edge does not show its sign-in/sync welcome.
+40	Applying a template replaces the current page. Continue? (Ctrl+Z to undo)
+41	This folder is not writable:
+%s
+
+Please pick another location, for example a folder on your Desktop.
+42	---------- Panel: bottom sheet ----------
+43	© 2026 Douya Studio · Made with Douya HTML Studio
+44	$s2.Description = 'Zero-code visual web page editor'
+45	4. Uninstalling keeps your locally saved drafts; reinstall and keep editing.
+46	Remove every element from the page? You can undo with Ctrl+Z.
+47	Our own install dir, removed entirely (delayed delete so we do not delete ourselves)
+48	$s.Description = 'Zero-code visual web page editor'
+49	2. The pages and images you create stay on this computer and are never uploaded.
+50	3. Exported HTML files can be shared and deployed freely.
+51	Installs into your user folder: no admin rights, no effect on other software.
+52	Hero headline + button + three feature cards, good for a product or service intro
+53	A shape works as a color block, background bar or divider; use radius for circles and pills.
+54	Click a module on the left, or drag text, button or image straight onto the canvas.
+55	===== Douya HTML Studio · editor styles =====
+56	No code needed: drag, edit the words, and share a page in ten minutes.
+57	Your drafts (auto-saved) are kept; reinstall and keep editing.
+58	The content goes into the page as-is; handy for analytics code or third-party widgets.
+59	payload.zip: %d files, %.2f MB
+60	---------- Page 1 ----------
+61	---------- Page 2 ----------
+62	---------- Page 3 ----------
+63	---------- Compact top bar ----------
+64	---------- Properties panel ----------
+65	---------- Three-column body ----------
+66	When scrolled into view suits long pages: the element appears as the user scrolls.
+67	Drag text, buttons and images onto the canvas and you have a real web page.
+68	The editor is open in your browser.
+Close this window to quit.
+69	Douya HTML Studio has been removed from this computer.
+Your drafts are kept.
+70	Avatar + bio + portfolio grid, good for a portfolio or freelancer page
+71	Create a new page and clear the canvas? (Save project first to keep a backup)
+72	Shortcuts created on the Desktop and in the Start menu.
+73	Event details on the left, sign-up form on the right, good for meetups, courses and streams
+74	---------- Canvas ----------
+75	---------- Status bar ----------
+76	The uninstaller itself sits in the dir and is deleted by cmd after 2 seconds
+77	Self-test: start the local server and fetch key files (used to verify the build)
+78	---------- Modals ----------
+79	---------- Top bar ----------
+80	---------- Logic ----------
+81	---------- Appearance ----------
+82	Save the project to a file (Ctrl+S saves to this computer)
+83	Please tick I have read and agree before continuing.
+84	An example page is open: edit it, or click New
+85	Drag a text or button module from the left onto the canvas
+86	Schedule the next poll first so one error cannot stall the progress loop
+87	I do brands, interfaces, and small things that make people smile.
+88	Extract and install the payload into target
+89	Douya HTML Studio · Setup wizard (GUI)
+90	Exports standard HTML you can send to friends or publish.
+91	Landscape / tablet: side columns narrow, canvas centered
+92	Please do not install into a system directory; pick another folder.
+93	Modules on the left, styles on the right, and the canvas is the final result.
+94	Broken installer: payload.zip is missing
+95	Touch tweaks: no tap highlight, no long-press text selection
+96	From 0 to 1<br>your first website
+97	The browser handed the request to an existing instance, or the launch failed
+98	Tip: you can also double-click text on the canvas to edit it.
+99	5. Do not use this software to create illegal content.
+100	For Windows 10 / 11
+101	Tip: tap a module below to add · pinch to zoom the canvas
+102	Project saved; open it next time to keep editing
+103	Pick an effect, adjust the duration, and it appears as you scroll.
+104	https://… or #anchor
+105	· Drag to move, double-click to edit text, arrow keys to nudge
+106	Local storage unavailable; use Save project to back up
+107	Bring a laptop and we build a page together on site.
+108	Remove Douya HTML Studio?
+109	Tip: drag modules from the left, double-click text to edit
+110	Click, or press and drag, to place it where you want
+111	Douya HTML Studio · desktop launcher
+112	Comma separated, e.g. Home,Features,Pricing
+113	Open failed: this is not a valid project file.
+114	Douya HTML Studio · Uninstaller
+115	Program files and shortcuts will be removed from this computer.
+116	Turn an idea<br>into a real web page
+117	Fill in and submit; we send a confirmation text.
+118	Page exported; double-click to open it in a browser
+119	Extracting files… (%d/%d)
+120	Click to add, or drag onto the canvas
+121	Enter text; use <br> for a line break
+122	Without a browser window it stays up for at most 30 minutes
+123	Edit this module in the panel on the right
+124	Install is not finished. Quit anyway?
+125	Hover the element to see the effect
+126	Start empty and place every element yourself
+127	Douya HTML Studio Setup
+128	Welcome to Douya HTML Studio
+129	Launch Douya HTML Studio now
+130	Please start it from the desktop shortcut.
+%s
+131	Image is over 4MB; please compress it first
+132	Launched on demand when Finish is clicked
+133	In-person meetup · 40 seats
+134	payload directory not found:
+135	</b> elements, canvas size
+136	Install finished — start building pages
+137	Douya HTML Studio.lnk
+138	Copy failed; use Export page instead
+139	Please wait, this usually takes about ten seconds.
+140	Three reasons you can publish today
+141	Returns the address of a running instance if there is one
+142	Save failed; check storage permission
+143	Start your first page here
+144	Double-click text to edit it
+145	Uninstall Douya HTML Studio
+146	Closing the running app…
+147	Undo (Ctrl+Z)
+148	Open a saved project file
+149	Xiaoman Lin · Visual Designer
+150	No code · drag to build
+151	Home,Features,Work,Contact
+152	Home,Features,Pricing,Contact
+153	Submitting means you agree to the event terms
+154	I have read and agree
+155	Cannot start the local server: %s
+156	Redo (Ctrl+Y)
+157	📁 Choose from computer
+158	Build your first page in 5 steps
+159	Create Start menu shortcut
+160	Export a ready-to-use page file
+161	Lock position (no accidental drag)
+162	HTML copied
+163	· Drag with a finger to move
+164	Something went wrong, see the log
+165	Top to bottom is the layer order
+166	Douya Studio
+167	Douya HTML Studio
+168	Shown when an image fails to load
+169	Shown in the browser tab
+170	One-click templates for a quick start
+171	Example page opened for you
+172	The app interface
+173	Creating shortcuts…
+174	Registering install info…
+175	Removing program files…
+176	Removing shortcuts…
+177	Extracting program files…
+178	Writing uninstall info…
+179	Preparing the install folder…
+180	Only image files can be dropped here
+181	Create desktop shortcut
+182	Floating Properties button
+183	Clear all elements
+184	ReadMe.txt
+185	Double-click here to edit text
+186	Height fitted to content
+187	Email (to receive details)
+188	Cleaning the registry…
+189	Work,About,Contact
+190	📐 Templates
+191	🖼 Add image
+192	Auto height by content
+193	Tea brand identity
+194	Reset to 100%
+195	Cafe wayfinding
+196	Enter your email
+197	Please enter an install location
+198	Please choose an image file
+199	Serif
+200	Image/video placeholder
+201	Pick an animation first
+202	The page is already empty
+203	New blank page created
+204	Have a project in mind?
+205	HTML snippet
+206	▶ Play preview
+207	⬇ Export page
+208	Semibold 600
+209	Regular 400
+210	Edit text and styles
+211	Bold 700
+212	Get started:
+213	Start for free
+214	Collapse the panel
+215	ExtraBold 800
+216	Light 300
+217	Show alignment grid
+218	Choose install location
+219	Selection box and handles
+220	Saved to this computer
+221	Image selected: 
+222	Preview the result
+223	Hide on the page
+224	Medium 500
+225	HTML code
+226	.</p>
+227	👁 Preview
+228	📱 Phone
+229	🖥 Desktop
+230	0 elements

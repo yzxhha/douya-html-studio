@@ -4,8 +4,8 @@ const fs = require('fs');
 const path = require('path');
 const puppeteer = require('puppeteer-core');
 
-const ROOT = path.join(__dirname, '..', 'app');
-const PORT = 8899;
+const ROOT = path.join(__dirname, '..', process.env.DOUYA_TEST_APP || 'app');
+const PORT = Number(process.env.DOUYA_TEST_PORT || 8899);
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg' };
 
 const server = http.createServer((req, res) => {
@@ -51,8 +51,14 @@ function ok(name, pass, extra) { results.push({ name, pass, extra: extra || '' }
   await page.waitForSelector('.da-el', { timeout: 5000 });
 
   // 1 首次打开：示例模板 + 引导弹窗
-  ok('首次打开显示示例模板', (await page.$$eval('.da-el', n => n.length)) > 5);
-  ok('首次打开弹出引导', await page.$('.guide-modal') !== null);
+  ok('首次打开显示示例模板', (await page.$$eval('.da-el', n => n.length)) > 5);  ok('首次打开弹出引导', await page.$('.guide-modal') !== null);
+  if (process.env.DOUYA_TEST_CJK) {
+    const cjk = await page.evaluate(() => {
+      const bad = (document.body.innerText + ' ' + document.title).match(/[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]+/g);
+      return bad ? bad.slice(0, 10).join(' | ') : '';
+    });
+    ok('界面无中文残留', cjk === '', cjk);
+  }
   await page.evaluate(() => closeModal());
 
   // 2 点击模块添加文字
@@ -112,7 +118,7 @@ function ok(name, pass, extra) { results.push({ name, pass, extra: extra || '' }
   // 6 面板改字色 + 动效
   await page.evaluate(() => {
     const rows = [...document.querySelectorAll('#sidebarRight .row')];
-    const row = rows.find(r => r.querySelector('label') && r.querySelector('label').textContent.trim() === '动效');
+    const row = rows.find(r => r.querySelector('label') && /^(动效|Animation)$/.test(r.querySelector('label').textContent.trim()));
     if (!row) return;
     const s = row.querySelector('select');
     s.value = 'fadeUp';
