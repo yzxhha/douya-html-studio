@@ -16,8 +16,8 @@
 
 | 平台 | 中文版 | English edition |
 | --- | --- | --- |
-| Windows 10/11 | [豆芽HTML编辑器 v4.0.0 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v4.0.0/douya-html-studio-4.0.0-windows-setup.exe) | [Douya HTML Studio v4.0.0 Setup](https://github.com/yzxhha/douya-html-studio/releases/download/v4.0.0/douya-html-studio-4.0.0-en-windows-setup.exe) |
-| Android 7.0+ | [豆芽HTML编辑器 v4.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v4.0.0/douya-html-studio-4.0.0-android.apk) | [Douya HTML Studio v4.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v4.0.0/douya-html-studio-4.0.0-en-android.apk) |
+| Windows 10/11 | [豆芽HTML编辑器 v5.0.0 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v5.0.0/douya-html-studio-5.0.0-windows-setup.exe) | [Douya HTML Studio v5.0.0 Setup](https://github.com/yzxhha/douya-html-studio/releases/download/v5.0.0/douya-html-studio-5.0.0-en-windows-setup.exe) |
+| Android 7.0+ | [豆芽HTML编辑器 v5.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v5.0.0/douya-html-studio-5.0.0-android.apk) | [Douya HTML Studio v5.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v5.0.0/douya-html-studio-5.0.0-en-android.apk) |
 
 Windows 安装程序：双击 → 选安装位置 → 下一步，自动建桌面快捷方式，带卸载器。Android：手机扫码/传输后安装，允许「安装未知来源应用」即可。
 
@@ -25,7 +25,7 @@ The English edition is a **separate app**, not a language switch: it installs to
 
 全部版本见 [Releases](https://github.com/yzxhha/douya-html-studio/releases)。
 
-> **装过 v1.0.x 的安卓用户请先卸载旧版再装 4.0.0**：v1.0.x 的 APK 里资源路径是坏的（打开只显示 `Not Found`，见 [issue #1](https://github.com/yzxhha/douya-html-studio/issues/1)），而且签名密钥与 3.x 不同，直接覆盖安装会报「签名冲突」。
+> **装过 v1.0.x 的安卓用户请先卸载旧版再装 5.0.0**：v1.0.x 的 APK 里资源路径是坏的（打开只显示 `Not Found`，见 [issue #1](https://github.com/yzxhha/douya-html-studio/issues/1)），而且签名密钥与 3.x 不同，直接覆盖安装会报「签名冲突」。
 
 > 两个安装包都没有做代码签名：Windows 首次运行可能提示 SmartScreen（点「更多信息 → 仍要运行」），Android 会提示「未知来源」。源码就在这里，介意的话可以自己按下面的步骤编译。
 
@@ -33,7 +33,23 @@ The English edition is a **separate app**, not a language switch: it installs to
 
 ## 更新日志
 
-### v4.0.0（2026-12-31）· 好用版
+### v5.0.0（2026-12-31）· 更多模块、更多主题
+
+- **新增 4 个模块**：提示条（带图标的说明条）、数据块（大数字 + 说明）、引用（左侧竖线 + 作者）、列表（圆点或数字），模块总数 19 个，导出仍是零依赖单文件。
+- **按钮 6 种预设**：实心、描边、柔色、幽灵、文字链、胶囊。点一下背景、边框、文字色和圆角一起就位；预设只改属性、不做 CSS 覆盖，画布和导出完全一致。
+- **10 套页面主题**：森林绿、深海蓝、日落橙、墨黑、纸张米白、樱花粉、薄荷青、葡萄紫、沙漠土黄、夜航深蓝。一套主题换整页背景、全局字体和强调色；强调色会写进导出文件（`--da-accent`），之后新加的按钮、进度条、标签都用它，已经摆好的内容不动。
+- **模块搜索框与网格步长**：模块库顶部可按名字或类型过滤；网格吸附步长可选 4 / 8 / 16 像素。
+- **两套新模板**：数据看板（数据块 + 进度条 + 表格）、新品发布页（标签 + 大标题 + 亮点列表 + 胶囊按钮）。
+- 版本号统一到 `5.0.0`（`versionCode=510`），四套安装包重建；桌面中文 18 + 33 + 15 项、英文 19 + 27 + 15 项、安卓中文 21 项 / 英文 22 项 / 布局 5 项全部通过。
+
+### v4.0.0（2026-12-31）· 更多模块版
+
+- **新增 3 个模块**：表格（一行一条记录、`|` 分隔单元格、首行当表头）、进度条（百分比 + 颜色 + 说明）、标签（胶囊可换底色）。
+- **网格吸附**：打开网格后拖动按 8px 取整，按住 `Alt` 仍可自由拖动；关闭网格时中线 / 三分点提示照旧。
+- **页面设置新增「搜索与分享」**：描述与关键词写进导出文件的 `meta description`、`keywords` 和分享卡片；不填就什么都不写，老项目导出结果不变。
+- 3.1.0 的功能全部保留，版本号统一到 `4.0.0`（`versionCode=410`）。
+
+### v3.1.0（2026-12-31）· 好用版
 
 这一版只做一件事：把「改东西」这件事做顺，让新手不再怕改坏。
 
@@ -295,7 +311,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 前置：
 
 - JDK 17（`JAVA_HOME`）
-- Android SDK，装好 `platforms;android-34` 与 `build-tools;34.0.0`（`ANDROID_SDK_ROOT`）
+- Android SDK，装好 `platforms;android-34` 与 `build-tools;35.0.0`（`ANDROID_SDK_ROOT`）
 - 不需要 Gradle：脚本直接调 `aapt2 → javac → d8 → zipalign → apksigner`
 
 ```powershell
@@ -303,7 +319,7 @@ $env:JAVA_HOME        = "C:\path\to\jdk-17"
 $env:ANDROID_SDK_ROOT = "C:\path\to\android-sdk"
 cd android
 powershell -ExecutionPolicy Bypass -File .\build.ps1
-# 产物：android\豆芽HTML编辑器-4.0.0.apk（已签名，可直接安装）
+# 产物：android\豆芽HTML编辑器-5.0.0.apk（已签名，可直接安装）
 ```
 
 说明：
@@ -338,7 +354,7 @@ $env:JAVA_HOME        = "C:\path\to\jdk-17"
 $env:ANDROID_SDK_ROOT = "C:\path\to\android-sdk"
 cd android
 pwsh -File .\build-en.ps1
-# 产物：android\DouyaHtmlStudio-4.0.0-en.apk
+# 产物：android\DouyaHtmlStudio-5.0.0-en.apk
 ```
 
 英文版与中文版的隔离点：Windows 侧 `APP_ID=DouyaHtmlStudioEN`、主程序 `DouyaHtmlStudioEN.exe`、安装目录 `Programs\Douya HTML Studio`、草稿目录 `%LOCALAPPDATA%\DouyaHtmlStudioEN`；Android 侧包名加 `.en`、label 为 `Douya HTML Studio`、导出目录为「下载/Douya HTML Studio」。
@@ -360,7 +376,7 @@ node test.js
 $env:DOUYA_TEST_APP='app-en'; $env:DOUYA_TEST_PORT='8900'; $env:DOUYA_TEST_CJK='1'
 node test.js
 
-# 桌面版 v4.0.0 新功能：33 项（吸附与辅助线标签、30 步历史、保存时间、深色模式、
+# 桌面版 v5.0.0 新功能：33 项（吸附与辅助线标签、30 步历史、保存时间、深色模式、
 #              6 套模板、轮播图、三档预览、导出确认、界面中英切换、Alt 临时关闭吸附）
 node test-v31.js
 
@@ -378,7 +394,7 @@ node mobile-test.js
 $env:DOUYA_TEST_WWW='www-en'; $env:DOUYA_TEST_PORT='8894'; $env:DOUYA_TEST_CJK='1'
 node mobile-test.js
 
-# v4.0.0 新功能：11 项（表格 / 进度条 / 标签、8px 网格吸附、导出 SEO meta）
+# v5.0.0 新功能：11 项（表格 / 进度条 / 标签、8px 网格吸附、导出 SEO meta）
 node test-v4.js
 
 # 安卓版布局：5 种屏幕（360×640 / 390×844 / 412×915 / 横屏 844×390 / 平板 768×1024）

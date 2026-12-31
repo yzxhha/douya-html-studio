@@ -426,3 +426,25 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xm
 .modal-body::-webkit-scrollbar-thumb,.preview-stage::-webkit-scrollbar-thumb{background:var(--scroll);border-radius:4px;border:2px solid transparent;background-clip:content-box}
 .sidebar.right::-webkit-scrollbar-thumb:hover,.side-body::-webkit-scrollbar-thumb:hover,
 .stage-scroll::-webkit-scrollbar-thumb:hover,.modal-body::-webkit-scrollbar-thumb:hover{background:var(--scroll-hover);background-clip:content-box}
+
+/* ---------- v5.0.0：模块搜索、主题库色卡 ---------- */
+.module-search-wrap{position:relative;margin:0 0 10px}
+.module-search{width:100%;height:32px;padding:0 10px;font-size:12.5px;border-radius:var(--r-sm);
+  border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.module-search::placeholder{color:var(--ink-3)}
+.module-search:focus{outline:none;border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+.theme-card{display:flex;flex-direction:column;gap:8px;padding:8px;border:1px solid var(--line);border-radius:var(--r-md);
+  background:var(--surface);cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.theme-card:hover{border-color:var(--accent-line);background:var(--tint)}
+.theme-card.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.theme-prev{position:relative;height:86px;border-radius:var(--r-sm);border:1px solid var(--line-soft);overflow:hidden}
+.theme-dot{position:absolute;left:12px;top:12px;width:10px;height:10px;border-radius:50%}
+.theme-bar{position:absolute;left:12px;top:30px;width:54px;height:8px;border-radius:3px;opacity:.9}
+.theme-line{position:absolute;left:12px;top:48px;width:92px;height:5px;border-radius:3px;background:rgba(17,24,39,.12)}
+.theme-line.short{top:60px;width:64px}
+.theme-name{font-size:12.5px;color:var(--ink-2);padding:0 2px 2px}
+.theme-swatches{display:flex;flex-wrap:wrap;gap:6px}
+.theme-swatch{position:relative;width:30px;height:30px;padding:0;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.theme-swatch span{position:absolute;left:5px;bottom:5px;width:8px;height:8px;border-radius:50%}
+.theme-swatch.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}

@@ -105,7 +105,8 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   await page.evaluate(() => switchTab('templates'));
   await sleep(150);
   const tpls = await page.evaluate(() => [...document.querySelectorAll('.template-card')].map(c => c.querySelector('.tpl-name').textContent));
-  ok('模板库有 6 个模板', tpls.length === 6, tpls.join(' / '));
+  const tplAll = await page.evaluate(() => (window.TEMPLATES || []).length)
+  ok('模板库数量与内置模板一致（至少 6 套）', tpls.length === tplAll && tpls.length >= 6, tpls.join(' / '));
 
   // ---- 5 新模板可套用（索引 4、5） ----
   const applyAt = async (i) => {

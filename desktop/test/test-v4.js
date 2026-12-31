@@ -49,7 +49,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // 1 版本
   const ver = await page.evaluate(() => ({ meta: document.querySelector('meta[name=version]').content, app: window.APP_VERSION }));
-  ok('版本号 4.0.0', ver.meta === '4.0.0' && ver.app === '4.0.0', JSON.stringify(ver));
+  ok('版本号 meta 与 APP_VERSION 一致', ver.meta === ver.app && /^\d+\.\d+\.\d+$/.test(ver.app), JSON.stringify(ver));
 
   // 2 三个新模块出现在模块库
   const mods = await page.evaluate(() => [...document.querySelectorAll('.module-card')].map((c) => c.dataset.type));

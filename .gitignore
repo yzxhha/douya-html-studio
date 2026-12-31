@@ -44,3 +44,4 @@ desktop/test/en-*.png
 *.idsig
 desktop/test/result-v31*.json
 desktop/test/result-v4.json
+desktop/test/result-v5.json

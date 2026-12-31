@@ -227,6 +227,9 @@ function elementPanel(el) {
     contentRows.push(ctlText('按钮文字', p.text, function (v) { upd({ text: v }); }));
     contentRows.push(ctlText('点击跳转', p.href, function (v) { upd({ href: v }); }, { placeholder: 'https://… 或 #anchor' }));
     contentRows.push(ctlSelect('打开方式', [{ v: '_self', label: '当前窗口' }, { v: '_blank', label: '新窗口' }], p.target, function (v) { upd({ target: v }); }));
+    contentRows.push(ctlSelect('按钮样式', BTN_STYLES, p.btnStyle || 'solid', function (v) {
+      upd(Object.assign({ btnStyle: v }, btnStyleProps(v)), true);
+    }));
     contentRows.push(ctlSelect('悬停效果', [
       { v: 'none', label: '无' }, { v: 'lift', label: '上浮' }, { v: 'grow', label: '放大' },
       { v: 'glow', label: '发光' }, { v: 'darken', label: '变暗' }, { v: 'underline', label: '文字下划线' }
@@ -303,6 +306,40 @@ function elementPanel(el) {
     contentRows.push(ctlColor('背景色', p.badgeBg || '#e7f7f0', function (v) { upd({ badgeBg: v }); }));
     contentRows.push(ctlColor('文字色', p.badgeColor || '#2d5f3f', function (v) { upd({ badgeColor: v }); }));
   }
+  if (el.type === 'alert') {
+    contentRows.push(ctlText('提示文字', p.text || '', function (v) { upd({ text: v }); }));
+    contentRows.push(ctlSelect('提示类型', [
+      { v: 'info', label: '普通提示' }, { v: 'ok', label: '成功' }, { v: 'warn', label: '注意' }, { v: 'danger', label: '警示' }
+    ], p.alertType || 'info', function (v) { upd({ alertType: v }); }));
+    contentRows.push(mk('p', 'hint', '提示条自带一条细边框和左侧图标，适合放在表单上方或页面顶部说明情况。'));
+  }
+  if (el.type === 'stat') {
+    contentRows.push(ctlText('数值', p.value == null ? '' : String(p.value), function (v) { upd({ value: v }); }));
+    contentRows.push(ctlText('单位', p.unit || '', function (v) { upd({ unit: v }); }, { placeholder: '可以留空，例如 % 或 万' }));
+    contentRows.push(ctlText('说明文字', p.label || '', function (v) { upd({ label: v }); }));
+    contentRows.push(ctlColor('数字颜色', p.color || '#111827', function (v) { upd({ color: v }); }));
+    contentRows.push(ctlColor('说明颜色', p.statLabelColor || '#6b7280', function (v) { upd({ statLabelColor: v }); }));
+  }
+  if (el.type === 'quote') {
+    contentRows.push(ctlText('引用文字', p.text || '', function (v) { upd({ text: v }); }));
+    contentRows.push(ctlText('作者', p.author || '', function (v) { upd({ author: v }); }, { placeholder: '可以留空' }));
+    contentRows.push(ctlColor('竖线颜色', p.quoteColor || '#d8dee6', function (v) { upd({ quoteColor: v }); }));
+  }
+  if (el.type === 'list') {
+    var listRow = mk('div', 'row');
+    listRow.style.alignItems = 'flex-start';
+    listRow.appendChild(mk('label', null, '列表内容'));
+    var lf = mk('div', 'field');
+    var lta = mk('textarea', 'inp');
+    lta.rows = 5;
+    lta.value = String(p.items || '');
+    lta.addEventListener('input', function () { upd({ items: lta.value }, false); });
+    lf.appendChild(lta);
+    listRow.appendChild(lf);
+    contentRows.push(listRow);
+    contentRows.push(ctlSeg('标记', [{ v: 'ul', label: '圆点' }, { v: 'ol', label: '数字' }], p.ordered ? 'ol' : 'ul', function (v) { upd({ ordered: v === 'ol' }, true); }));
+    contentRows.push(mk('p', 'hint', '一行一条，空行会被忽略。'));
+  }
   if (el.type === 'carousel') {
     var slideRow = mk('div', 'row');
     slideRow.style.alignItems = 'flex-start';
@@ -325,7 +362,8 @@ function elementPanel(el) {
   if (contentRows.length) body.appendChild(groupBox('内容', contentRows));
 
   /* --- 文字样式 --- */
-  if (el.type === 'text' || el.type === 'button' || el.type === 'icon' || el.type === 'nav' || el.type === 'input') {
+  if (el.type === 'text' || el.type === 'button' || el.type === 'icon' || el.type === 'nav' || el.type === 'input' ||
+      el.type === 'alert' || el.type === 'quote' || el.type === 'list') {
     body.appendChild(groupBox('文字与字体', [
       ctlNumber('字号', p.fontSize, function (v) { upd({ fontSize: v }); }, { min: 8, max: 200 }),
       ctlSelect('字重', [
@@ -457,6 +495,39 @@ function pagePanel() {
     ctlNumber('最小高度', p.minHeight, function (v) { p.minHeight = clamp(Math.round(v), 400, 6000); renderPage(); save(); }, { min: 400, max: 6000, step: 50 })
   ]));
 
+  /* 主题色卡：一排 10 个，点一下就换整页配色 */
+  var themeRow = mk('div', 'row theme-row');
+  themeRow.style.alignItems = 'flex-start';
+  themeRow.appendChild(mk('label', null, '配色'));
+  var themeField = mk('div', 'field theme-swatches');
+  PAGE_THEMES.forEach(function (t) {
+    var b = mk('button', 'theme-swatch' + ((p.theme || 'forest') === t.id ? ' active' : ''));
+    b.type = 'button';
+    b.title = t.name;
+    b.setAttribute('data-theme', t.id);
+    b.style.background = t.bgType === 'gradient'
+      ? 'linear-gradient(' + t.bgAngle + 'deg,' + t.bgColor + ',' + t.bgColor2 + ')'
+      : t.bgColor;
+    b.innerHTML = '<span style="background:' + t.accent + '"></span>';
+    b.addEventListener('click', function () { applyThemePreset(t.id); });
+    themeField.appendChild(b);
+  });
+  themeRow.appendChild(themeField);
+  body.appendChild(groupBox('主题', [
+    themeRow,
+    ctlButtons([
+      { label: '打开主题库（10 套）', wide: true, onClick: openThemeGallery }
+    ]),
+    mk('p', 'hint', '主题换的是整页背景、全局字体和强调色；之后新加的按钮、进度条、标签会用这套强调色。')
+  ]));
+
+  body.appendChild(groupBox('网格', [
+    ctlSelect('吸附步长', [{ v: 4, label: '4 像素' }, { v: 8, label: '8 像素' }, { v: 16, label: '16 像素' }], state.gridStep || 8, function (v) {
+      state.gridStep = parseInt(v, 10) || 8;
+      toast('吸附步长已改为 ' + state.gridStep + ' 像素');
+    })
+  ]));
+
   body.appendChild(groupBox('搜索与分享', [
     ctlText('页面描述', state.project.desc || '', function (v) { state.project.desc = v; save(); }, { placeholder: '一句话说明这个页面是干什么的' }),
     ctlText('关键词', state.project.keywords || '', function (v) { state.project.keywords = v; save(); }, { placeholder: '用逗号分隔，例如：作品集,前端' }),
@@ -516,6 +587,7 @@ function buildModules() {
     var card = mk('div', 'module-card', '<span class="mi">' + svgIcon(m.icon, 20) + '</span><span class="mn">' + m.name + '</span>');
     card.draggable = true;
     card.setAttribute('data-type', m.type);
+    card.setAttribute('data-name', m.name);
     card.title = '点击添加，或拖到画布上指定位置';
     card.addEventListener('dragstart', function (e) {
       e.dataTransfer.setData('text/plain', m.type);
@@ -523,6 +595,23 @@ function buildModules() {
     });
     card.addEventListener('click', function () { addElement(m.type); });
     grid.appendChild(card);
+  });
+  var search = $('#moduleSearch');
+  if (search && !search._wired) {
+    search._wired = true;
+    search.addEventListener('input', function () { filterModules(search.value); });
+  }
+  if (search && search.value) filterModules(search.value);
+}
+
+/* 模块搜索：按模块名或类型过滤，模块多了也能一眼找到 */
+function filterModules(q) {
+  var s = String(q || '').trim().toLowerCase();
+  $$('#moduleGrid .module-card').forEach(function (c) {
+    var name = String(c.getAttribute('data-name') || '').toLowerCase();
+    var type = String(c.getAttribute('data-type') || '').toLowerCase();
+    var hit = !s || name.indexOf(s) >= 0 || type.indexOf(s) >= 0;
+    c.style.display = hit ? '' : 'none';
   });
 }
 

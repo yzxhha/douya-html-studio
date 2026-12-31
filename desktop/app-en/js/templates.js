@@ -293,6 +293,84 @@ var TEMPLATES = [
       }));
       return mkProject('My blog', els, { minHeight: 900, bgColor: '#ffffff' });
     }
+  },
+  {
+    id: 'dashboard',
+    name: 'Metrics dashboard',
+    desc: 'Stat blocks, progress bars and a table for reporting key numbers.',
+    icon: 'stat',
+    thumbBg: '#eef5ff',
+    build: function () {
+      var els = [];
+      els.push(TE('text', 80, 56, 720, 52, {
+        text: 'How is this month going', fontSize: 34, fontWeight: 800, color: '#1a1f24', lineHeight: 1.3
+      }, A('fadeUp')));
+      els.push(TE('alert', 80, 118, 720, 52, {
+        text: 'Refreshed every 5 minutes — last update: today 09:20', alertType: 'info', fontSize: 14
+      }, A('fadeUp', 60)));
+      var stats = [
+        { v: '1,284', u: '', l: 'New leads' },
+        { v: '63', u: '%', l: 'Store conversion' },
+        { v: '4.8', u: 'pts', l: 'Customer rating' }
+      ];
+      stats.forEach(function (s, i) {
+        els.push(TE('stat', 80 + i * 360, 200, 320, 120, {
+          value: s.v, unit: s.u, label: s.l, color: '#1d5b8f', statLabelColor: '#6b7280'
+        }, A('fadeUp', 120 + i * 90)));
+      });
+      els.push(TE('text', 80, 356, 420, 32, {
+        text: 'Progress by channel', fontSize: 18, fontWeight: 700, color: '#1a1f24'
+      }));
+      els.push(TE('progress', 80, 396, 560, 34, { value: 82, note: 'Online ads', barColor: '#1d5b8f' }, A('fadeUp')));
+      els.push(TE('progress', 80, 442, 560, 34, { value: 54, note: 'Field sales', barColor: '#2d8fa0' }, A('fadeUp', 80)));
+      els.push(TE('table', 700, 356, 420, 200, {
+        rows: 'Channel|Leads|Conversion\nOnline ads|860|78%\nField sales|424|54%', radius: 10, borderWidth: 1, borderColor: '#e3e8ee'
+      }, A('fadeUp', 120)));
+      els.push(TE('badge', 80, 520, 150, 32, { text: '+18% MoM', badgeBg: '#e8f3ff', badgeColor: '#1d5b8f', fontSize: 13 }, A('fadeUp', 200)));
+      els.push(TE('quote', 80, 576, 620, 110, {
+        text: 'Numbers are only the outcome. What matters is the people behind each channel.', author: 'Ops team', quoteColor: '#cfe1fb', fontSize: 15
+      }));
+      return mkProject('Metrics dashboard', els, { minHeight: 800, bgType: 'color', bgColor: '#f7fbff', theme: 'ocean', accent: '#1d5b8f' });
+    }
+  },
+  {
+    id: 'launch',
+    name: 'Product launch',
+    desc: 'Badge, big headline, highlight list and a button for launch announcements.',
+    icon: 'rocket',
+    thumbBg: '#fff7f0',
+    build: function () {
+      var els = [];
+      els.push(TE('shape', 0, 0, 1200, 420, {
+        bgType: 'gradient', bgColor: '#c2562a', bgColor2: '#f0a26b', bgAngle: 150, radius: 0
+      }));
+      els.push(TE('badge', 88, 76, 140, 32, { text: 'Out today', badgeBg: 'rgba(255,255,255,.22)', badgeColor: '#ffffff', fontSize: 13 }, A('fadeUp')));
+      els.push(TE('text', 88, 128, 760, 120, {
+        text: 'A new season<br>A new way to live', fontSize: 50, fontWeight: 800, color: '#ffffff', lineHeight: 1.25
+      }, A('fadeUp', 80)));
+      els.push(TE('text', 88, 268, 600, 40, {
+        text: 'Limited first run — order within the first 24 hours and get one extra.', fontSize: 17, color: '#ffeee3'
+      }, A('fadeUp', 160)));
+      els.push(TE('button', 88, 328, 180, 54, {
+        text: 'Pre-order now', fontSize: 16, fontWeight: 600, color: '#c2562a', bgType: 'color', bgColor: '#ffffff',
+        radius: 999, align: 'center', valign: 'center', href: '#', target: '_self', hover: 'lift', btnStyle: 'pill'
+      }, A('fadeUp', 240)));
+      els.push(TE('text', 88, 470, 640, 44, {
+        text: 'Why switch', fontSize: 30, fontWeight: 700, color: '#1a1f24'
+      }, A('fadeUp')));
+      els.push(TE('list', 88, 530, 620, 140, {
+        items: 'Better materials you can actually see\nSame price, slimmer packaging\nSend the empty bottle back for points',
+        ordered: true, fontSize: 15, color: '#3a444d'
+      }, A('fadeUp', 80)));
+      els.push(TE('quote', 88, 700, 620, 100, {
+        text: 'We keep the complexity in the factory and hand you the simple part.', author: 'Product team', quoteColor: '#f0c4a8', fontSize: 15
+      }, A('fadeUp', 160)));
+      els.push(TE('divider', 88, 830, 1024, 1, { bgType: 'color', bgColor: '#f0e2d8' }));
+      els.push(TE('text', 88, 852, 1024, 30, {
+        text: '© 2026 Douya Studio · Made with Douya HTML Studio', fontSize: 13, color: '#9aa4b2'
+      }));
+      return mkProject('Product launch', els, { minHeight: 940, bgType: 'gradient', bgColor: '#fff7f0', bgColor2: '#ffe3d0', bgAngle: 160, theme: 'sunset', accent: '#c2562a' });
+    }
   }
 ];
 
@@ -303,5 +381,7 @@ var TEMPLATE_EN = {
   personal: { name: 'Personal page', desc: 'Avatar, short intro and work samples for freelancers.' },
   signup: { name: 'Event sign-up', desc: 'Event details on the left, sign-up form on the right.' },
   portfolio: { name: 'Portfolio', desc: 'Name banner plus three project cards for showing your work.' },
-  blog: { name: 'Simple blog', desc: 'Title, post list and dividers. One page is enough to start.' }
+  blog: { name: 'Simple blog', desc: 'Title, post list and dividers. One page is enough to start.' },
+  dashboard: { name: 'Metrics dashboard', desc: 'Stat blocks, progress bars and a table for reporting key numbers.' },
+  launch: { name: 'Product launch', desc: 'Badge, big headline, highlight list and a call-to-action button.' }
 };

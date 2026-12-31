@@ -6,7 +6,7 @@
 
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 ![platform](https://img.shields.io/badge/platform-Windows%20%7C%20Android-blue)
-[![release](https://img.shields.io/badge/release-v4.0.0-2d5f3f)](https://github.com/yzxhha/douya-html-studio/releases/latest)
+[![release](https://img.shields.io/badge/release-v5.0.0-2d5f3f)](https://github.com/yzxhha/douya-html-studio/releases/latest)
 
 ![Douya HTML Studio on Windows](docs/screenshots/en-desktop-editor.png)
 
@@ -22,8 +22,8 @@ Grab a build from [Releases](https://github.com/yzxhha/douya-html-studio/release
 
 | Platform | English | 中文 |
 | --- | --- | --- |
-| Windows 10 / 11 | [Douya HTML Studio v4.0.0 Setup](https://github.com/yzxhha/douya-html-studio/releases/download/v4.0.0/douya-html-studio-4.0.0-en-windows-setup.exe) | [豆芽HTML编辑器 v4.0.0 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v4.0.0/douya-html-studio-4.0.0-windows-setup.exe) |
-| Android 7.0+ | [Douya HTML Studio v4.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v4.0.0/douya-html-studio-4.0.0-en-android.apk) | [豆芽HTML编辑器 v4.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v4.0.0/douya-html-studio-4.0.0-android.apk) |
+| Windows 10 / 11 | [Douya HTML Studio v5.0.0 Setup](https://github.com/yzxhha/douya-html-studio/releases/download/v5.0.0/douya-html-studio-5.0.0-en-windows-setup.exe) | [豆芽HTML编辑器 v5.0.0 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v5.0.0/douya-html-studio-5.0.0-windows-setup.exe) |
+| Android 7.0+ | [Douya HTML Studio v5.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v5.0.0/douya-html-studio-5.0.0-en-android.apk) | [豆芽HTML编辑器 v5.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v5.0.0/douya-html-studio-5.0.0-android.apk) |
 
 The English edition is a **separate app**, not a skin: different program name, its own install folder and its own drafts, and on Android a different package (`com.douya.htmlstudio.en`), so both can live on the same machine without touching each other's files. The Chinese Windows build can also flip its own interface to English from the top bar, but that only relabels the editor — your page content is never translated, and the exported file stays byte-identical.
 
@@ -44,7 +44,9 @@ That's the whole loop. The in-app **Guide** button walks through the first five 
 ## Features
 
 **Editing**
-- 15 module types: heading, paragraph, button, image, card, shape, input, navbar, icon, carousel, table, progress bar, badge, divider, raw HTML snippet
+- 19 module types: heading, paragraph, button, image, card, shape, input, navbar, icon, carousel, table, progress bar, badge, notice bar, stat block, quote, list, divider, raw HTML snippet
+- Search box above the module library, so nineteen modules are still one keystroke away
+- Grid snapping with a selectable 4 / 8 / 16 px step
 - Drag to place with snap guides; lines appear within 5 px of the page centre or the thirds, and the guide names what it locked onto ("Centre", "Thirds"); hold <kbd>Alt</kbd> to drag freely
 - Arrow keys nudge by 1 px, 8 resize handles (on touch only the corners — they hide when an element is too small to grab)
 - Double-click to edit text in place (`contenteditable`, WYSIWYG)
@@ -57,6 +59,9 @@ That's the whole loop. The in-app **Guide** button walks through the first five 
 - Font family, size, weight, line height, letter spacing, horizontal/vertical alignment
 - Background: transparent, solid, or two-stop gradient with angle
 - Radius, border, shadow presets, opacity, padding
+- Six button presets — solid, outline, soft, ghost, text link and pill — that set colour, border and radius in one click
+- Ten page themes (Forest green, Deep ocean, Sunset orange, Ink black, Paper beige, Sakura pink, Mint teal, Grape purple, Desert sand, Night navy): each swaps the page background, the global font and the accent colour
+- The accent colour is written into the exported page as `--da-accent`, and new buttons, progress bars and badges inherit it, so one page keeps one colour voice
 - Button hover effects (lift / darken / outline)
 
 **Animations**
@@ -65,7 +70,7 @@ That's the whole loop. The in-app **Guide** button walks through the first five 
 - Per-element **Play** preview without leaving the canvas
 
 **Templates & export**
-- 6 built-in templates: blank canvas, product landing page, personal profile, event signup, portfolio, simple blog
+- 8 built-in templates: blank canvas, product landing page, personal profile, event signup, portfolio, simple blog, metrics dashboard, product launch
 - Preview at desktop / tablet (768 px) / phone widths
 - Confirm screen before exporting: the real exported page, full screen, in the width you pick
 - Export to a dependency-free single-file HTML (inline CSS plus minimal JS), with `meta description`, `keywords` and Open Graph tags taken from the page settings
@@ -146,7 +151,7 @@ $env:JAVA_HOME        = "C:\path\to\jdk-17"
 $env:ANDROID_SDK_ROOT = "C:\path\to\android-sdk"   # needs platforms;android-34 + build-tools;34.0.0
 cd android
 pwsh -File .\build.ps1
-# -> android\豆芽HTML编辑器-4.0.0.apk (signed, installable)
+# -> android\豆芽HTML编辑器-5.0.0.apk (signed, installable)
 ```
 
 Notes:
@@ -188,6 +193,7 @@ $env:DOUYA_TEST_PORT='8901'
 node test-v31.js                 # 27 checks: same feature set against the English build
 $env:DOUYA_TEST_PORT='8902'
 node test-v4.js                  # 11 checks: table / progress bar / badge modules, 8 px grid snapping, export SEO meta
+node test-v5.js                  # 15 checks: notice/stat/quote/list modules, button presets, ten page themes, module search, 16 px snapping
 
 cd ..\..\android\test ; npm install
 node mobile-test.js              # 21 checks: touch add, drawer, drag, handle policy, native export bridge, back key, reload
@@ -244,12 +250,20 @@ If a translation reads awkwardly in your language, open an issue with the string
 
 ## What's new
 
-**v4.0.0 — three new modules, a tidier canvas, and pages that search engines can read.**
+**v5.0.0 — four more modules, ten page themes, and buttons that fit the job.**
 
-- **Table, progress bar and badge modules.** Tables take one line per row with `|` between cells and treat the first row as the header; progress bars take a percentage and colour; badges are pills you can recolour. The export is still one dependency-free file — no library, no runtime for any of them.
-- **8 px grid snapping.** Turn the grid on and dragging rounds the drop position to 8 px, so hand-placed layouts stop drifting by a pixel. Hold `Alt` to keep free movement; the centre / thirds guide labels from 3.1.0 still work when the grid is off.
-- **SEO and sharing fields.** Page settings now take a description and keywords. They are written into the exported file as `meta description`, `keywords` and Open Graph title/description — leave them blank and nothing is written, so old projects export unchanged.
-- Everything from 3.1.0 stays: 30-step undo, autosave timestamp, dark editor theme, six templates, carousel, tablet preview, export confirmation, runtime language switch.
+- **Notice bar, stat block, quote and list.** Four modules people kept rebuilding by hand: an inline notice with icon and hairline border, a big-number block with caption, a quote with a rule, and a bulleted or numbered list. Nineteen module types now, and the export is still one dependency-free file.
+- **Six button presets.** Solid, outline, soft, ghost, text link and pill. A preset sets background, border, text colour and radius together, so a button looks finished in one click instead of four. No CSS overrides — presets only change properties, so the canvas and the export stay identical.
+- **Ten page themes.** Forest green, Deep ocean, Sunset orange, Ink black, Paper beige, Sakura pink, Mint teal, Grape purple, Desert sand and Night navy. A theme sets the page background, the global font and an accent colour; the accent is exported as `--da-accent`, and new buttons, progress bars and badges pick it up. Content you already placed is never touched.
+- **Module search and a grid step.** The module library has a search box that filters by name or type, and grid snapping can step by 4, 8 or 16 pixels instead of a fixed 8.
+- **Two templates that show it off:** Metrics dashboard (stat blocks, progress bars, a table) and Product launch (badge, headline, highlight list, pill button).
+- Everything from 4.0.0 stays: table / progress bar / badge modules, SEO and Open Graph fields, 30-step undo, dark editor, carousel, tablet preview, export confirmation, runtime language switch.
+
+**v4.0.0 — three modules, a tidier canvas, and pages that search engines can read.**
+
+- **Table, progress bar and badge modules.** Tables take one line per row with `|` between cells and treat the first row as the header; progress bars take a percentage and colour; badges are pills you can recolour.
+- **8 px grid snapping.** With the grid on, dragging rounds the drop position to 8 px; `Alt` still drags freely.
+- **SEO and sharing fields.** A description and keywords in page settings become `meta description`, `keywords` and Open Graph tags in the export. Leave them blank and nothing is written.
 **v3.1.0 — the editing loop got shorter, and the app finally has a night mode.**
 
 - **Undo now survives real editing.** History is a 30-step stack of canvas snapshots (`Ctrl+Z` / `Ctrl+Y`, `Ctrl+Shift+Z` also works), so a long session no longer grows memory without limit. Dragging pushes one entry on mousedown, not one per pixel.

@@ -68,6 +68,12 @@ var ICON_PATHS = {
   progress: '<rect x="3.5" y="9.5" width="17" height="5" rx="2.5"/><path d="M3.5 12h9"/>',
   badge: '<path d="M11.6 4.5H19a1 1 0 0 1 1 1v7.4a1 1 0 0 1-.3.7l-6.4 6.4a1 1 0 0 1-1.4 0l-7-7a1 1 0 0 1 0-1.4l6-6a1 1 0 0 1 .7-.1z"/><circle cx="16.2" cy="8" r="1.2"/>',
   theme: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  palette: '<circle cx="9" cy="9" r="4.5"/><circle cx="15" cy="15" r="4.5"/>',
+  alert: '<path d="M12 4.5l8 14H4z"/><path d="M12 10v3.4M12 16.2v.1"/>',
+  stat: '<path d="M5 19V9M11 19V4M17 19v-7"/><path d="M3.5 19h17"/>',
+  quote: '<path d="M9.5 7.5C6.5 8.6 5 11 5 14c0 2 .9 3.2 2.4 3.2 1.4 0 2.4-1 2.4-2.4 0-1.3-.9-2.3-2.2-2.3"/><path d="M18.5 7.5C15.5 8.6 14 11 14 14c0 2 .9 3.2 2.4 3.2 1.4 0 2.4-1 2.4-2.4 0-1.3-.9-2.3-2.2-2.3"/>',
+  list: '<path d="M8.5 7h11M8.5 12h11M8.5 17h11"/><circle cx="4.6" cy="7" r="1"/><circle cx="4.6" cy="12" r="1"/><circle cx="4.6" cy="17" r="1"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
   ticket: '<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h13A1.5 1.5 0 0 1 20 8.5v2a1.6 1.6 0 0 0 0 3v2A1.5 1.5 0 0 1 18.5 17h-13A1.5 1.5 0 0 1 4 15.5v-2a1.6 1.6 0 0 0 0-3z"/><path d="M12 9v6"/>'
 };
 function svgIcon(name, size) {
@@ -78,13 +84,15 @@ function svgIcon(name, size) {
 
 /* ---------- Changelog (collapsible block in the help dialog, shared by desktop and mobile) ---------- */
 /* single source of the version number: change it here only; meta, status bar and guide all read it */
-var APP_VERSION = '4.0.0';
+var APP_VERSION = '5.0.0';
 
-var CHANGELOG_V40 = [
-  'Three new modules: Table, Progress bar and Badge — the export is still one dependency-free file',
-  'With the grid on, dragging snaps to 8 px so layouts stay tidy; hold Alt to drag freely',
-  'Page settings take a description and keywords, written into the export\'s meta description and link preview',
-  'Undo stays at 30 steps; dark mode, carousel, six templates, tablet preview, export confirmation and the language switch all remain'
+var CHANGELOG_V50 = [
+  'Four new modules: notice bar, stat block, quote and list. Nineteen in total, still one dependency-free file on export',
+  'Buttons now come in six presets: solid, outline, soft, ghost, text link and pill. One click sets colour and radius together',
+  'Ten page themes: swap the page background, global font and accent colour in one click, and the accent travels into the exported file',
+  'The module library has a search box now, and grid snapping can step by 4, 8 or 16 pixels',
+  'Two new templates, Metrics dashboard and Product launch, show the new modules in use',
+  'Everything from before stays: 30-step undo, dark editor, carousel, tablet preview, export confirmation, language switch and SEO fields'
 ];
 var CHANGELOG_V31 = [
   'Undo history is capped at 30 steps, so long sessions stop growing memory',
@@ -96,7 +104,7 @@ var CHANGELOG_V31 = [
   'The interface switches between Chinese and English on the fly (dictionary in js/i18n-dict.js) without touching canvas content or export output',
   'The status bar shows the time of the last autosave'
 ];
-var CHANGELOG_V3 = CHANGELOG_V40.slice();
+var CHANGELOG_V3 = CHANGELOG_V50.slice();
 
 function buildChangelog() {
   var log = document.createElement('details');
@@ -120,7 +128,71 @@ var FONT_OPTIONS = [
   { v: 'hei', label: 'Heiti' },
   { v: 'mono', label: 'Monospace' }
 ];
+/* ---------- page themes (v5.0.0): one theme = page background + global font + accent colour ---------- */
+var PAGE_THEMES = [
+  { id: 'forest', name: 'Forest green', accent: '#2d5f3f', bgType: 'color', bgColor: '#ffffff', bgColor2: '#e7f7f0', bgAngle: 160, font: 'system', swatchBg: '#e7f7f0' },
+  { id: 'ocean', name: 'Deep ocean', accent: '#1d5b8f', bgType: 'color', bgColor: '#f7fbff', bgColor2: '#dbeafe', bgAngle: 150, font: 'system', swatchBg: '#dbeafe' },
+  { id: 'sunset', name: 'Sunset orange', accent: '#c2562a', bgType: 'gradient', bgColor: '#fff7f0', bgColor2: '#ffe3d0', bgAngle: 160, font: 'system', swatchBg: '#ffe3d0' },
+  { id: 'ink', name: 'Ink black', accent: '#1f2937', bgType: 'color', bgColor: '#ffffff', bgColor2: '#eef1f5', bgAngle: 160, font: 'hei', swatchBg: '#eef1f5' },
+  { id: 'paper', name: 'Paper beige', accent: '#8a5a2b', bgType: 'color', bgColor: '#fbf7ee', bgColor2: '#f2e7d3', bgAngle: 160, font: 'song', swatchBg: '#f2e7d3' },
+  { id: 'sakura', name: 'Sakura pink', accent: '#c2477a', bgType: 'gradient', bgColor: '#fffafc', bgColor2: '#ffe6f1', bgAngle: 150, font: 'system', swatchBg: '#ffe6f1' },
+  { id: 'mint', name: 'Mint teal', accent: '#0f8b8d', bgType: 'color', bgColor: '#f5fdfc', bgColor2: '#d8f3f1', bgAngle: 160, font: 'system', swatchBg: '#d8f3f1' },
+  { id: 'grape', name: 'Grape purple', accent: '#5b3d8f', bgType: 'gradient', bgColor: '#fbf9ff', bgColor2: '#ece3ff', bgAngle: 160, font: 'system', swatchBg: '#ece3ff' },
+  { id: 'sand', name: 'Desert sand', accent: '#9a6b17', bgType: 'color', bgColor: '#fffdf5', bgColor2: '#f6ecc9', bgAngle: 160, font: 'system', swatchBg: '#f6ecc9' },
+  { id: 'night', name: 'Night navy', accent: '#3b6ea5', bgType: 'gradient', bgColor: '#0f1a2b', bgColor2: '#1e3550', bgAngle: 165, font: 'system', swatchBg: '#1e3550' }
+];
+function themeDef(id) {
+  for (var i = 0; i < PAGE_THEMES.length; i++) if (PAGE_THEMES[i].id === id) return PAGE_THEMES[i];
+  return PAGE_THEMES[0];
+}
+/* The current accent colour: new buttons, progress bars and badges pick it up so a page stays consistent */
+function pageAccent() {
+  var p = state.project && state.project.page;
+  return (p && p.accent) || themeDef(p && p.theme).accent;
+}
+function applyPageTheme(id) {
+  var t = themeDef(id), p = state.project.page;
+  p.theme = t.id;
+  p.accent = t.accent;
+  p.bgType = t.bgType;
+  p.bgColor = t.bgColor;
+  p.bgColor2 = t.bgColor2;
+  p.bgAngle = t.bgAngle;
+  p.font = t.font;
+  return t;
+}
+/* Button presets only change properties, no CSS overrides, so the canvas and the export always match */
+var BTN_STYLES = [
+  { v: 'solid', label: 'Solid' },
+  { v: 'outline', label: 'Outline' },
+  { v: 'soft', label: 'Soft' },
+  { v: 'ghost', label: 'Ghost' },
+  { v: 'link', label: 'Text link' },
+  { v: 'pill', label: 'Pill' }
+];
+function mixHex(hex, to, ratio) {
+  var h = String(hex || '#2d5f3f').replace('#', '');
+  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  var t = String(to || '#ffffff').replace('#', '');
+  var out = '#';
+  for (var i = 0; i < 3; i++) {
+    var a = parseInt(h.substr(i * 2, 2), 16), b = parseInt(t.substr(i * 2, 2), 16);
+    var v = Math.round(a + (b - a) * ratio);
+    out += (v < 16 ? '0' : '') + v.toString(16);
+  }
+  return out;
+}
+function btnStyleProps(style, accent) {
+  var a = accent || pageAccent();
+  if (style === 'outline') return { bgType: 'none', borderWidth: 2, borderColor: a, color: a, radius: 10 };
+  if (style === 'soft') return { bgType: 'color', bgColor: mixHex(a, '#ffffff', 0.86), color: a, borderWidth: 0, radius: 10 };
+  if (style === 'ghost') return { bgType: 'none', borderWidth: 0, color: a, radius: 10 };
+  if (style === 'link') return { bgType: 'none', borderWidth: 0, color: a, radius: 0 };
+  if (style === 'pill') return { bgType: 'color', bgColor: a, color: '#ffffff', borderWidth: 0, radius: 999 };
+  return { bgType: 'color', bgColor: a, color: '#ffffff', borderWidth: 0, radius: 10 };
+}
 var SHADOWS = {
+
   none: 'none',
   sm: '0 1px 2px rgba(16,24,40,.08)',
   md: '0 8px 24px rgba(16,24,40,.10)',
@@ -176,6 +248,10 @@ var MODULES = [
   { type: 'table', icon: 'table', name: 'Table' },
   { type: 'progress', icon: 'progress', name: 'Progress bar' },
   { type: 'badge', icon: 'badge', name: 'Badge' },
+  { type: 'alert', icon: 'alert', name: 'Notice bar' },
+  { type: 'stat', icon: 'stat', name: 'Stat block' },
+  { type: 'quote', icon: 'quote', name: 'Quote' },
+  { type: 'list', icon: 'list', name: 'List' },
   { type: 'video', icon: 'video', name: 'Video' },
   { type: 'divider', icon: 'divider', name: 'Divider' },
   { type: 'html', icon: 'html', name: 'HTML code' }
@@ -193,6 +269,10 @@ var TYPE_META = {
   table: { icon: 'table', name: 'Table' },
   progress: { icon: 'progress', name: 'Progress bar' },
   badge: { icon: 'badge', name: 'Badge' },
+  alert: { icon: 'alert', name: 'Notice bar' },
+  stat: { icon: 'stat', name: 'Stat block' },
+  quote: { icon: 'quote', name: 'Quote' },
+  list: { icon: 'list', name: 'List' },
   video: { icon: 'video', name: 'Video' },
   divider: { icon: 'divider', name: 'Divider' },
   html: { icon: 'html', name: 'HTML code' }
@@ -204,7 +284,7 @@ var RUNTIME_CSS = [
   '.da-page{position:relative;overflow:hidden;margin:0 auto;isolation:isolate}',
   '.da-el{position:absolute;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:flex-start;white-space:pre-wrap;word-break:break-word;line-height:1.5}',
   '.da-content{width:100%}',
-  '.da-el--image,.da-el--video,.da-el--shape,.da-el--card,.da-el--table,.da-el--progress,.da-el--badge{display:block}',
+  '.da-el--image,.da-el--video,.da-el--shape,.da-el--card,.da-el--table,.da-el--progress,.da-el--badge,.da-el--alert,.da-el--stat,.da-el--quote,.da-el--list{display:block}',
   '.da-table{width:100%;height:100%;border-collapse:collapse;font-size:14px}',
   '.da-table th,.da-table td{border:1px solid #e5e7eb;padding:10px 12px;text-align:left}',
   '.da-table th{background:#f6f8f7;font-weight:600}',
@@ -213,6 +293,21 @@ var RUNTIME_CSS = [
   '.da-progress-bar{height:100%;border-radius:999px;background:#2d5f3f}',
   '.da-progress-num{font-size:13px;color:#4b5563;min-width:42px;text-align:right;font-variant-numeric:tabular-nums}',
   '.da-badge{display:inline-flex;align-items:center;height:100%;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600}',
+  '.da-alert{display:flex;align-items:center;gap:10px;width:100%;height:100%;padding:12px 16px;border-radius:10px;font-size:inherit;line-height:1.5;border:1px solid transparent}',
+  '.da-alert svg{flex:none}',
+  '.da-alert--info{background:#eef5ff;border-color:#cfe1fb;color:#1d4e89}',
+  '.da-alert--ok{background:#eaf8f0;border-color:#c8ead6;color:#1b6b45}',
+  '.da-alert--warn{background:#fff8e8;border-color:#f4e0b0;color:#8a5b12}',
+  '.da-alert--danger{background:#fdefef;border-color:#f6cfcf;color:#9b2c2c}',
+  '.da-stat{display:flex;flex-direction:column;justify-content:center;height:100%}',
+  '.da-stat-num{font-size:44px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}',
+  '.da-stat-unit{font-size:20px;font-weight:700;margin-left:2px}',
+  '.da-stat-label{margin-top:6px;font-size:14px;color:#6b7280}',
+  '.da-quote{margin:0;padding:2px 0 2px 16px;border-left:3px solid #d8dee6;height:100%;display:flex;flex-direction:column;justify-content:center;gap:8px}',
+  '.da-quote p{margin:0;font-size:inherit;line-height:1.7}',
+  '.da-quote cite{font-style:normal;font-size:13px;color:#6b7280}',
+  '.da-list{margin:0;padding-left:20px;height:100%;font-size:inherit;line-height:1.9}',
+  '.da-list li{margin:0}',
   '.da-el img{pointer-events:none}',
   '.da-btn{display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-decoration:none;color:inherit;font:inherit;font-weight:inherit;letter-spacing:inherit;border-radius:inherit;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease,filter .25s ease,background-color .25s ease}',
   '.da-hover-lift:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(16,24,40,.18)}',
@@ -261,6 +356,7 @@ var state = {
   selectedId: null,
   zoom: 1,
   grid: false,
+  gridStep: 8,
   editingId: null,
   previewing: false,
   ready: false
@@ -275,7 +371,8 @@ function baseProps() {
     bgType: 'none', bgColor: '#ffffff', bgColor2: '#18a06b', bgAngle: 135,
     color: '#111827', fontSize: 16, fontWeight: 400, lineHeight: 1.5, letterSpacing: 0,
     fontFamily: 'system', align: 'left', valign: 'top',
-    radius: 0, borderWidth: 0, borderColor: '#e5e7eb', shadow: 'none', opacity: 1, padding: 0
+    radius: 0, borderWidth: 0, borderColor: '#e5e7eb', shadow: 'none', opacity: 1, padding: 0,
+    btnStyle: 'solid'
   };
 }
 function defaultAnim() {
@@ -295,8 +392,8 @@ function createElement(type, x, y) {
     case 'button':
       size = { w: 176, h: 52 };
       p.text = 'Get started'; p.fontSize = 16; p.fontWeight = 600; p.color = '#ffffff';
-      p.bgType = 'color'; p.bgColor = '#18a06b'; p.radius = 10; p.align = 'center'; p.valign = 'center';
-      p.href = '#'; p.target = '_self'; p.hover = 'lift';
+      p.bgType = 'color'; p.bgColor = pageAccent(); p.radius = 10; p.align = 'center'; p.valign = 'center';
+      p.href = '#'; p.target = '_self'; p.hover = 'lift'; p.btnStyle = 'solid';
       break;
     case 'image':
       size = { w: 400, h: 260 };
@@ -338,11 +435,27 @@ function createElement(type, x, y) {
       break;
     case 'progress':
       size = { w: 440, h: 36 };
-      p.value = 68; p.note = 'Progress bar'; p.barColor = '#2d5f3f';
+      p.value = 68; p.note = 'Progress bar'; p.barColor = pageAccent();
       break;
     case 'badge':
       size = { w: 140, h: 36 };
-      p.text = 'New'; p.badgeBg = '#e7f7f0'; p.badgeColor = '#2d5f3f';
+      p.text = 'New'; p.badgeBg = '#e7f7f0'; p.badgeColor = pageAccent();
+      break;
+    case 'alert':
+      size = { w: 520, h: 56 };
+      p.text = 'A notice like this: lead with the thing that matters most'; p.alertType = 'info';
+      break;
+    case 'stat':
+      size = { w: 260, h: 110 };
+      p.value = '68'; p.unit = '%'; p.label = 'Growth this month'; p.color = pageAccent(); p.statLabelColor = '#6b7280';
+      break;
+    case 'quote':
+      size = { w: 560, h: 120 };
+      p.text = 'Explaining an idea clearly is harder than piling up more features.'; p.author = 'Douya Studio'; p.quoteColor = '#d8dee6';
+      break;
+    case 'list':
+      size = { w: 360, h: 140 };
+      p.items = 'First thing\nSecond thing\nThird thing'; p.ordered = false; p.color = '#111827';
       break;
     case 'video':
       size = { w: 560, h: 315 };
@@ -388,7 +501,8 @@ function newProject(title) {
     title: title || 'My page',
     page: {
       width: 1200, minHeight: 900, bgType: 'color', bgColor: '#ffffff',
-      bgColor2: '#e7f7f0', bgAngle: 160, font: 'system', title: title || 'My page'
+      bgColor2: '#e7f7f0', bgAngle: 160, font: 'system', title: title || 'My page',
+      theme: 'forest', accent: '#2d5f3f'
     },
     elements: []
   };
@@ -522,6 +636,31 @@ function buildInner(node, el, opts) {
     case 'badge':
       html = '<span class="da-badge" style="background:' + (p.badgeBg || '#e7f7f0') + ';color:' + (p.badgeColor || '#2d5f3f') + '">' + escapeText(p.text || '') + '</span>';
       break;
+    case 'alert':
+      var at = ['info', 'ok', 'warn', 'danger'].indexOf(p.alertType) >= 0 ? p.alertType : 'info';
+      html = '<div class="da-alert da-alert--' + at + '">' + svgIcon('alert', 16) +
+        '<span class="da-edit">' + escapeText(p.text || '') + '</span></div>';
+      break;
+    case 'stat':
+      html = '<div class="da-stat"><div class="da-stat-num" style="color:' + escapeAttr(p.color || '#111827') + '">' +
+        escapeText(p.value == null ? '' : String(p.value)) +
+        (p.unit ? '<span class="da-stat-unit">' + escapeText(p.unit) + '</span>' : '') + '</div>' +
+        '<div class="da-stat-label" style="color:' + escapeAttr(p.statLabelColor || '#6b7280') + '">' +
+        escapeText(p.label || '') + '</div></div>';
+      break;
+    case 'quote':
+      html = '<blockquote class="da-quote" style="border-left-color:' + escapeAttr(p.quoteColor || '#d8dee6') + '">' +
+        '<p class="da-edit">' + escapeText(p.text || '') + '</p>' +
+        (p.author ? '<cite>— ' + escapeText(p.author) + '</cite>' : '') + '</blockquote>';
+      break;
+    case 'list':
+      var items = String(p.items || '').split('\n').filter(function (s) { return String(s).trim() !== ''; });
+      if (!items.length) items = ['First thing'];
+      var tag = p.ordered ? 'ol' : 'ul';
+      html = '<' + tag + ' class="da-list">' + items.map(function (s) {
+        return '<li>' + escapeText(String(s).trim()) + '</li>';
+      }).join('') + '</' + tag + '>';
+      break;
     case 'html':
       html = '<div style="width:100%' + (opts.export ? '' : ';pointer-events:none') + '">' + (p.code || '') + '</div>';
       break;
@@ -571,6 +710,8 @@ function renderPage() {
   page.style.background = pageBg(p);
   page.style.fontFamily = FONTS[p.font || 'system'] || FONTS.system;
   page.style.padding = '0';
+  page.style.setProperty('--da-accent', pageAccent());
+  page.setAttribute('data-theme-id', p.theme || themeDef().id);
   page.classList.toggle('da-grid', !!state.grid);
 
   state.project.elements.slice().sort(function (a, b) { return (a.z || 0) - (b.z || 0); })
@@ -712,6 +853,8 @@ function migrate(p) {
   if (!p.page.width) p.page.width = 1200;
   if (!p.page.minHeight) p.page.minHeight = 900;
   if (!p.page.font) p.page.font = 'system';
+  if (!p.page.theme) p.page.theme = 'forest';
+  if (!p.page.accent) p.page.accent = themeDef(p.page.theme).accent;
   p.elements.forEach(function (el) {
     el.props = Object.assign(baseProps(), el.props || {});
     el.anim = Object.assign(defaultAnim(), el.anim || {});
@@ -997,8 +1140,9 @@ function startMove(e, el, node) {
     }
     var W = state.project.page.width;
     if (state.grid && !ev.altKey) {
-      nx = Math.round(nx / 8) * 8;
-      ny = Math.round(ny / 8) * 8;
+      var step = state.gridStep || 8;
+      nx = Math.round(nx / step) * step;
+      ny = Math.round(ny / step) * step;
     }
     nx = clamp(Math.round(nx), 0, Math.max(0, W - el.w));
     ny = Math.max(0, Math.round(ny));

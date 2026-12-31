@@ -1,6 +1,6 @@
 # 豆芽HTML编辑器 · Android APK 构建脚本（手工流水线，不需要 Gradle）
 #
-# 依赖：JDK 17、Android SDK（platforms;android-34、build-tools;34.0.0）
+# 依赖：JDK 17、Android SDK（platforms;android-34、build-tools;35.0.0）
 # 用法：
 #   $env:JAVA_HOME        = 'C:\path\to\jdk-17'          # 必填（或用 PATH 里的 java）
 #   $env:ANDROID_SDK_ROOT = 'C:\path\to\android-sdk'     # 必填
@@ -26,8 +26,8 @@ $env:PATH = (Join-Path $env:JAVA_HOME 'bin') + ';' + $env:PATH
 
 $proj = $PSScriptRoot
 # 版本号单一来源：改这里即可（APK 文件名、versionCode、versionName 都跟着变）
-$VERSION = '4.0.0'
-$VERSION_CODE = 410
+$VERSION = '5.0.0'
+$VERSION_CODE = 510
 $app = Join-Path $proj 'app'
 $out = Join-Path $proj 'build'
 $res = Join-Path $app 'res'

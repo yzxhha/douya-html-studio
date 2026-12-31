@@ -84,9 +84,10 @@ function buildExportHTML() {
     'html,body{margin:0;padding:0}\n' +
     'body{background:' + pageBg(p) + ';font-family:' + font + ';-webkit-font-smoothing:antialiased;overflow-x:hidden}\n' +
     '#da-wrap{position:relative;margin:0 auto}\n' +
-    '.da-page{position:absolute;left:0;top:0;transform-origin:0 0;background:transparent}\n' +
+    '.da-page{position:absolute;left:0;top:0;transform-origin:0 0;background:transparent;--da-accent:' + pageAccent() + '}\n' +
     RUNTIME_CSS + '\n</style>\n</head>\n<body>\n';
-  var body = '<div id="da-wrap"><div class="da-page da-anim-on" style="width:' + p.width + 'px;height:' + h +
+  var body = '<div id="da-wrap"><div class="da-page da-anim-on" data-theme-id="' + escapeAttr(p.theme || 'forest') +
+    '" style="width:' + p.width + 'px;height:' + h +
     'px;font-family:' + font + '">' + nodes + '</div></div>\n' +
     '<script>\n' + EXPORT_JS + '\n<\/script>\n</body>\n</html>';
   return head + body;
@@ -238,6 +239,46 @@ function openExportConfirm() {
   r.modal.style.height = 'min(880px,92vh)';
 }
 
+/* ---------- theme gallery (v5.0.0: ten page themes, one click for background + font + accent) ---------- */
+function applyThemePreset(id) {
+  var t = applyPageTheme(id);
+  renderPage();
+  buildPanel();
+  save();
+  toast(t.name + ' theme applied');
+}
+
+function openThemeGallery() {
+  openModal(function (body) {
+    var cur = (state.project.page && state.project.page.theme) || 'forest';
+    var grid = mk('div', 'theme-grid');
+    PAGE_THEMES.forEach(function (t) {
+      var card = mk('button', 'theme-card' + (t.id === cur ? ' active' : ''));
+      card.type = 'button';
+      card.setAttribute('data-theme', t.id);
+      var prev = mk('div', 'theme-prev');
+      prev.style.background = t.bgType === 'gradient'
+        ? 'linear-gradient(' + t.bgAngle + 'deg,' + t.bgColor + ',' + t.bgColor2 + ')'
+        : t.bgColor;
+      prev.innerHTML = '<span class="theme-dot" style="background:' + t.accent + '"></span>' +
+        '<span class="theme-bar" style="background:' + t.accent + '"></span>' +
+        '<span class="theme-line"></span><span class="theme-line short"></span>';
+      var name = mk('span', 'theme-name', t.name);
+      card.appendChild(prev); card.appendChild(name);
+      card.addEventListener('click', function () {
+        applyThemePreset(t.id);
+        closeModal();
+      });
+      grid.appendChild(card);
+    });
+    var tip = mk('div', 'tip-box');
+    tip.style.marginTop = '12px';
+    tip.textContent = 'A theme only changes the page background, the global font and the accent colour. Content and styles you already placed stay as they are, and new buttons, progress bars and badges pick up the accent.';
+    body.appendChild(grid);
+    body.appendChild(tip);
+  }, { title: 'Page theme', width: 'min(760px,92vw)', dismissable: true });
+}
+
 /* ---------- Light / dark theme ---------- */
 var THEME_KEY = 'douya_theme';
 
@@ -358,6 +399,7 @@ function wireTopbar() {
       else if (act === 'preview') openPreview();
       else if (act === 'export') openExportConfirm();
       else if (act === 'theme') toggleTheme();
+      else if (act === 'palette') openThemeGallery();
       else if (act === 'lang') toggleLang();
       else if (act === 'help') openGuide();
       else if (act === 'project-save') saveProjectFile();

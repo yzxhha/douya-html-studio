@@ -227,6 +227,9 @@ function elementPanel(el) {
     contentRows.push(ctlText('Button text', p.text, function (v) { upd({ text: v }); }));
     contentRows.push(ctlText('Click to open', p.href, function (v) { upd({ href: v }); }, { placeholder: 'https://… or #anchor' }));
     contentRows.push(ctlSelect('Open with', [{ v: '_self', label: 'Same window' }, { v: '_blank', label: 'New window' }], p.target, function (v) { upd({ target: v }); }));
+    contentRows.push(ctlSelect('Button style', BTN_STYLES, p.btnStyle || 'solid', function (v) {
+      upd(Object.assign({ btnStyle: v }, btnStyleProps(v)), true);
+    }));
     contentRows.push(ctlSelect('Hover effect', [
       { v: 'none', label: 'None' }, { v: 'lift', label: 'Lift' }, { v: 'grow', label: 'Grow' },
       { v: 'glow', label: 'Glow' }, { v: 'darken', label: 'Darken' }, { v: 'underline', label: 'Underline' }
@@ -303,6 +306,40 @@ function elementPanel(el) {
     contentRows.push(ctlColor('Background', p.badgeBg || '#e7f7f0', function (v) { upd({ badgeBg: v }); }));
     contentRows.push(ctlColor('Text color', p.badgeColor || '#2d5f3f', function (v) { upd({ badgeColor: v }); }));
   }
+  if (el.type === 'alert') {
+    contentRows.push(ctlText('Notice text', p.text || '', function (v) { upd({ text: v }); }));
+    contentRows.push(ctlSelect('Notice type', [
+      { v: 'info', label: 'Info' }, { v: 'ok', label: 'Success' }, { v: 'warn', label: 'Warning' }, { v: 'danger', label: 'Danger' }
+    ], p.alertType || 'info', function (v) { upd({ alertType: v }); }));
+    contentRows.push(mk('p', 'hint', 'A notice bar comes with a hairline border and a leading icon. Good above a form or at the top of a page.'));
+  }
+  if (el.type === 'stat') {
+    contentRows.push(ctlText('Value', p.value == null ? '' : String(p.value), function (v) { upd({ value: v }); }));
+    contentRows.push(ctlText('Unit', p.unit || '', function (v) { upd({ unit: v }); }, { placeholder: 'Optional, e.g. % or k' }));
+    contentRows.push(ctlText('Caption', p.label || '', function (v) { upd({ label: v }); }));
+    contentRows.push(ctlColor('Number colour', p.color || '#111827', function (v) { upd({ color: v }); }));
+    contentRows.push(ctlColor('Caption colour', p.statLabelColor || '#6b7280', function (v) { upd({ statLabelColor: v }); }));
+  }
+  if (el.type === 'quote') {
+    contentRows.push(ctlText('Quote text', p.text || '', function (v) { upd({ text: v }); }));
+    contentRows.push(ctlText('Author', p.author || '', function (v) { upd({ author: v }); }, { placeholder: 'Can be empty' }));
+    contentRows.push(ctlColor('Rule colour', p.quoteColor || '#d8dee6', function (v) { upd({ quoteColor: v }); }));
+  }
+  if (el.type === 'list') {
+    var listRow = mk('div', 'row');
+    listRow.style.alignItems = 'flex-start';
+    listRow.appendChild(mk('label', null, 'List items'));
+    var lf = mk('div', 'field');
+    var lta = mk('textarea', 'inp');
+    lta.rows = 5;
+    lta.value = String(p.items || '');
+    lta.addEventListener('input', function () { upd({ items: lta.value }, false); });
+    lf.appendChild(lta);
+    listRow.appendChild(lf);
+    contentRows.push(listRow);
+    contentRows.push(ctlSeg('Marker', [{ v: 'ul', label: 'Bullets' }, { v: 'ol', label: 'Numbers' }], p.ordered ? 'ol' : 'ul', function (v) { upd({ ordered: v === 'ol' }, true); }));
+    contentRows.push(mk('p', 'hint', 'One item per line. Blank lines are ignored.'));
+  }
   if (el.type === 'carousel') {
     var slideRow = mk('div', 'row');
     slideRow.style.alignItems = 'flex-start';
@@ -325,7 +362,8 @@ function elementPanel(el) {
   if (contentRows.length) body.appendChild(groupBox('Content', contentRows));
 
   /* --- text styles --- */
-  if (el.type === 'text' || el.type === 'button' || el.type === 'icon' || el.type === 'nav' || el.type === 'input') {
+  if (el.type === 'text' || el.type === 'button' || el.type === 'icon' || el.type === 'nav' || el.type === 'input' ||
+      el.type === 'alert' || el.type === 'quote' || el.type === 'list') {
     body.appendChild(groupBox('Text and font', [
       ctlNumber('Size', p.fontSize, function (v) { upd({ fontSize: v }); }, { min: 8, max: 200 }),
       ctlSelect('Weight', [
@@ -457,6 +495,39 @@ function pagePanel() {
     ctlNumber('Min height', p.minHeight, function (v) { p.minHeight = clamp(Math.round(v), 400, 6000); renderPage(); save(); }, { min: 400, max: 6000, step: 50 })
   ]));
 
+  /* Theme swatches: ten in a row, one click repaints the page */
+  var themeRow = mk('div', 'row theme-row');
+  themeRow.style.alignItems = 'flex-start';
+  themeRow.appendChild(mk('label', null, 'Palette'));
+  var themeField = mk('div', 'field theme-swatches');
+  PAGE_THEMES.forEach(function (t) {
+    var b = mk('button', 'theme-swatch' + ((p.theme || 'forest') === t.id ? ' active' : ''));
+    b.type = 'button';
+    b.title = t.name;
+    b.setAttribute('data-theme', t.id);
+    b.style.background = t.bgType === 'gradient'
+      ? 'linear-gradient(' + t.bgAngle + 'deg,' + t.bgColor + ',' + t.bgColor2 + ')'
+      : t.bgColor;
+    b.innerHTML = '<span style="background:' + t.accent + '"></span>';
+    b.addEventListener('click', function () { applyThemePreset(t.id); });
+    themeField.appendChild(b);
+  });
+  themeRow.appendChild(themeField);
+  body.appendChild(groupBox('Theme', [
+    themeRow,
+    ctlButtons([
+      { label: 'Open theme gallery (10)', wide: true, onClick: openThemeGallery }
+    ]),
+    mk('p', 'hint', 'A theme replaces the page background, global font and accent colour. New buttons, progress bars and badges will use that accent.')
+  ]));
+
+  body.appendChild(groupBox('Grid', [
+    ctlSelect('Snap step', [{ v: 4, label: '4 px' }, { v: 8, label: '8 px' }, { v: 16, label: '16 px' }], state.gridStep || 8, function (v) {
+      state.gridStep = parseInt(v, 10) || 8;
+      toast('Snap step is now ' + state.gridStep + ' px');
+    })
+  ]));
+
   body.appendChild(groupBox('Search and sharing', [
     ctlText('Page description', state.project.desc || '', function (v) { state.project.desc = v; save(); }, { placeholder: 'One line on what this page is about' }),
     ctlText('Keywords', state.project.keywords || '', function (v) { state.project.keywords = v; save(); }, { placeholder: 'Comma separated, e.g. portfolio,frontend' }),
@@ -516,6 +587,7 @@ function buildModules() {
     var card = mk('div', 'module-card', '<span class="mi">' + svgIcon(m.icon, 20) + '</span><span class="mn">' + m.name + '</span>');
     card.draggable = true;
     card.setAttribute('data-type', m.type);
+    card.setAttribute('data-name', m.name);
     card.title = 'Click to add, or drag onto the canvas';
     card.addEventListener('dragstart', function (e) {
       e.dataTransfer.setData('text/plain', m.type);
@@ -523,6 +595,23 @@ function buildModules() {
     });
     card.addEventListener('click', function () { addElement(m.type); });
     grid.appendChild(card);
+  });
+  var search = $('#moduleSearch');
+  if (search && !search._wired) {
+    search._wired = true;
+    search.addEventListener('input', function () { filterModules(search.value); });
+  }
+  if (search && search.value) filterModules(search.value);
+}
+
+/* Module search: filter by name or type, so a long list is still quick to scan */
+function filterModules(q) {
+  var s = String(q || '').trim().toLowerCase();
+  $$('#moduleGrid .module-card').forEach(function (c) {
+    var name = String(c.getAttribute('data-name') || '').toLowerCase();
+    var type = String(c.getAttribute('data-type') || '').toLowerCase();
+    var hit = !s || name.indexOf(s) >= 0 || type.indexOf(s) >= 0;
+    c.style.display = hit ? '' : 'none';
   });
 }
 

@@ -1,6 +1,6 @@
 # Douya HTML Studio (English) · Android APK build (no Gradle)
 #
-# Requires JDK 17 and Android SDK (platforms;android-34, build-tools;34.0.0).
+# Requires JDK 17 and Android SDK (platforms;android-34, build-tools;35.0.0).
 #   $env:ANDROID_SDK_ROOT = 'C:\path\to\android-sdk'
 #   $env:JAVA_HOME        = 'C:\path\to\jdk-17'
 #   pwsh -File .\build-en.ps1
@@ -27,8 +27,8 @@ if (-not (Test-Path $PLATFORM)) { throw "missing platforms;android-34 ($PLATFORM
 $env:PATH = (Join-Path $env:JAVA_HOME 'bin') + ';' + $env:PATH
 
 $proj = $PSScriptRoot
-$VERSION = '4.0.0'
-$VERSION_CODE = 410
+$VERSION = '5.0.0'
+$VERSION_CODE = 510
 $app = Join-Path $proj 'app'
 $out = Join-Path $proj 'build-en'
 $res = Join-Path $app 'res'
