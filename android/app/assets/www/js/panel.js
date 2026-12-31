@@ -279,6 +279,30 @@ function elementPanel(el) {
     contentRows.push(codeRow);
     contentRows.push(mk('p', 'hint', '这里的内容会原样放进网页，适合粘贴统计代码、第三方组件。'));
   }
+  if (el.type === 'table') {
+    var tblRow = mk('div', 'row');
+    tblRow.style.alignItems = 'flex-start';
+    tblRow.appendChild(mk('label', null, '表格内容'));
+    var tf = mk('div', 'field');
+    var ta = mk('textarea', 'inp');
+    ta.rows = 5;
+    ta.value = String(p.rows || '');
+    ta.addEventListener('input', function () { upd({ rows: ta.value }, false); });
+    tf.appendChild(ta);
+    tblRow.appendChild(tf);
+    contentRows.push(tblRow);
+    contentRows.push(mk('p', 'hint', '第一行会当成表头；每行用 | 分隔单元格'));
+  }
+  if (el.type === 'progress') {
+    contentRows.push(ctlNumber('百分比', p.value, function (v) { upd({ value: clamp(Math.round(v), 0, 100) }); }, { min: 0, max: 100, step: 1 }));
+    contentRows.push(ctlText('进度说明', p.note || '', function (v) { upd({ note: v }); }, { placeholder: '可以留空' }));
+    contentRows.push(ctlColor('进度颜色', p.barColor || '#2d5f3f', function (v) { upd({ barColor: v }); }));
+  }
+  if (el.type === 'badge') {
+    contentRows.push(ctlText('标签文字', p.text || '', function (v) { upd({ text: v }); }));
+    contentRows.push(ctlColor('背景色', p.badgeBg || '#e7f7f0', function (v) { upd({ badgeBg: v }); }));
+    contentRows.push(ctlColor('文字色', p.badgeColor || '#2d5f3f', function (v) { upd({ badgeColor: v }); }));
+  }
   if (el.type === 'carousel') {
     var slideRow = mk('div', 'row');
     slideRow.style.alignItems = 'flex-start';
@@ -431,6 +455,12 @@ function pagePanel() {
     ctlText('网页标题', state.project.title, function (v) { state.project.title = v; save(); }, { placeholder: '显示在浏览器标签上' }),
     ctlNumber('画布宽度', p.width, function (v) { p.width = clamp(Math.round(v), 320, 2400); renderPage(); save(); }, { min: 320, max: 2400, step: 10 }),
     ctlNumber('最小高度', p.minHeight, function (v) { p.minHeight = clamp(Math.round(v), 400, 6000); renderPage(); save(); }, { min: 400, max: 6000, step: 50 })
+  ]));
+
+  body.appendChild(groupBox('搜索与分享', [
+    ctlText('页面描述', state.project.desc || '', function (v) { state.project.desc = v; save(); }, { placeholder: '一句话说明这个页面是干什么的' }),
+    ctlText('关键词', state.project.keywords || '', function (v) { state.project.keywords = v; save(); }, { placeholder: '用逗号分隔，例如：作品集,前端' }),
+    mk('p', 'hint', '这两项会写进导出页面的 meta description 与分享卡片，搜索引擎和社交平台能读到')
   ]));
 
   var bgRows = [

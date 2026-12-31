@@ -279,6 +279,30 @@ function elementPanel(el) {
     contentRows.push(codeRow);
     contentRows.push(mk('p', 'hint', 'The content goes into the page as-is; handy for analytics code or third-party widgets.'));
   }
+  if (el.type === 'table') {
+    var tblRow = mk('div', 'row');
+    tblRow.style.alignItems = 'flex-start';
+    tblRow.appendChild(mk('label', null, 'Table content'));
+    var tf = mk('div', 'field');
+    var ta = mk('textarea', 'inp');
+    ta.rows = 5;
+    ta.value = String(p.rows || '');
+    ta.addEventListener('input', function () { upd({ rows: ta.value }, false); });
+    tf.appendChild(ta);
+    tblRow.appendChild(tf);
+    contentRows.push(tblRow);
+    contentRows.push(mk('p', 'hint', 'The first row becomes the header; separate cells with |'));
+  }
+  if (el.type === 'progress') {
+    contentRows.push(ctlNumber('Percent', p.value, function (v) { upd({ value: clamp(Math.round(v), 0, 100) }); }, { min: 0, max: 100, step: 1 }));
+    contentRows.push(ctlText('Progress label', p.note || '', function (v) { upd({ note: v }); }, { placeholder: 'Can be empty' }));
+    contentRows.push(ctlColor('Progress colour', p.barColor || '#2d5f3f', function (v) { upd({ barColor: v }); }));
+  }
+  if (el.type === 'badge') {
+    contentRows.push(ctlText('Badge text', p.text || '', function (v) { upd({ text: v }); }));
+    contentRows.push(ctlColor('Background', p.badgeBg || '#e7f7f0', function (v) { upd({ badgeBg: v }); }));
+    contentRows.push(ctlColor('Text color', p.badgeColor || '#2d5f3f', function (v) { upd({ badgeColor: v }); }));
+  }
   if (el.type === 'carousel') {
     var slideRow = mk('div', 'row');
     slideRow.style.alignItems = 'flex-start';
@@ -431,6 +455,12 @@ function pagePanel() {
     ctlText('Page title', state.project.title, function (v) { state.project.title = v; save(); }, { placeholder: 'Shown in the browser tab' }),
     ctlNumber('Canvas width', p.width, function (v) { p.width = clamp(Math.round(v), 320, 2400); renderPage(); save(); }, { min: 320, max: 2400, step: 10 }),
     ctlNumber('Min height', p.minHeight, function (v) { p.minHeight = clamp(Math.round(v), 400, 6000); renderPage(); save(); }, { min: 400, max: 6000, step: 50 })
+  ]));
+
+  body.appendChild(groupBox('Search and sharing', [
+    ctlText('Page description', state.project.desc || '', function (v) { state.project.desc = v; save(); }, { placeholder: 'One line on what this page is about' }),
+    ctlText('Keywords', state.project.keywords || '', function (v) { state.project.keywords = v; save(); }, { placeholder: 'Comma separated, e.g. portfolio,frontend' }),
+    mk('p', 'hint', 'Both go into the exported page\'s meta description and link preview, so search engines and social platforms can read them')
   ]));
 
   var bgRows = [

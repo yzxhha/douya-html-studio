@@ -11,7 +11,7 @@ import subprocess
 
 APP_ID = "DouyaHtmlStudioEN"
 APP_NAME = "Douya HTML Studio"
-VERSION = "3.1.0"
+VERSION = "4.0.0"
 PUBLISHER = "Douya Studio"
 EXE_NAME = "DouyaHtmlStudioEN.exe"
 UNINSTALL_NAME = "Uninstall.exe"

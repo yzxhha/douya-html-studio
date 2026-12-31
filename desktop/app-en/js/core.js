@@ -64,6 +64,9 @@ var ICON_PATHS = {
   layout: '<rect x="4" y="4.5" width="16" height="15" rx="2"/><path d="M4 9h16M9.5 9v10.5"/>',
   artboard: '<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 3.5v17M16 3.5v17M3.5 8h17M3.5 16h17"/>',
   carousel: '<rect x="3.5" y="6" width="13" height="12" rx="2"/><path d="M19.5 9.5v5A1.5 1.5 0 0 1 18 16"/><circle cx="7.6" cy="12" r="1"/><circle cx="12.4" cy="12" r="1"/>',
+  table: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15M15 4.5v15"/>',
+  progress: '<rect x="3.5" y="9.5" width="17" height="5" rx="2.5"/><path d="M3.5 12h9"/>',
+  badge: '<path d="M11.6 4.5H19a1 1 0 0 1 1 1v7.4a1 1 0 0 1-.3.7l-6.4 6.4a1 1 0 0 1-1.4 0l-7-7a1 1 0 0 1 0-1.4l6-6a1 1 0 0 1 .7-.1z"/><circle cx="16.2" cy="8" r="1.2"/>',
   theme: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
   ticket: '<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h13A1.5 1.5 0 0 1 20 8.5v2a1.6 1.6 0 0 0 0 3v2A1.5 1.5 0 0 1 18.5 17h-13A1.5 1.5 0 0 1 4 15.5v-2a1.6 1.6 0 0 0 0-3z"/><path d="M12 9v6"/>'
 };
@@ -75,8 +78,14 @@ function svgIcon(name, size) {
 
 /* ---------- Changelog (collapsible block in the help dialog, shared by desktop and mobile) ---------- */
 /* single source of the version number: change it here only; meta, status bar and guide all read it */
-var APP_VERSION = '3.1.0';
+var APP_VERSION = '4.0.0';
 
+var CHANGELOG_V40 = [
+  'Three new modules: Table, Progress bar and Badge — the export is still one dependency-free file',
+  'With the grid on, dragging snaps to 8 px so layouts stay tidy; hold Alt to drag freely',
+  'Page settings take a description and keywords, written into the export\'s meta description and link preview',
+  'Undo stays at 30 steps; dark mode, carousel, six templates, tablet preview, export confirmation and the language switch all remain'
+];
 var CHANGELOG_V31 = [
   'Undo history is capped at 30 steps, so long sessions stop growing memory',
   'Dark mode for the editor: one click from the toolbar, the choice is remembered, and the first launch follows your system theme. The canvas and exported pages stay white.',
@@ -87,7 +96,7 @@ var CHANGELOG_V31 = [
   'The interface switches between Chinese and English on the fly (dictionary in js/i18n-dict.js) without touching canvas content or export output',
   'The status bar shows the time of the last autosave'
 ];
-var CHANGELOG_V3 = CHANGELOG_V31.slice();
+var CHANGELOG_V3 = CHANGELOG_V40.slice();
 
 function buildChangelog() {
   var log = document.createElement('details');
@@ -164,6 +173,9 @@ var MODULES = [
   { type: 'nav', icon: 'nav', name: 'Navbar' },
   { type: 'icon', icon: 'icon', name: 'Icon' },
   { type: 'carousel', icon: 'carousel', name: 'Carousel' },
+  { type: 'table', icon: 'table', name: 'Table' },
+  { type: 'progress', icon: 'progress', name: 'Progress bar' },
+  { type: 'badge', icon: 'badge', name: 'Badge' },
   { type: 'video', icon: 'video', name: 'Video' },
   { type: 'divider', icon: 'divider', name: 'Divider' },
   { type: 'html', icon: 'html', name: 'HTML code' }
@@ -178,6 +190,9 @@ var TYPE_META = {
   nav: { icon: 'nav', name: 'Navbar' },
   icon: { icon: 'icon', name: 'Icon' },
   carousel: { icon: 'carousel', name: 'Carousel' },
+  table: { icon: 'table', name: 'Table' },
+  progress: { icon: 'progress', name: 'Progress bar' },
+  badge: { icon: 'badge', name: 'Badge' },
   video: { icon: 'video', name: 'Video' },
   divider: { icon: 'divider', name: 'Divider' },
   html: { icon: 'html', name: 'HTML code' }
@@ -189,7 +204,15 @@ var RUNTIME_CSS = [
   '.da-page{position:relative;overflow:hidden;margin:0 auto;isolation:isolate}',
   '.da-el{position:absolute;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:flex-start;white-space:pre-wrap;word-break:break-word;line-height:1.5}',
   '.da-content{width:100%}',
-  '.da-el--image,.da-el--video,.da-el--shape,.da-el--card{display:block}',
+  '.da-el--image,.da-el--video,.da-el--shape,.da-el--card,.da-el--table,.da-el--progress,.da-el--badge{display:block}',
+  '.da-table{width:100%;height:100%;border-collapse:collapse;font-size:14px}',
+  '.da-table th,.da-table td{border:1px solid #e5e7eb;padding:10px 12px;text-align:left}',
+  '.da-table th{background:#f6f8f7;font-weight:600}',
+  '.da-progress{display:flex;align-items:center;gap:12px;width:100%;height:100%}',
+  '.da-progress-track{flex:1;height:10px;border-radius:999px;background:#e9eeeb;overflow:hidden}',
+  '.da-progress-bar{height:100%;border-radius:999px;background:#2d5f3f}',
+  '.da-progress-num{font-size:13px;color:#4b5563;min-width:42px;text-align:right;font-variant-numeric:tabular-nums}',
+  '.da-badge{display:inline-flex;align-items:center;height:100%;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600}',
   '.da-el img{pointer-events:none}',
   '.da-btn{display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-decoration:none;color:inherit;font:inherit;font-weight:inherit;letter-spacing:inherit;border-radius:inherit;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease,filter .25s ease,background-color .25s ease}',
   '.da-hover-lift:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(16,24,40,.18)}',
@@ -308,6 +331,18 @@ function createElement(type, x, y) {
     case 'carousel':
       size = { w: 640, h: 320 };
       p.slides = 'Slide one\nSlide two\nSlide three'; p.radius = 12; p.shadow = 'md';
+      break;
+    case 'table':
+      size = { w: 640, h: 240 };
+      p.rows = 'Item|Qty|Status\nTemplates|6|Ready\nExport|HTML|Single file';
+      break;
+    case 'progress':
+      size = { w: 440, h: 36 };
+      p.value = 68; p.note = 'Progress bar'; p.barColor = '#2d5f3f';
+      break;
+    case 'badge':
+      size = { w: 140, h: 36 };
+      p.text = 'New'; p.badgeBg = '#e7f7f0'; p.badgeColor = '#2d5f3f';
       break;
     case 'video':
       size = { w: 560, h: 315 };
@@ -467,6 +502,25 @@ function buildInner(node, el, opts) {
           return '<button class="da-dot' + (i === 0 ? ' on' : '') + '" type="button" data-index="' + i +
             '" aria-label="slide ' + (i + 1) + '"></button>';
         }).join('') + '</div></div>';
+      break;
+    case 'table':
+      var rows = String(p.rows || '').split('\n').filter(function (l) { return String(l).trim() !== ''; });
+      if (!rows.length) rows = ['Item|Qty'];
+      html = '<table class="da-table">' + rows.map(function (line, i) {
+        var cells = String(line).split('|');
+        var tag = i === 0 ? 'th' : 'td';
+        return '<tr>' + cells.map(function (c) {
+          return '<' + tag + '>' + escapeText(String(c).trim()) + '</' + tag + '>';
+        }).join('') + '</tr>';
+      }).join('') + '</table>';
+      break;
+    case 'progress':
+      var pv = clamp(Math.round(Number(p.value) || 0), 0, 100);
+      html = '<div class="da-progress"><div class="da-progress-track"><div class="da-progress-bar" style="width:' + pv +
+        '%;background:' + (p.barColor || '#2d5f3f') + '"></div></div><div class="da-progress-num">' + (p.note ? escapeText(p.note) + ' ' : '') + pv + '%</div></div>';
+      break;
+    case 'badge':
+      html = '<span class="da-badge" style="background:' + (p.badgeBg || '#e7f7f0') + ';color:' + (p.badgeColor || '#2d5f3f') + '">' + escapeText(p.text || '') + '</span>';
       break;
     case 'html':
       html = '<div style="width:100%' + (opts.export ? '' : ';pointer-events:none') + '">' + (p.code || '') + '</div>';
@@ -942,6 +996,10 @@ function startMove(e, el, node) {
       if (sy) { ny += sy.d; showGuide('y', sy.t); }
     }
     var W = state.project.page.width;
+    if (state.grid && !ev.altKey) {
+      nx = Math.round(nx / 8) * 8;
+      ny = Math.round(ny / 8) * 8;
+    }
     nx = clamp(Math.round(nx), 0, Math.max(0, W - el.w));
     ny = Math.max(0, Math.round(ny));
     el.x = nx; el.y = ny;

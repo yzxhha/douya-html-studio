@@ -62,6 +62,8 @@ var EXPORT_JS = [
 function buildExportHTML() {
   var p = state.project.page;
   var title = state.project.title || p.title || '我的网页';
+  var desc = String(state.project.desc || '').trim();
+  var kws = String(state.project.keywords || '').trim();
   var font = FONTS[p.font || 'system'] || FONTS.system;
   var nodes = '';
   state.project.elements.slice().sort(function (a, b) { return (a.z || 0) - (b.z || 0); })
@@ -72,7 +74,12 @@ function buildExportHTML() {
   var h = pageHeight();
   var head = '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n' +
     '<meta name="viewport" content="width=device-width,initial-scale=1">\n' +
-    '<title>' + escapeText(title) + '</title>\n<style>\n' +
+    '<title>' + escapeText(title) + '</title>\n' +
+    (desc ? '<meta name="description" content="' + escapeText(desc) + '">\n' +
+      '<meta property="og:title" content="' + escapeText(title) + '">\n' +
+      '<meta property="og:description" content="' + escapeText(desc) + '">\n' : '') +
+    (kws ? '<meta name="keywords" content="' + escapeText(kws) + '">\n' : '') +
+    '<style>\n' +
     '*,*::before,*::after{box-sizing:border-box}\n' +
     'html,body{margin:0;padding:0}\n' +
     'body{background:' + pageBg(p) + ';font-family:' + font + ';-webkit-font-smoothing:antialiased;overflow-x:hidden}\n' +

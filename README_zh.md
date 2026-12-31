@@ -16,8 +16,8 @@
 
 | 平台 | 中文版 | English edition |
 | --- | --- | --- |
-| Windows 10/11 | [豆芽HTML编辑器 v3.1.0 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v3.1.0/douya-html-studio-3.1.0-windows-setup.exe) | [Douya HTML Studio v3.1.0 Setup](https://github.com/yzxhha/douya-html-studio/releases/download/v3.1.0/douya-html-studio-3.1.0-en-windows-setup.exe) |
-| Android 7.0+ | [豆芽HTML编辑器 v3.1.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v3.1.0/douya-html-studio-3.1.0-android.apk) | [Douya HTML Studio v3.1.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v3.1.0/douya-html-studio-3.1.0-en-android.apk) |
+| Windows 10/11 | [豆芽HTML编辑器 v4.0.0 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v4.0.0/douya-html-studio-4.0.0-windows-setup.exe) | [Douya HTML Studio v4.0.0 Setup](https://github.com/yzxhha/douya-html-studio/releases/download/v4.0.0/douya-html-studio-4.0.0-en-windows-setup.exe) |
+| Android 7.0+ | [豆芽HTML编辑器 v4.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v4.0.0/douya-html-studio-4.0.0-android.apk) | [Douya HTML Studio v4.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v4.0.0/douya-html-studio-4.0.0-en-android.apk) |
 
 Windows 安装程序：双击 → 选安装位置 → 下一步，自动建桌面快捷方式，带卸载器。Android：手机扫码/传输后安装，允许「安装未知来源应用」即可。
 
@@ -25,7 +25,7 @@ The English edition is a **separate app**, not a language switch: it installs to
 
 全部版本见 [Releases](https://github.com/yzxhha/douya-html-studio/releases)。
 
-> **装过 v1.0.x 的安卓用户请先卸载旧版再装 3.1.0**：v1.0.x 的 APK 里资源路径是坏的（打开只显示 `Not Found`，见 [issue #1](https://github.com/yzxhha/douya-html-studio/issues/1)），而且签名密钥与 3.x 不同，直接覆盖安装会报「签名冲突」。
+> **装过 v1.0.x 的安卓用户请先卸载旧版再装 4.0.0**：v1.0.x 的 APK 里资源路径是坏的（打开只显示 `Not Found`，见 [issue #1](https://github.com/yzxhha/douya-html-studio/issues/1)），而且签名密钥与 3.x 不同，直接覆盖安装会报「签名冲突」。
 
 > 两个安装包都没有做代码签名：Windows 首次运行可能提示 SmartScreen（点「更多信息 → 仍要运行」），Android 会提示「未知来源」。源码就在这里，介意的话可以自己按下面的步骤编译。
 
@@ -33,7 +33,7 @@ The English edition is a **separate app**, not a language switch: it installs to
 
 ## 更新日志
 
-### v3.1.0（2026-12-31）· 好用版
+### v4.0.0（2026-12-31）· 好用版
 
 这一版只做一件事：把「改东西」这件事做顺，让新手不再怕改坏。
 
@@ -161,8 +161,8 @@ Android edition (canvas on top, module bar at the bottom, properties panel slidi
 
 **编辑**
 
-- 12 种模块：标题文字、正文、按钮、图片、卡片、形状/色块、输入框、导航条、图标、轮播图、分隔线、HTML 片段
-- 拖拽摆放，距页面中线 / 三分点 5px 内自动吸附，参考线会标出「居中」或「三分点」；按住 `Alt` 拖动可临时关闭吸附；方向键 1px 微调
+- 15 种模块：标题文字、正文、按钮、图片、卡片、形状/色块、输入框、导航条、图标、轮播图、表格、进度条、标签、分隔线、HTML 片段
+- 拖拽摆放，距页面中线 / 三分点 5px 内自动吸附，参考线会标出「居中」或「三分点」；打开网格后拖动按 8px 对齐；按住 `Alt` 拖动可临时关闭吸附；方向键 1px 微调
 - 八向缩放手柄（手机端只留四角，元素太小自动隐藏，避免挡住拖动）
 - 双击直接在画布上改文字（`contenteditable`，所见即所得）
 - 图层列表：重命名、显示/隐藏、锁定、上下调层级
@@ -188,7 +188,7 @@ Android edition (canvas on top, module bar at the bottom, properties panel slidi
 - 6 套模板：空白画布、产品落地页、个人主页、活动报名页、作品集、简易博客（一键套用，可撤销）
 - 预览：电脑 / 平板（768）/ 手机 三种宽度实时预览
 - 导出前先弹整屏确认，看到的就是最终文件
-- 导出：生成**零依赖**单文件 HTML（内联 CSS + 极简 JS），双击即用，可直接发给别人
+- 导出：生成**零依赖**单文件 HTML（内联 CSS + 极简 JS），并按页面设置写入 `meta description`、关键词与社交平台分享卡片信息，双击即用，可直接发给别人
 - 项目另存为 `.json`，随时「打开」继续编辑
 
 ---
@@ -303,7 +303,7 @@ $env:JAVA_HOME        = "C:\path\to\jdk-17"
 $env:ANDROID_SDK_ROOT = "C:\path\to\android-sdk"
 cd android
 powershell -ExecutionPolicy Bypass -File .\build.ps1
-# 产物：android\豆芽HTML编辑器-3.1.0.apk（已签名，可直接安装）
+# 产物：android\豆芽HTML编辑器-4.0.0.apk（已签名，可直接安装）
 ```
 
 说明：
@@ -338,7 +338,7 @@ $env:JAVA_HOME        = "C:\path\to\jdk-17"
 $env:ANDROID_SDK_ROOT = "C:\path\to\android-sdk"
 cd android
 pwsh -File .\build-en.ps1
-# 产物：android\DouyaHtmlStudio-3.1.0-en.apk
+# 产物：android\DouyaHtmlStudio-4.0.0-en.apk
 ```
 
 英文版与中文版的隔离点：Windows 侧 `APP_ID=DouyaHtmlStudioEN`、主程序 `DouyaHtmlStudioEN.exe`、安装目录 `Programs\Douya HTML Studio`、草稿目录 `%LOCALAPPDATA%\DouyaHtmlStudioEN`；Android 侧包名加 `.en`、label 为 `Douya HTML Studio`、导出目录为「下载/Douya HTML Studio」。
@@ -360,7 +360,7 @@ node test.js
 $env:DOUYA_TEST_APP='app-en'; $env:DOUYA_TEST_PORT='8900'; $env:DOUYA_TEST_CJK='1'
 node test.js
 
-# 桌面版 v3.1.0 新功能：33 项（吸附与辅助线标签、30 步历史、保存时间、深色模式、
+# 桌面版 v4.0.0 新功能：33 项（吸附与辅助线标签、30 步历史、保存时间、深色模式、
 #              6 套模板、轮播图、三档预览、导出确认、界面中英切换、Alt 临时关闭吸附）
 node test-v31.js
 
@@ -377,6 +377,9 @@ node mobile-test.js
 # 英文版安卓前端：同上 21 项 + 「界面无中文残留」，共 22 项
 $env:DOUYA_TEST_WWW='www-en'; $env:DOUYA_TEST_PORT='8894'; $env:DOUYA_TEST_CJK='1'
 node mobile-test.js
+
+# v4.0.0 新功能：11 项（表格 / 进度条 / 标签、8px 网格吸附、导出 SEO meta）
+node test-v4.js
 
 # 安卓版布局：5 种屏幕（360×640 / 390×844 / 412×915 / 横屏 844×390 / 平板 768×1024）
 node resp-check.js

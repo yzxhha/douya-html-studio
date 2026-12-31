@@ -11,7 +11,7 @@ import subprocess
 
 APP_ID = "DouyaHtmlStudio"
 APP_NAME = "豆芽HTML编辑器"
-VERSION = "3.1.0"
+VERSION = "4.0.0"
 PUBLISHER = "豆芽 Studio"
 EXE_NAME = "DouyaHtmlStudio.exe"
 UNINSTALL_NAME = "Uninstall.exe"

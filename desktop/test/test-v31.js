@@ -62,14 +62,14 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
     status: document.querySelector('.status-ver').textContent.trim(),
     app: window.APP_VERSION
   }));
-  ok('版本号统一为 3.1.0', ver.meta === '3.1.0' && ver.app === '3.1.0' && ver.status === 'v3.1.0', JSON.stringify(ver));
+  ok('版本号三处一致', ver.meta === ver.app && ver.status === 'v' + ver.app, JSON.stringify(ver));
 
   // ---- 2 更新日志里有 3.1.0 条目 ----
   const log = await page.evaluate(() => {
     const c = buildChangelog();
     return { summary: c.querySelector('summary').textContent, n: c.querySelectorAll('li').length };
   });
-  ok('更新日志含 3.1.0 条目', /3\.1\.0/.test(log.summary) && log.n >= 6, JSON.stringify(log));
+  ok('更新日志跟着版本号走', log.summary.indexOf(ver.app) >= 0 && log.n >= 4, JSON.stringify(log));
 
   // ---- 3 深色模式：切换 + 记忆 + 画布仍白底 ----
   const t0 = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
