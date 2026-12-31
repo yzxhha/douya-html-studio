@@ -1,0 +1,19 @@
+# Cloudflare Worker 配置：豆芽 HTML Studio 的 GitHub OAuth 中转代理
+# 只做授权码兑换，不持久化 access_token
+
+# Worker 名称：会出现在 https://<name>.<你的子域>.workers.dev
+name = "douya-oauth-proxy"
+
+# 入口文件：ES Module 格式（export default { fetch }），无需 build 步骤
+main = "worker.js"
+
+# 运行时兼容日期：决定可用的 Workers API 与行为，建议保持为部署前一个月内的日期
+compatibility_date = "2025-01-15"
+
+# 可选：绑定自定义域名（先把域名接入 Cloudflare，再打开下面两行）
+# routes = [{ pattern = "oauth.example.com", custom_domain = true }]
+
+# 可选：日志与指标。注意请求 URL 会含一次性 code，本代码从不记录 token；
+# 若不想让 code 出现在日志里，保持关闭即可。
+# [observability]
+# enabled = true

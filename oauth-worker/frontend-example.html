@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>豆芽 HTML Studio · GitHub 授权对接示例</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #1b1d22; color: #e6e6e6;
+         font: 14px/1.6 "Microsoft YaHei UI", system-ui, sans-serif; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.hint { color: #9aa0aa; margin: 0 0 16px; }
+  .card { background: #24262c; border: 1px solid #33363d; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  label { display: block; color: #b9c0ca; margin: 10px 0 4px; font-size: 13px; }
+  input, textarea { width: 100%; box-sizing: border-box; background: #1b1d22; color: #e6e6e6;
+                    border: 1px solid #3a3e46; border-radius: 6px; padding: 8px 10px; font: inherit; }
+  textarea { min-height: 90px; font-family: Consolas, monospace; font-size: 12px; }
+  button { background: #2f6fed; color: #fff; border: 0; border-radius: 6px;
+           padding: 9px 16px; font: inherit; cursor: pointer; margin-top: 12px; }
+  button.ghost { background: #33363d; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  #log { white-space: pre-wrap; background: #14161a; border-radius: 6px; padding: 12px;
+         min-height: 60px; font-family: Consolas, monospace; font-size: 12px; color: #8ee08e; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .row > div { flex: 1 1 220px; }
+  code { background: #2c2f36; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<h1>GitHub 一键授权 · 前端对接示例</h1>
+<p class="hint">token 只存在内存变量里，刷新页面即消失；不写 localStorage / sessionStorage / Cookie。</p>
+
+<div class="card">
+  <div><b>当前状态：</b><span id="status">未授权</span></div>
+  <button id="btn-auth">一键授权 GitHub</button>
+  <button id="btn-forget" class="ghost">清除内存中的 token</button>
+</div>
+
+<div class="card">
+  <label>owner（账号/组织）</label>
+  <input id="owner" placeholder="yzxhha">
+  <label>repository</label>
+  <input id="repo" placeholder="my-site">
+  <label>文件路径</label>
+  <input id="path" value="index.html">
+  <label>分支</label>
+  <input id="branch" value="main">
+  <label>HTML 内容</label>
+  <textarea id="content">&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;body&gt;&lt;h1&gt;Hello from Douya HTML Studio&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;</textarea>
+  <button id="btn-push">推送到 GitHub（PUT /contents）</button>
+</div>
+
+<div class="card">
+  <label>日志</label>
+  <div id="log">等待操作…</div>
+</div>
+
+<script>
+/* ==================================================================
+ * 1. 配置区
+ * ================================================================== */
+// 把这里换成你自己的 Worker 地址（不带结尾斜杠）
+const WORKER_BASE = 'https://douya-oauth-proxy.your-subdomain.workers.dev';
+
+/* ==================================================================
+ * 2. token 只放在内存里（模块级变量）
+ *    —— 页面刷新/关掉就没了，避免被 XSS 脚本从 localStorage 里顺走
+ * ================================================================== */
+let accessToken = null;
+let currentLogin = '';
+
+const $ = (id) => document.getElementById(id);
+const log = (msg) => { $('log').textContent = `${new Date().toLocaleTimeString()}  ${msg}\n` + $('log').textContent; };
+
+function setStatus() {
+  $('status').textContent = accessToken
+    ? `已授权${currentLogin ? '：' + currentLogin : ''}`
+    : '未授权';
+}
+
+/* ==================================================================
+ * 3. 触发授权：直接跳转 Worker 的 /auth，它会把带签名的 state 带上
+ * ================================================================== */
+$('btn-auth').addEventListener('click', () => {
+  // 可传 redirect_uri 覆盖默认值，一般留空（默认 Worker 自身 /callback）
+  window.location.href = `${WORKER_BASE}/auth`;
+});
+
+$('btn-forget').addEventListener('click', () => {
+  accessToken = null;
+  currentLogin = '';
+  setStatus();
+  log('已清除内存中的 token');
+});
+
+/* ==================================================================
+ * 4. 页面加载时解析 fragment，取出 token，并立刻从地址栏抹掉
+ *    —— history.replaceState 之后，token 不会留在浏览历史里
+ * ================================================================== */
+function readTokenFromFragment() {
+  if (!window.location.hash) return;
+  const params = new URLSearchParams(window.location.hash.slice(1));
+  const token = params.get('token');
+  if (!token) return;
+
+  accessToken = token;                       // 只进内存
+  currentLogin = params.get('login') || '';
+  history.replaceState(null, '', window.location.pathname + window.location.search);
+  setStatus();
+  log(`授权成功，已拿到 token（前 4 位：${token.slice(0, 4)}…），如需查看请在内存中断点，勿打印完整 token`);
+}
+
+readTokenFromFragment();
+setStatus();
+
+/* ==================================================================
+ * 5. 拿到 token 之后调用 GitHub API：创建/更新文件
+ *    PUT /repos/{owner}/{repo}/contents/{path}
+ *    文件已存在时必须带 sha，所以先 GET 查一次
+ * ================================================================== */
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = '';
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary);
+}
+
+async function pushFile({ owner, repo, path, content, branch, message }) {
+  if (!accessToken) throw new Error('尚未授权');
+
+  const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path
+    .split('/')
+    .map(encodeURIComponent)
+    .join('/')}`;
+
+  const headers = {
+    Authorization: `Bearer ${accessToken}`,   // OAuth token 用 Bearer 或 token 都可以
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+
+  // 先查 sha：404 说明是新建文件，200 说明要覆盖更新
+  let sha;
+  const head = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+  if (head.status === 200) {
+    const info = await head.json();
+    sha = info.sha;
+  } else if (head.status !== 404) {
+    throw new Error(`读取文件失败：HTTP ${head.status}`);
+  }
+
+  const body = {
+    message: message || `Update ${path} from Douya HTML Studio`,
+    content: utf8ToBase64(content),
+    branch,
+  };
+  if (sha) body.sha = sha;
+
+  const res = await fetch(apiUrl, {
+    method: 'PUT',
+    headers: { ...headers, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || `写入失败：HTTP ${res.status}`);
+  return data;
+}
+
+$('btn-push').addEventListener('click', async () => {
+  $('btn-push').disabled = true;
+  try {
+    const result = await pushFile({
+      owner: $('owner').value.trim(),
+      repo: $('repo').value.trim(),
+      path: $('path').value.trim(),
+      content: $('content').value,
+      branch: $('branch').value.trim() || 'main',
+      message: 'Update from Douya HTML Studio',
+    });
+    log(`推送成功：${result.commit && result.commit.html_url ? result.commit.html_url : '已提交'}`);
+  } catch (err) {
+    log(`推送失败：${err.message}`);
+  } finally {
+    $('btn-push').disabled = false;
+  }
+});
+</script>
+</body>
+</html>
