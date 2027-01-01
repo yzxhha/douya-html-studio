@@ -371,6 +371,89 @@ var TEMPLATES = [
       }));
       return mkProject('Product launch', els, { minHeight: 940, bgType: 'gradient', bgColor: '#fff7f0', bgColor2: '#ffe3d0', bgAngle: 160, theme: 'sunset', accent: '#c2562a' });
     }
+  },
+  {
+    id: 'pricingPage',
+    name: 'Pricing',
+    desc: 'Three pricing tiers, customer quotes, an FAQ accordion and a footer',
+    icon: 'pricing',
+    thumbBg: '#eef4ff',
+    build: function () {
+      var els = [];
+      els.push(TE('badge', 88, 64, 150, 32, { text: 'Clear pricing', badgeBg: '#e7f0ff', badgeColor: '#1d5b8f', fontSize: 13 }, A('fadeUp')));
+      els.push(TE('text', 88, 112, 820, 76, {
+        text: 'Pick a tier,<br>we handle the rest', fontSize: 42, fontWeight: 800, color: '#111827', lineHeight: 1.25
+      }, A('fadeUp', 60)));
+      els.push(TE('text', 88, 208, 700, 44, {
+        text: 'Every tier exports a complete HTML file with no watermark, and you can switch tiers whenever you like.', fontSize: 16, color: '#4b5563'
+      }, A('fadeUp', 120)));
+      els.push(TE('pricing', 88, 280, 1024, 330, {
+        tiers: 'Starter|0|forever|1 page;core modules;unlimited exports\nPro|99|per year|10 pages;all 34 modules;priority support\nTeam|299|per year|unlimited pages;multiplayer;dedicated advisor',
+        featured: 1, fontSize: 14
+      }, A('fadeUp', 180)));
+      els.push(TE('review', 88, 660, 480, 180, {
+        stars: 5, text: 'Opening the app to publishing took half an hour, and the export was a single file.',
+        author: 'Chen Xiaoman', role: 'Freelance designer', avatarColor: '#1d5b8f', fontSize: 15
+      }, A('fadeUp', 80)));
+      els.push(TE('review', 616, 660, 496, 180, {
+        stars: 5, text: 'Nobody on the team had to install anything — we just opened the page and edited together.',
+        author: 'Zhou Li', role: 'Head of marketing', avatarColor: '#c2477a', fontSize: 15
+      }, A('fadeUp', 160)));
+      els.push(TE('text', 88, 904, 700, 44, {
+        text: 'Frequently asked', fontSize: 30, fontWeight: 700, color: '#111827'
+      }, A('fadeUp')));
+      els.push(TE('accordion', 88, 956, 1024, 240, {
+        items: 'Can I use it commercially?::Yes. The exported page is yours, with no watermark and no usage limits.\nWill I lose work if I switch computers?::Projects live in your browser, and Save project lets you carry the file with you.\nDoes it need internet?::No. Editing and exporting work fully offline.',
+        fontSize: 15
+      }, A('fadeUp', 100)));
+      els.push(TE('footer', 0, 1236, 1200, 96, {
+        brand: 'Douya Studio', copyright: '© 2027 Douya Studio', links: 'Privacy,Terms,Contact',
+        bgType: 'color', bgColor: '#f4f8ff', footerColor: '#4b5563', fontSize: 14
+      }));
+      return mkProject('Pricing', els, { minHeight: 1332, bgType: 'color', bgColor: '#f7faff', theme: 'ocean', accent: '#1d5b8f' });
+    }
+  },
+  {
+    id: 'aboutPage',
+    name: 'About us',
+    desc: 'Team cards, a timeline, three steps and a contact form',
+    icon: 'team',
+    thumbBg: '#f6f3ff',
+    build: function () {
+      var els = [];
+      els.push(TE('text', 88, 72, 760, 70, {
+        text: 'A small studio,<br>seven years of building websites', fontSize: 40, fontWeight: 800, color: '#1f2937', lineHeight: 1.28
+      }, A('fadeUp')));
+      els.push(TE('text', 88, 172, 720, 44, {
+        text: 'We are not a big team, but someone stays with every project from the first draft to launch.', fontSize: 16, color: '#4b5563'
+      }, A('fadeUp', 100)));
+      els.push(TE('team', 88, 260, 1024, 200, {
+        members: 'Alex Chen|Founder\nLi Si|Design\nWang Wu|Frontend\nZhao Liu|Delivery', avatarColor: '#5b3d8f', fontSize: 14
+      }, A('fadeUp', 160)));
+      els.push(TE('text', 88, 520, 700, 44, {
+        text: 'What we have shipped', fontSize: 28, fontWeight: 700, color: '#1f2937'
+      }, A('fadeUp')));
+      els.push(TE('timeline', 88, 574, 480, 240, {
+        items: '2019|Our first full site project\n2022|Started building pages that edit in the browser\n2025|Open-sourced the editor\n2027|Shipped Douya 6.0', fontSize: 14
+      }, A('fadeUp', 80)));
+      els.push(TE('steps', 616, 574, 496, 130, {
+        steps: 'Talk it over\nFirst draft\nIterate until it feels right\nLaunch', fontSize: 14
+      }, A('fadeUp', 140)));
+      els.push(TE('quote', 616, 740, 496, 120, {
+        text: 'We are not good at slide decks; we would rather build the thing and show you.', author: 'Alex Chen', quoteColor: '#cfc4e8', fontSize: 15
+      }, A('fadeUp', 200)));
+      els.push(TE('text', 88, 900, 700, 44, {
+        text: 'Want to talk? Leave a line.', fontSize: 28, fontWeight: 700, color: '#1f2937'
+      }, A('fadeUp')));
+      els.push(TE('form', 88, 954, 480, 300, {
+        fields: 'Name|text\nEmail|email\nMessage|textarea', submitText: 'Send it', formNote: 'We reply within one business day', fontSize: 14
+      }, A('fadeUp', 80)));
+      els.push(TE('footer', 0, 1290, 1200, 96, {
+        brand: 'Douya Studio', copyright: '© 2027 Douya Studio', links: 'Work,Team,Contact',
+        bgType: 'color', bgColor: '#f6f3ff', footerColor: '#4b5563', fontSize: 14
+      }));
+      return mkProject('About us', els, { minHeight: 1386, bgType: 'color', bgColor: '#fbf9ff', theme: 'grape', accent: '#5b3d8f' });
+    }
   }
 ];
 
@@ -383,5 +466,7 @@ var TEMPLATE_EN = {
   portfolio: { name: 'Portfolio', desc: 'Name banner plus three project cards for showing your work.' },
   blog: { name: 'Simple blog', desc: 'Title, post list and dividers. One page is enough to start.' },
   dashboard: { name: 'Metrics dashboard', desc: 'Stat blocks, progress bars and a table for reporting key numbers.' },
-  launch: { name: 'Product launch', desc: 'Badge, big headline, highlight list and a call-to-action button.' }
+  launch: { name: 'Product launch', desc: 'Badge, big headline, highlight list and a call-to-action button.' },
+  pricingPage: { name: 'Pricing page', desc: 'Three tiers, two testimonials, an FAQ accordion and a footer.' },
+  aboutPage: { name: 'About us', desc: 'Team cards, a timeline, three delivery steps and a contact form.' }
 };

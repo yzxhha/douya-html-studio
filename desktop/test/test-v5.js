@@ -53,19 +53,19 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     app: window.APP_VERSION,
     status: document.querySelector('.status-ver').textContent.trim()
   }));
-  ok('版本号三处一致为 5.0.0', ver.meta === '5.0.0' && ver.app === '5.0.0' && ver.status === 'v5.0.0', JSON.stringify(ver));
+  ok('版本号三处一致为 6.0.0', ver.meta === '6.0.0' && ver.app === '6.0.0' && ver.status === 'v6.0.0', JSON.stringify(ver));
 
   // 2 模块库 19 个且含四个新模块
   const mods = await page.evaluate(() => [...document.querySelectorAll('.module-card')].map((c) => c.dataset.type));
-  ok('模块库 19 个并含提示条/数据块/引用/列表',
-    mods.length === 19 && ['alert', 'stat', 'quote', 'list'].every((t) => mods.includes(t)), mods.join(','));
+  ok('模块库 34 个并含提示条/数据块/引用/列表',
+    mods.length === 34 && ['alert', 'stat', 'quote', 'list'].every((t) => mods.includes(t)), mods.join(','));
 
   // 3 模块搜索过滤
   const search = await page.evaluate(async () => {
     const total = document.querySelectorAll('.module-card').length;
     const inp = document.querySelector('#moduleSearch');
-    const first = document.querySelector('.module-card').getAttribute('data-name');
-    const token = first.slice(0, 1);
+    /* 用一个只对应某一个模块的类型名（中英两份名字里都唯一）当搜索词 */
+    const token = 'chart';
     inp.value = token;
     inp.dispatchEvent(new Event('input', { bubbles: true }));
     await new Promise((r) => setTimeout(r, 120));
@@ -232,9 +232,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ids: (window.TEMPLATES || []).map((t) => t.id),
     en: Object.keys(window.TEMPLATE_EN || {})
   }));
-  ok('模板库 8 套并含数据看板/新品发布页',
-    tpl.n === 8 && tpl.ids.includes('dashboard') && tpl.ids.includes('launch') &&
-    tpl.en.includes('dashboard') && tpl.en.includes('launch'), tpl.ids.join(','));
+  ok('模板库 10 套并含数据看板/新品发布页/定价页/关于页',
+    tpl.n === 10 && tpl.ids.includes('dashboard') && tpl.ids.includes('launch') &&
+    tpl.ids.includes('pricingPage') && tpl.ids.includes('aboutPage') &&
+    tpl.en.includes('dashboard') && tpl.en.includes('launch') &&
+    tpl.en.includes('pricingPage') && tpl.en.includes('aboutPage'), tpl.ids.join(','));
 
   ok('无控制台错误', errors.length === 0, errors.slice(0, 2).join(' | '));
 

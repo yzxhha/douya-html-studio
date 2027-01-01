@@ -82,6 +82,22 @@ const shot = (page, name) => page.screenshot({ path: path.join(OUT, `${lang}-${n
         await wait(700);
         await shot(page, 'desktop-templates');
 
+        // v6.0.0：定价模板（价格表 / 评价卡 / 折叠面板 / 页脚），左侧模块分类
+        await page.evaluate(() => {
+            const t = (window.TEMPLATES || []).filter((x) => x.id === 'pricingPage')[0];
+            if (t && window.applyTemplate) applyTemplate(t);
+            switchTab('modules');
+        });
+        await wait(900);
+        await shot(page, 'desktop-v6');
+
+        // v6.0.0：多页面站点
+        await page.evaluate(() => { if (window.V6 && V6.openPages) V6.openPages(); });
+        await wait(700);
+        await shot(page, 'desktop-pages');
+        await page.evaluate(() => closeModal());
+        await wait(300);
+
         // 深色模式（画布保持白底）
         await page.evaluate(() => applyTheme('dark'));
         await wait(600);

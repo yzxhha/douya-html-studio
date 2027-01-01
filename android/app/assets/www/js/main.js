@@ -59,19 +59,23 @@ var EXPORT_JS = [
   '})();'
 ].join('\n');
 
-function buildExportHTML() {
-  var p = state.project.page;
-  var title = state.project.title || p.title || '我的网页';
-  var desc = String(state.project.desc || '').trim();
-  var kws = String(state.project.keywords || '').trim();
-  var font = FONTS[p.font || 'system'] || FONTS.system;
+function buildExportHTML(over, minify) {
+  var pg = (over && over.page) || state.project.page;
+  var els = (over && over.elements) || state.project.elements;
+  var title = (over && over.title) || state.project.title || pg.title || '我的网页';
+  var desc = String(((over && over.desc != null) ? over.desc : state.project.desc) || '').trim();
+  var kws = String(((over && over.keywords != null) ? over.keywords : state.project.keywords) || '').trim();
+  var font = FONTS[pg.font || 'system'] || FONTS.system;
+  var accent = pg.accent || themeDef(pg.theme || 'forest').accent;
   var nodes = '';
-  state.project.elements.slice().sort(function (a, b) { return (a.z || 0) - (b.z || 0); })
+  els.slice().sort(function (a, b) { return (a.z || 0) - (b.z || 0); })
     .forEach(function (el) {
       if (el.hidden) return;
       nodes += renderElement(el, { export: true }).outerHTML;
     });
-  var h = pageHeight();
+  var maxBottom = 0;
+  els.forEach(function (el) { if (!el.hidden) maxBottom = Math.max(maxBottom, el.y + el.h); });
+  var h = Math.max(pg.minHeight || 900, Math.ceil(maxBottom + 80));
   var head = '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n' +
     '<meta name="viewport" content="width=device-width,initial-scale=1">\n' +
     '<title>' + escapeText(title) + '</title>\n' +
@@ -82,15 +86,17 @@ function buildExportHTML() {
     '<style>\n' +
     '*,*::before,*::after{box-sizing:border-box}\n' +
     'html,body{margin:0;padding:0}\n' +
-    'body{background:' + pageBg(p) + ';font-family:' + font + ';-webkit-font-smoothing:antialiased;overflow-x:hidden}\n' +
+    'body{background:' + pageBg(pg) + ';font-family:' + font + ';-webkit-font-smoothing:antialiased;overflow-x:hidden}\n' +
     '#da-wrap{position:relative;margin:0 auto}\n' +
-    '.da-page{position:absolute;left:0;top:0;transform-origin:0 0;background:transparent;--da-accent:' + pageAccent() + '}\n' +
+    '.da-page{position:absolute;left:0;top:0;transform-origin:0 0;background:transparent;--da-accent:' + accent + '}\n' +
     RUNTIME_CSS + '\n</style>\n</head>\n<body>\n';
-  var body = '<div id="da-wrap"><div class="da-page da-anim-on" data-theme-id="' + escapeAttr(p.theme || 'forest') +
-    '" style="width:' + p.width + 'px;height:' + h +
+  var body = '<div id="da-wrap"><div class="da-page da-anim-on" data-theme-id="' + escapeAttr(pg.theme || 'forest') +
+    '" style="width:' + pg.width + 'px;height:' + h +
     'px;font-family:' + font + '">' + nodes + '</div></div>\n' +
-    '<script>\n' + EXPORT_JS + '\n<\/script>\n</body>\n</html>';
-  return head + body;
+    '<script>\n' + EXPORT_JS + '\n' + (window.V6 && V6.exportJs ? V6.exportJs() : '') + '\n<\/script>\n</body>\n</html>';
+  var out = head + body;
+  if (minify && window.V6Min) out = V6Min.minify(out);
+  return out;
 }
 
 function download(name, text, mime) {
@@ -110,10 +116,11 @@ function safeName(s) {
   return String(s || '我的网页').replace(/[\\/:*?"<>|]+/g, '_').slice(0, 40) || '我的网页';
 }
 
-function exportHTML() {
-  var html = buildExportHTML();
+function exportHTML(minify) {
+  var html = buildExportHTML(null, minify);
   download(safeName(state.project.title) + '.html', html, 'text/html');
-  toast('已导出网页，双击即可在浏览器打开');
+  if (minify) toast('已导出并压缩，文件 ' + Math.max(1, Math.round(V6Bytes(html) / 1024)) + ' KB');
+  else toast('已导出网页，双击即可在浏览器打开');
 }
 
 function copyHTML() {
@@ -210,6 +217,22 @@ function previewBody(html, opts) {
       return b;
     });
     tb.appendChild(seg);
+    /* v6.0.0：深色预览（只是看一眼深色下长什么样，不影响导出的文件） */
+    var darkBtn = mk('button', 'preview-dark', '深色');
+    darkBtn.type = 'button';
+    darkBtn.title = '用深色阅读模式预览';
+    darkBtn.addEventListener('click', function () {
+      var doc = iframe.contentDocument;
+      if (!doc || !doc.head) return;
+      var old = doc.getElementById('v6-dark-preview');
+      if (old) { old.remove(); darkBtn.classList.remove('active'); return; }
+      var st = doc.createElement('style');
+      st.id = 'v6-dark-preview';
+      st.textContent = 'html,body{background:#0b0f14 !important}.da-page{background:#0b0f14 !important;filter:invert(.9) hue-rotate(180deg)}';
+      doc.head.appendChild(st);
+      darkBtn.classList.add('active');
+    });
+    tb.appendChild(darkBtn);
     body.appendChild(tb);
     body.appendChild(wrap);
     body.style.padding = '0';
@@ -226,14 +249,26 @@ function openPreview() {
   r.modal.style.height = 'min(880px,92vh)';
 }
 
-/* 导出前确认：先看整屏效果，再决定是否保存 */
+/* 导出前确认：先看整屏效果 + 自检清单，再决定是否保存 */
 function openExportConfirm() {
   var html = buildExportHTML();
-  var r = openModal(previewBody(html, { hint: '这就是要导出的文件，确认后保存到本机', cls: 'export-confirm' }), {
+  var issues = (window.V6 && V6.selfCheck) ? V6.selfCheck() : [];
+  var r = openModal(function (body, modal) {
+    previewBody(html, { hint: '这就是要导出的文件，确认后保存到本机', cls: 'export-confirm' })(body, modal);
+    var box = mk('div', 'v6-check');
+    var okAll = !issues.length;
+    box.innerHTML = '<div class="v6-check-head">' + (okAll ? '✓ 导出前自检没有发现问题' : '导出前自检：' + issues.length + ' 条建议') + '</div>' +
+      (okAll ? '' : '<ul>' + issues.map(function (it) {
+        return '<li class="' + (it.level === 'error' ? 'err' : 'warn') + '">' + escapeText(it.text) + '</li>';
+      }).join('') + '</ul>') +
+      (okAll ? '' : '<p class="v6-check-tip">这些提示不影响导出，可以改完再导，也可以直接导出。</p>');
+    body.insertBefore(box, body.firstChild);
+  }, {
     title: '导出前确认', width: 'min(1280px,94vw)',
     footer: [
       { label: '返回编辑', onClick: closeModal },
-      { label: '确认导出', primary: true, onClick: function () { closeModal(); exportHTML(); } }
+      { label: '压缩后导出', onClick: function () { closeModal(); exportHTML(true); } },
+      { label: '确认导出', primary: true, onClick: function () { closeModal(); exportHTML(false); } }
     ]
   });
   r.modal.style.height = 'min(880px,92vh)';
@@ -353,6 +388,8 @@ function newPage() {
   pushHistory();
   state.project = newProject('我的网页');
   state.selectedId = null;
+  state.selectedIds = [];
+  if (window.V6 && V6.ensurePages) V6.ensurePages(state.project);
   renderPage(); buildPanel(); refreshLayers(); save();
   toast('已新建空白页面');
 }
@@ -374,6 +411,8 @@ function openProjectFile() {
         pushHistory();
         state.project = migrate(p);
         state.selectedId = null;
+        state.selectedIds = [];
+        if (window.V6 && V6.ensurePages) V6.ensurePages(state.project);
         renderPage(); buildPanel(); refreshLayers(); save();
         toast('项目已打开');
       } catch (e) {
@@ -400,6 +439,7 @@ function wireTopbar() {
       else if (act === 'export') openExportConfirm();
       else if (act === 'theme') toggleTheme();
       else if (act === 'palette') openThemeGallery();
+      else if (act === 'pages') { if (window.V6 && V6.openPages) V6.openPages(); }
       else if (act === 'lang') toggleLang();
       else if (act === 'help') openGuide();
       else if (act === 'project-save') saveProjectFile();
@@ -452,14 +492,20 @@ function wireKeyboard() {
       return;
     }
     if (mod && (key === 'e' || key === 'E')) { e.preventDefault(); exportHTML(); return; }
+    if (mod && key === '0') { e.preventDefault(); fitZoom(); return; }
+    if (mod && key === '1') { e.preventDefault(); setZoom(1); return; }
+    if (mod && (key === '=' || key === '+')) { e.preventDefault(); setZoom(state.zoom + 0.1); return; }
+    if (mod && key === '-') { e.preventDefault(); setZoom(state.zoom - 0.1); return; }
     if (typing) return;
 
     if (mod && (key === 'c' || key === 'C')) {
+      if (window.V6 && V6.copySelection) { V6.copySelection(); return; }
       var el = findEl(state.selectedId);
       if (el) { clipboard = JSON.parse(JSON.stringify(el)); toast('已复制元素'); }
       return;
     }
     if (mod && (key === 'v' || key === 'V')) {
+      if (window.V6 && V6.pasteSelection) { e.preventDefault(); V6.pasteSelection(); return; }
       if (!clipboard) return;
       e.preventDefault();
       pushHistory();
@@ -474,8 +520,15 @@ function wireKeyboard() {
       return;
     }
     if (mod && (key === 'd' || key === 'D')) { e.preventDefault(); duplicateElement(); return; }
+    if (mod && (key === 'g' || key === 'G')) {
+      e.preventDefault();
+      if (window.V6 && V6.groupSelection) V6.groupSelection(e.shiftKey);
+      return;
+    }
 
     if (key === 'Delete' || key === 'Backspace') {
+      var many = state.selectedIds && state.selectedIds.length > 1;
+      if (many && window.V6 && V6.deleteSelection) { e.preventDefault(); V6.deleteSelection(); return; }
       if (state.selectedId) { e.preventDefault(); deleteElement(); }
       return;
     }
@@ -550,6 +603,7 @@ function init() {
   injectRuntimeCss();
   bootTheme();
   state.project = loadProject();
+  if (window.V6 && V6.ensurePages) V6.ensurePages(state.project);
   state.grid = false;
   state.ready = true;
 
@@ -565,6 +619,7 @@ function init() {
   updateHistoryButtons();
   fitZoom();
   updateStatus();
+  if (window.V6 && V6.boot) V6.boot();
 
   var firstRun = !LS.get('douya_guide_seen');
   if (firstRun && state.project.elements.length === 0) {

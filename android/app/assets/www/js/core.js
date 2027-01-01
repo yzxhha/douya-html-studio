@@ -81,11 +81,25 @@ function svgIcon(name, size) {
   var d = ICON_PATHS[name] || ICON_PATHS.artboard;
   return '<svg class="ic" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + d + '</svg>';
 }
+/* v6.0.0：图标库补充的图标合并进来（模块与界面按钮共用） */
+if (window.V6 && V6.icons) {
+  Object.keys(V6.icons).forEach(function (k) {
+    if (!ICON_PATHS[k]) ICON_PATHS[k] = V6.icons[k];
+  });
+}
 
 /* ---------- 更新日志（帮助弹窗里以可折叠区块展示，桌面端与手机端共用） ---------- */
 /* 版本号单一来源：改版本时只改这里，索引页 meta、状态栏、帮助弹窗都读它 */
-var APP_VERSION = '5.0.0';
+var APP_VERSION = '6.0.0';
 
+var CHANGELOG_V60 = [
+  '新增 15 个模块：图表、代码块、选项卡、折叠面板、倒计时、评价卡、价格表、团队卡、步骤条、表单组、二维码、时间线、页脚、回到顶部、图标库，模块总数到 34 个',
+  '编辑器能力：框选多选、对齐与等距分布、成组、图层拖拽改层级、历史步骤面板、标尺与辅助线、画布缩放快捷键',
+  '视觉：10 套主题之外可以保存「我的主题」并导入导出、质感预设、动效预设、深色预览、图标库 80+ 图标',
+  '导出：多页面站点导出 ZIP、HTML 瘦身压缩、导出前自检、项目文件另存与打开、草稿快照、部署指引',
+  '图片可以直接粘贴或拖进画布，自动转成内嵌数据，导出仍是一个文件',
+  '撤销 30 步、深色界面、轮播、平板预览、中英切换、SEO 字段、19 个老模块全部保留'
+];
 var CHANGELOG_V50 = [
   '新增 4 个模块：提示条、数据块、引用、列表，模块总数到 19 个，导出仍是零依赖单文件',
   '按钮新增 6 种预设样式：实心、描边、柔色、幽灵、文字链、胶囊，点一下整套配色与圆角就位',
@@ -104,7 +118,7 @@ var CHANGELOG_V31 = [
   '编辑器界面支持中英即时切换（词典见 js/i18n-dict.js），不影响画布内容与导出结果',
   '状态栏显示上次自动保存的时间'
 ];
-var CHANGELOG_V3 = CHANGELOG_V50.slice();
+var CHANGELOG_V3 = CHANGELOG_V60.slice();
 
 function buildChangelog() {
   var log = document.createElement('details');
@@ -277,6 +291,13 @@ var TYPE_META = {
   divider: { icon: 'divider', name: '分隔线' },
   html: { icon: 'html', name: 'HTML代码' }
 };
+/* v6.0.0：合并新增模块（定义在 js/v6-modules.js） */
+if (window.V6 && V6.modules) {
+  V6.modules.forEach(function (m) {
+    MODULES.push({ type: m.type, icon: m.icon, name: m.name });
+    TYPE_META[m.type] = { icon: m.icon, name: m.name };
+  });
+}
 var FLEX_TYPES = { text: 1, button: 1, icon: 1, input: 1, nav: 1 };
 
 /* ---------- 运行时样式（编辑器预览与导出共用，保证所见即所得） ---------- */
@@ -342,6 +363,8 @@ var RUNTIME_CSS = [
   '.da-anim-on .da-el[data-trigger="scroll"].da-in{opacity:1}',
   '.da-anim-on .da-el[data-trigger="load"],.da-anim-on .da-el[data-trigger="scroll"].da-in,.da-anim-on .da-el[data-trigger="click"].da-clicked,.da-anim-on .da-el[data-trigger="hover"]:hover{animation-name:var(--da-name);animation-duration:var(--da-dur,700ms);animation-delay:var(--da-delay,0ms);animation-timing-function:var(--da-ease,ease);animation-fill-mode:both;animation-iteration-count:var(--da-iter,1)}'
 ].join('\n');
+/* v6.0.0：新模块的运行期样式追加在后面，编辑器与导出共用 */
+if (window.V6 && V6.css) RUNTIME_CSS += '\n' + V6.css;
 
 function injectRuntimeCss() {
   var st = document.createElement('style');
@@ -354,6 +377,7 @@ function injectRuntimeCss() {
 var state = {
   project: null,
   selectedId: null,
+  selectedIds: [],
   zoom: 1,
   grid: false,
   gridStep: 8,
@@ -372,7 +396,7 @@ function baseProps() {
     color: '#111827', fontSize: 16, fontWeight: 400, lineHeight: 1.5, letterSpacing: 0,
     fontFamily: 'system', align: 'left', valign: 'top',
     radius: 0, borderWidth: 0, borderColor: '#e5e7eb', shadow: 'none', opacity: 1, padding: 0,
-    btnStyle: 'solid'
+    btnStyle: 'solid', blur: 0
   };
 }
 function defaultAnim() {
@@ -472,6 +496,14 @@ function createElement(type, x, y) {
     default:
       p.text = '文字';
   }
+  /* v6.0.0：新模块的默认尺寸与属性由 js/v6-modules.js 提供 */
+  if (window.V6 && V6.create && V6.create[type]) {
+    var v6out = V6.create[type](p, pageAccent());
+    if (v6out) {
+      if (v6out.size) size = v6out.size;
+      if (v6out.props) p = v6out.props;
+    }
+  }
   var maxZ = 0;
   state.project.elements.forEach(function (e) { maxZ = Math.max(maxZ, e.z || 0); });
   return {
@@ -547,6 +579,14 @@ function applyStyles(node, el) {
   s.alignItems = p.valign === 'center' ? 'center' : (p.valign === 'bottom' ? 'flex-end' : 'flex-start');
   s.justifyContent = 'flex-start';
   s.overflow = (el.type === 'image' || el.type === 'video') ? 'hidden' : 'visible';
+  /* v6.0.0：玻璃质感用的背景模糊（导出时同样带上） */
+  if (p.blur) {
+    s.backdropFilter = 'blur(' + p.blur + 'px)';
+    s.webkitBackdropFilter = 'blur(' + p.blur + 'px)';
+  } else {
+    s.backdropFilter = '';
+    s.webkitBackdropFilter = '';
+  }
   s.cursor = (el.locked ? 'not-allowed' : '');
 }
 
@@ -665,6 +705,11 @@ function buildInner(node, el, opts) {
       html = '<div style="width:100%' + (opts.export ? '' : ';pointer-events:none') + '">' + (p.code || '') + '</div>';
       break;
     default:
+      /* v6.0.0：新增模块的渲染交给 js/v6-modules.js */
+      if (window.V6 && V6.build && V6.build[el.type]) {
+        V6.build[el.type](node, el, opts);
+        return;
+      }
       html = '';
   }
   node.innerHTML = html;
@@ -869,7 +914,7 @@ function pushHistory(tag) {
   var now = Date.now();
   if (tag && lastHistory.tag === tag && (now - lastHistory.time) < 900) { lastHistory.time = now; return; }
   lastHistory = { tag: tag || null, time: now };
-  hist.undo.push(JSON.stringify(state.project));
+  hist.undo.push({ snap: JSON.stringify(state.project), label: tag || '', t: now });
   if (hist.undo.length > 30) hist.undo.shift();  /* 30 步足够，长期编辑不涨内存 */
   hist.redo.length = 0;
   updateHistoryButtons();
@@ -878,18 +923,21 @@ function updateHistoryButtons() {
   var u = $('#btnUndo'), r = $('#btnRedo');
   if (u) u.disabled = hist.undo.length === 0;
   if (r) r.disabled = hist.redo.length === 0;
+  if (window.V6 && V6.onHistoryChange) V6.onHistoryChange();
 }
 function undo() {
   if (!hist.undo.length) return;
-  hist.redo.push(JSON.stringify(state.project));
-  state.project = JSON.parse(hist.undo.pop());
+  var cur = hist.undo.pop();
+  hist.redo.push({ snap: JSON.stringify(state.project), label: cur.label, t: Date.now() });
+  state.project = JSON.parse(cur.snap);
   afterHistory();
   toast('已撤销');
 }
 function redo() {
   if (!hist.redo.length) return;
-  hist.undo.push(JSON.stringify(state.project));
-  state.project = JSON.parse(hist.redo.pop());
+  var cur = hist.redo.pop();
+  hist.undo.push({ snap: JSON.stringify(state.project), label: cur.label, t: Date.now() });
+  state.project = JSON.parse(cur.snap);
   afterHistory();
   toast('已重做');
 }
@@ -906,6 +954,8 @@ function afterHistory() {
 /* ---------- 选择 ---------- */
 function select(id) {
   state.selectedId = id || null;
+  state.selectedIds = id ? [id] : [];
+  if (window.V6 && V6.clearRings) V6.clearRings();
   updateSelectionUI();
   buildPanel();
   refreshLayers();

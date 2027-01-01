@@ -27,8 +27,8 @@ if (-not (Test-Path $PLATFORM)) { throw "missing platforms;android-34 ($PLATFORM
 $env:PATH = (Join-Path $env:JAVA_HOME 'bin') + ';' + $env:PATH
 
 $proj = $PSScriptRoot
-$VERSION = '5.0.0'
-$VERSION_CODE = 510
+$VERSION = '6.0.0'
+$VERSION_CODE = 600
 $app = Join-Path $proj 'app'
 $out = Join-Path $proj 'build-en'
 $res = Join-Path $app 'res'

@@ -16,8 +16,8 @@
 
 | 平台 | 中文版 | English edition |
 | --- | --- | --- |
-| Windows 10/11 | [豆芽HTML编辑器 v5.0.0 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v5.0.0/douya-html-studio-5.0.0-windows-setup.exe) | [Douya HTML Studio v5.0.0 Setup](https://github.com/yzxhha/douya-html-studio/releases/download/v5.0.0/douya-html-studio-5.0.0-en-windows-setup.exe) |
-| Android 7.0+ | [豆芽HTML编辑器 v5.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v5.0.0/douya-html-studio-5.0.0-android.apk) | [Douya HTML Studio v5.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v5.0.0/douya-html-studio-5.0.0-en-android.apk) |
+| Windows 10/11 | [豆芽HTML编辑器 v6.0.0 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v6.0.0/douya-html-studio-6.0.0-windows-setup.exe) | [Douya HTML Studio v6.0.0 Setup](https://github.com/yzxhha/douya-html-studio/releases/download/v6.0.0/douya-html-studio-6.0.0-en-windows-setup.exe) |
+| Android 7.0+ | [豆芽HTML编辑器 v6.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v6.0.0/douya-html-studio-6.0.0-android.apk) | [Douya HTML Studio v6.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v6.0.0/douya-html-studio-6.0.0-en-android.apk) |
 
 Windows 安装程序：双击 → 选安装位置 → 下一步，自动建桌面快捷方式，带卸载器。Android：手机扫码/传输后安装，允许「安装未知来源应用」即可。
 
@@ -25,13 +25,27 @@ The English edition is a **separate app**, not a language switch: it installs to
 
 全部版本见 [Releases](https://github.com/yzxhha/douya-html-studio/releases)。
 
-> **装过 v1.0.x 的安卓用户请先卸载旧版再装 5.0.0**：v1.0.x 的 APK 里资源路径是坏的（打开只显示 `Not Found`，见 [issue #1](https://github.com/yzxhha/douya-html-studio/issues/1)），而且签名密钥与 3.x 不同，直接覆盖安装会报「签名冲突」。
+> **装过 v1.0.x 的安卓用户请先卸载旧版再装 6.0.0**：v1.0.x 的 APK 里资源路径是坏的（打开只显示 `Not Found`，见 [issue #1](https://github.com/yzxhha/douya-html-studio/issues/1)），而且签名密钥与 3.x 不同，直接覆盖安装会报「签名冲突」。
 
 > 两个安装包都没有做代码签名：Windows 首次运行可能提示 SmartScreen（点「更多信息 → 仍要运行」），Android 会提示「未知来源」。源码就在这里，介意的话可以自己按下面的步骤编译。
 
 ---
 
 ## 更新日志
+
+### v6.0.0（2027-01-01）· 按钮更多、主题更多，能做成整站
+
+- **新增 15 个模块**：图表（按你填的数字画内联 SVG）、价格表、选项卡、折叠面板、倒计时、评价卡、团队、步骤条、表单、二维码、时间线、页脚、回到顶部、图标库、代码块。模块总数 34 个，导出依然是零依赖单文件 —— 图表是 SVG、二维码是在浏览器里真算出来的 Version-3 矩阵、选项卡与折叠全靠 CSS。
+- **模块库分分类**：全部 / 布局 / 内容 / 数据 / 交互，外加一个能搜全部 34 个的搜索框。
+- **多选与排版工具**：按住 `Shift` 点元素、或在空白处拖一个框，就能多选；然后左 / 中 / 右 / 上 / 中 / 下对齐、等距分布、`Ctrl+G` 成组、整组复制粘贴。图层列表里可以直接拖行改层级。
+- **能看见的历史**：历史面板按名字列出最近的操作（「添加了图表」「移动了按钮」），点一下回到那一步；底层还是那 30 步快照，状态栏会显示还能撤销几步，**更多**菜单里有快捷键说明。
+- **标尺与辅助线**：从顶部 / 左侧标尺拖出参考线，元素会自动吸附，双击参考线删除；不想占地方可以在**更多**菜单里关掉标尺。
+- **草稿快照**：给当前画布存一个名字，最多 10 个，改坏了随时回滚。
+- **我的主题**：在 10 套预设上改颜色字体，存成自己的主题，和预设一起出现在主题库；可导出成 JSON 拿到另一台机器导入。
+- **多页面站点**：页面可新增、复制、改名、删除，各自独立；可以单独加一个 390 宽的手机版页面；「导出整站 ZIP」会把 `index.html`、`page-2.html`… 连同互跳链接一起打包。
+- **导出更稳**：导出前先跑一遍自检（空文字、图片没选文件或地址、元素跑出画布、页面标题为空），确认弹窗里能切深色底看对比度，还能选「压缩后导出」（去空白，通常小 10~20%，打开效果一样），导出后给一条「把网页发到网上」的落地说明。
+- **新增两套模板**：定价与报价（三档价格表 + 评价 + 常见问题折叠）、关于我们（团队 + 时间线 + 步骤 + 联系表单），模板总数 10 套。
+- 版本号统一到 `6.0.0`（`versionCode=600`），四套安装包重建。
 
 ### v5.0.0（2026-12-31）· 更多模块、更多主题
 
@@ -60,7 +74,7 @@ The English edition is a **separate app**, not a language switch: it installs to
 - **吸附有名字了**：拖到距页面中线 / 三分点 5px 内会出现参考线，并标出「居中」「三分点」；按住 `Alt` 拖动可临时关掉吸附。
 - **新增轮播图模块**：一行文字就是一屏（最多 6 屏），导出物里靠 CSS `scroll-snap` 实现，唯一的脚本是一个 90ms 防抖的小圆点指示器 —— 依然零依赖、不需要图床。
 - **预览分三档 + 导出前确认**：预览可在电脑 / 平板（768）/ 手机宽度之间切；点「导出网页」先弹整屏真实导出效果，看过再保存。
-- **中文版界面可在顶栏切换中 / 英**：558 条运行期词典由 `tools/i18n` 的同一批翻译文件生成，只替换界面文字与 `title` / `placeholder` / `aria-label`，绝不碰画布和导出内容；英文版仍是独立安装包（且英文包里这份词典是空的）。
+- **中文版界面可在顶栏切换中 / 英**：1085 条运行期词典由 `tools/i18n` 的同一批翻译文件生成，只替换界面文字与 `title` / `placeholder` / `aria-label`，绝不碰画布和导出内容；英文版仍是独立安装包（且英文包里这份词典是空的）。
 - 版本号统一到 `3.1.0`（`AndroidManifest` 的 `versionCode=310`、安装包文件属性、安装向导标题、安卓 `versionName` 全部同步），四套安装包重建。
 - 测试：桌面中文 18 项 + 新增功能 33 项、桌面英文 19 项 + 27 项、安卓中文 21 项、安卓英文 22 项、安卓布局 5 项，全部通过。
 
@@ -117,9 +131,17 @@ The English edition is a **separate app**, not a language switch: it installs to
 
 ![属性面板](docs/screenshots/desktop-panel.png)
 
-模板库（6 个内置模板，点一下套用到画布）：
+模板库（10 个内置模板，点一下套用到画布）：
 
 ![模板库](docs/screenshots/desktop-templates.png)
+
+定价模板：价格表 / 评价卡 / 折叠面板，左侧是模块分类，画布上有标尺：
+
+![定价模板与模块分类](docs/screenshots/desktop-v6.png)
+
+多页面站点：新增 390 宽手机版页面，或直接导出整站 ZIP：
+
+![页面与站点](docs/screenshots/desktop-pages.png)
 
 深色模式（界面变暗，画布仍然是白底）：
 
@@ -149,9 +171,17 @@ Properties panel after selecting an element:
 
 ![English properties panel](docs/screenshots/en-desktop-panel.png)
 
-Template library (6 built-in templates, one click to apply):
+Template library (10 built-in templates, one click to apply):
 
 ![English template library](docs/screenshots/en-desktop-templates.png)
+
+Pricing template with module categories and rulers:
+
+![English pricing template](docs/screenshots/en-desktop-v6.png)
+
+Pages dialog: add a 390 px phone page or export the whole site as a ZIP:
+
+![English pages dialog](docs/screenshots/en-desktop-pages.png)
 
 Dark editor theme (the canvas stays white):
 
@@ -177,21 +207,28 @@ Android edition (canvas on top, module bar at the bottom, properties panel slidi
 
 **编辑**
 
-- 15 种模块：标题文字、正文、按钮、图片、卡片、形状/色块、输入框、导航条、图标、轮播图、表格、进度条、标签、分隔线、HTML 片段
-- 拖拽摆放，距页面中线 / 三分点 5px 内自动吸附，参考线会标出「居中」或「三分点」；打开网格后拖动按 8px 对齐；按住 `Alt` 拖动可临时关闭吸附；方向键 1px 微调
+- 34 种模块：标题文字、正文、按钮、图片、卡片、形状/色块、输入框、导航条、图标、轮播图、表格、进度条、标签、提示条、数据块、引用、列表、分隔线、HTML 片段，加上图表、价格表、选项卡、折叠面板、倒计时、评价卡、团队、步骤条、表单、二维码、时间线、页脚、回到顶部、图标库、代码块
+- 模块库分「全部 / 布局 / 内容 / 数据 / 交互」五类，顶部还有跨全部 34 个的搜索框
+- 拖拽摆放，距页面中线 / 三分点 5px 内自动吸附，参考线会标出「居中」或「三分点」；打开网格后按 4 / 8 / 16px 步长对齐；按住 `Alt` 拖动可临时关闭吸附；方向键 1px 微调
+- 顶部与左侧标尺，可拖出参考线放在任意位置，元素吸附参考线，双击参考线删除
 - 八向缩放手柄（手机端只留四角，元素太小自动隐藏，避免挡住拖动）
-- 双击直接在画布上改文字（`contenteditable`，所见即所得）
-- 图层列表：重命名、显示/隐藏、锁定、上下调层级
+- 双击直接在画布上改文字（`contenteditable`，所见即所得）；剪贴板里的图片可直接粘贴到画布
+- 多选（`Shift` 点选 / 空白处框选）后：六个方向对齐、等距分布、成组、整组复制粘贴与删除
+- 图层列表：重命名、显示/隐藏、锁定、上下调层级、拖行重排，支持多选
+- 历史面板：按名字列出最近的操作，点一下回到那一步；底层仍是 30 步撤销栈
 - 撤销 / 重做 30 步（存整页快照，一次拖动只记一条）、复制元素、删除、清空
 - 每次改动自动保存到 localStorage，状态栏显示上次保存时间
+- 草稿快照：给画布存名字，最多 10 个，随时回滚
 
 **样式**
 
 - 界面深 / 浅色主题（`:root` CSS 变量切换），画布与预览固定白底，避免所见与导出不一致
 - 字体（系统 / 黑体 / 宋体 / 楷体 / 圆体等）、字号、字重、行高、字距、对齐、垂直居中
 - 背景：透明 / 纯色 / 双色渐变（可调角度）
-- 圆角、边框、阴影（4 档预设）、透明度、内边距
-- 按钮悬停效果（上浮 / 变暗 / 描边）
+- 圆角、边框、阴影（4 档预设）、透明度、背景模糊（毛玻璃）、内边距
+- 按钮悬停效果（上浮 / 变暗 / 描边）；6 种按钮预设，一键定好底色、边框与圆角
+- 10 套页面主题，一套换整页背景 + 全局字体 + 强调色
+- 我的主题：在预设上改完存成自己的名字，可导出 / 导入 JSON
 
 **动效**
 
@@ -199,12 +236,21 @@ Android edition (canvas on top, module bar at the bottom, properties panel slidi
 - 触发方式：进入页面即播 / 滚动到元素时播；可调时长、延迟、缓动曲线、循环
 - 单个元素「播放看看」即时预览
 
-**模板与导出**
+**模板与页面**
 
-- 6 套模板：空白画布、产品落地页、个人主页、活动报名页、作品集、简易博客（一键套用，可撤销）
+- 10 套模板：空白画布、产品落地页、个人主页、活动报名页、作品集、简易博客、数据看板、新品发布页、定价与报价、关于我们（一键套用，可撤销）
+- 多页面项目：新增、复制、改名、删除页面，每页有自己的画布与设置，页面列表显示每页元素数
+- 可单独加一个 390 宽的手机版页面，导出成独立文件 —— 手工排的手机版比压缩桌面版好看
 - 预览：电脑 / 平板（768）/ 手机 三种宽度实时预览
-- 导出前先弹整屏确认，看到的就是最终文件
+- 「导出整站 ZIP」：把 `index.html`、`page-2.html`… 连同互跳链接一起打包
+
+**导出**
+
+- 导出前自检清单：空文字、图片没选文件或地址、元素跑出画布、页面标题为空
+- 导出前先弹整屏确认，看到的就是最终文件，还能切深色底看对比度
+- 两种导出：正常导出 / 压缩后导出（去空白，通常小 10~20%，打开效果一样）
 - 导出：生成**零依赖**单文件 HTML（内联 CSS + 极简 JS），并按页面设置写入 `meta description`、关键词与社交平台分享卡片信息，双击即用，可直接发给别人
+- 导出后给一条「把网页发到网上」的部署说明
 - 项目另存为 `.json`，随时「打开」继续编辑
 
 ---
@@ -319,7 +365,7 @@ $env:JAVA_HOME        = "C:\path\to\jdk-17"
 $env:ANDROID_SDK_ROOT = "C:\path\to\android-sdk"
 cd android
 powershell -ExecutionPolicy Bypass -File .\build.ps1
-# 产物：android\豆芽HTML编辑器-5.0.0.apk（已签名，可直接安装）
+# 产物：android\豆芽HTML编辑器-6.0.0.apk（已签名，可直接安装）
 ```
 
 说明：
@@ -336,7 +382,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 # 1. 改过 desktop/app 之后，先把前端同步进安卓（编辑器代码只维护这一份）
 node tools/sync-www.mjs
 
-# 2. 生成运行期界面词典（中文版顶栏切中 / 英用它，558 条）
+# 2. 生成运行期界面词典（中文版顶栏切中 / 英用它，1085 条）
 node tools/i18n/make-dict.mjs
 
 # 3. 生成英文资源（已生成并入库，改中文源后需要重跑）
@@ -354,7 +400,7 @@ $env:JAVA_HOME        = "C:\path\to\jdk-17"
 $env:ANDROID_SDK_ROOT = "C:\path\to\android-sdk"
 cd android
 pwsh -File .\build-en.ps1
-# 产物：android\DouyaHtmlStudio-5.0.0-en.apk
+# 产物：android\DouyaHtmlStudio-6.0.0-en.apk
 ```
 
 英文版与中文版的隔离点：Windows 侧 `APP_ID=DouyaHtmlStudioEN`、主程序 `DouyaHtmlStudioEN.exe`、安装目录 `Programs\Douya HTML Studio`、草稿目录 `%LOCALAPPDATA%\DouyaHtmlStudioEN`；Android 侧包名加 `.en`、label 为 `Douya HTML Studio`、导出目录为「下载/Douya HTML Studio」。
@@ -376,7 +422,7 @@ node test.js
 $env:DOUYA_TEST_APP='app-en'; $env:DOUYA_TEST_PORT='8900'; $env:DOUYA_TEST_CJK='1'
 node test.js
 
-# 桌面版 v5.0.0 新功能：33 项（吸附与辅助线标签、30 步历史、保存时间、深色模式、
+# 桌面版 v3.1.0 新功能：33 项（吸附与辅助线标签、30 步历史、保存时间、深色模式、
 #              6 套模板、轮播图、三档预览、导出确认、界面中英切换、Alt 临时关闭吸附）
 node test-v31.js
 
@@ -394,8 +440,21 @@ node mobile-test.js
 $env:DOUYA_TEST_WWW='www-en'; $env:DOUYA_TEST_PORT='8894'; $env:DOUYA_TEST_CJK='1'
 node mobile-test.js
 
-# v5.0.0 新功能：11 项（表格 / 进度条 / 标签、8px 网格吸附、导出 SEO meta）
+# v4.0.0 新功能：11 项（表格 / 进度条 / 标签、8px 网格吸附、导出 SEO meta）
 node test-v4.js
+
+# v5.0.0 新功能：15 项（提示条 / 数据块 / 引用 / 列表、按钮预设、10 套主题、模块搜索、16px 吸附）
+node test-v5.js
+
+# v6.0.0 新功能：21 项（34 模块 / 10 模板、模块分类、多选与对齐、框选、历史面板、
+#              标尺与辅助线、我的主题、草稿快照、多页面与整站 ZIP、压缩导出、导出自检）
+node test-v6.js
+
+# 英文版同理：DOUYA_TEST_APP='app-en'、DOUYA_TEST_CJK='1'，v6 也是 21 项
+
+# 安卓 v6.0.0：6 项（手机视口下分类条隐藏、图表/二维码/选项卡渲染、更多菜单不超屏、
+#              页面弹窗、自检弹窗）
+node v6-mobile-check.js
 
 # 安卓版布局：5 种屏幕（360×640 / 390×844 / 412×915 / 横屏 844×390 / 平板 768×1024）
 node resp-check.js
@@ -432,10 +491,13 @@ pwsh -File shot-installer.ps1 -Exe ..\build-en\dist\Setup.exe `
 
 ## 已知限制
 
+- **固定画布，不是流式布局**：元素绝对定位在 1200 宽画布上，导出时整块等比缩放去适配窄屏，没有「每个元素单独设断点」的编辑器。想要真正的手机版，就在**页面**里新增一个 390 宽的页面自己排 —— 这才算一个诚实的「响应式」答案：它会缩放，但不会重排。
+- **页面就是普通文件**：多页面导出是同一个文件夹里的 `index.html`、`page-2.html`…，链接要在整包打开或上传到服务器后才生效；单独一个 HTML 文件没有可跳转的对象。
+- **没有后端、没有账号、没有 CMS**：导出的是纯静态 HTML，表单模块也不会真的收数据。
 - 画布按 1200px 桌面宽度设计；手机上是等比缩小（默认约 30%）展示，双指可放大到 100% 精修，精细排版建议用桌面版。
-- 单页面，不支持多页面站点、路由和后端；导出的是静态 HTML。
 - Windows 版依赖系统已安装 Edge 或 Chrome（不内置浏览器内核）。
 - APK 自签名，未上架应用商店；部分手机需要手动允许「安装未知来源应用」。
+- 草稿存在程序自带的浏览器配置目录里（`localStorage`），卸载、清站点数据或换机器都会丢 —— 重要的稿子请「另存为项目 `.json`」或存一个草稿快照。
 
 ## 贡献
 

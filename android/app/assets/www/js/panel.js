@@ -195,8 +195,13 @@ function updPos(patch) {
 function buildPanel() {
   var host = $('#sidebarRight');
   if (!host) return;
-  var el = findEl(state.selectedId);
   host.innerHTML = '';
+  /* v6.0.0：多选时显示多选面板（对齐 / 分布 / 成组） */
+  if (window.V6 && V6.multiPanel && state.selectedIds && state.selectedIds.length > 1) {
+    host.appendChild(V6.multiPanel());
+    return;
+  }
+  var el = findEl(state.selectedId);
   host.appendChild(el ? elementPanel(el) : pagePanel());
 }
 
@@ -359,11 +364,14 @@ function elementPanel(el) {
       ? '卡片是一个纯色/渐变容器：先放卡片，再把文字图片叠在它上面（图层顺序在下方调整）。'
       : '形状可作为色块、背景条或分隔线，用圆角可以做成圆形/胶囊。'));
   }
+  /* v6.0.0：新增模块的内容设置由 js/v6-modules.js 提供 */
+  if (window.V6 && V6.contentRows) V6.contentRows(el, contentRows);
   if (contentRows.length) body.appendChild(groupBox('内容', contentRows));
 
   /* --- 文字样式 --- */
   if (el.type === 'text' || el.type === 'button' || el.type === 'icon' || el.type === 'nav' || el.type === 'input' ||
-      el.type === 'alert' || el.type === 'quote' || el.type === 'list') {
+      el.type === 'alert' || el.type === 'quote' || el.type === 'list' ||
+      (window.V6 && V6.textStyle && V6.textStyle(el))) {
     body.appendChild(groupBox('文字与字体', [
       ctlNumber('字号', p.fontSize, function (v) { upd({ fontSize: v }); }, { min: 8, max: 200 }),
       ctlSelect('字重', [
@@ -442,6 +450,8 @@ function elementPanel(el) {
     animRows.push(mk('p', 'hint', '「滚动到它时」适合长页面：用户往下滚动，元素才出现。'));
   }
   body.appendChild(groupBox('动效', animRows));
+  /* v6.0.0：质感预设、动效预设等补充分组 */
+  if (window.V6 && V6.extraGroups) V6.extraGroups(el, body);
 
   /* --- 图层 --- */
   var layerRows = [
@@ -554,6 +564,9 @@ function pagePanel() {
     p.width + ' × ' + pageHeight() + '。</p>';
   body.appendChild(stat);
 
+  /* v6.0.0：多页面站点、草稿快照、我的主题、部署指引 */
+  if (window.V6 && V6.pageGroups) V6.pageGroups(body);
+
   body.appendChild(groupBox('快速开始', [
     ctlButtons([
       { label: svgIcon('layout', 16) + ' 套用模板', wide: true, onClick: function () { switchTab('templates'); } },
@@ -602,6 +615,8 @@ function buildModules() {
     search.addEventListener('input', function () { filterModules(search.value); });
   }
   if (search && search.value) filterModules(search.value);
+  /* v6.0.0：模块分类（全部/布局/内容/数据/交互） */
+  if (window.V6 && V6.afterBuildModules) V6.afterBuildModules();
 }
 
 /* 模块搜索：按模块名或类型过滤，模块多了也能一眼找到 */
@@ -611,8 +626,10 @@ function filterModules(q) {
     var name = String(c.getAttribute('data-name') || '').toLowerCase();
     var type = String(c.getAttribute('data-type') || '').toLowerCase();
     var hit = !s || name.indexOf(s) >= 0 || type.indexOf(s) >= 0;
+    if (hit && window.V6 && V6.matchesCat && !V6.matchesCat(c)) hit = false;
     c.style.display = hit ? '' : 'none';
   });
+  if (window.V6 && V6.afterFilter) V6.afterFilter();
 }
 
 /* ---------- 模板 ---------- */
@@ -645,6 +662,8 @@ function applyTemplate(t) {
   var project = t.build();
   state.project = migrate(project);
   state.selectedId = null;
+  state.selectedIds = [];
+  if (window.V6 && V6.ensurePages) V6.ensurePages(state.project);
   renderPage(); buildPanel(); refreshLayers(); save();
   toast('已套用「' + t.name + '」');
 }
@@ -655,6 +674,7 @@ function layerName(el) {
   var raw = '';
   if (el.type === 'nav') raw = p.brand || '';
   else if (p.text) raw = String(p.text).replace(/<[^>]+>/g, ' ');
+  if (!raw && window.V6 && V6.layerLabel) raw = V6.layerLabel(el) || '';
   if (!raw && el.type === 'image') raw = '图片';
   if (!raw && el.type === 'html') raw = 'HTML 片段';
   raw = raw.replace(/\s+/g, ' ').trim();
@@ -695,6 +715,8 @@ function refreshLayers() {
     item.addEventListener('click', function () { select(el.id); });
     list.appendChild(item);
   });
+  /* v6.0.0：多选高亮、成组缩进、拖拽改层级 */
+  if (window.V6 && V6.afterLayers) V6.afterLayers(list);
 }
 
 /* ---------- 图片选择 ---------- */

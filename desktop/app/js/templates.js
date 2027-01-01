@@ -371,6 +371,89 @@ var TEMPLATES = [
       }));
       return mkProject('新品发布页', els, { minHeight: 940, bgType: 'gradient', bgColor: '#fff7f0', bgColor2: '#ffe3d0', bgAngle: 160, theme: 'sunset', accent: '#c2562a' });
     }
+  },
+  {
+    id: 'pricingPage',
+    name: '定价与报价',
+    desc: '三档价格表 + 客户评价 + 折叠问答 + 页脚',
+    icon: 'pricing',
+    thumbBg: '#eef4ff',
+    build: function () {
+      var els = [];
+      els.push(TE('badge', 88, 64, 150, 32, { text: '价格透明', badgeBg: '#e7f0ff', badgeColor: '#1d5b8f', fontSize: 13 }, A('fadeUp')));
+      els.push(TE('text', 88, 112, 820, 76, {
+        text: '选一档，<br>剩下的交给豆芽', fontSize: 42, fontWeight: 800, color: '#111827', lineHeight: 1.25
+      }, A('fadeUp', 60)));
+      els.push(TE('text', 88, 208, 700, 44, {
+        text: '所有档位都能导出完整 HTML，不加水印，随时可以换。', fontSize: 16, color: '#4b5563'
+      }, A('fadeUp', 120)));
+      els.push(TE('pricing', 88, 280, 1024, 330, {
+        tiers: '基础版|0|永久|1 个页面;常用模块;导出无限制\n专业版|99|每年|10 个页面;全部 34 个模块;优先支持\n团队版|299|每年|不限页面;多人协作;专属顾问',
+        featured: 1, fontSize: 14
+      }, A('fadeUp', 180)));
+      els.push(TE('review', 88, 660, 480, 180, {
+        stars: 5, text: '从打开到发布只花了半个小时，导出就是一个文件。',
+        author: '陈小满', role: '独立设计师', avatarColor: '#1d5b8f', fontSize: 15
+      }, A('fadeUp', 80)));
+      els.push(TE('review', 616, 660, 496, 180, {
+        stars: 5, text: '同事不用装软件，打开网页就能一起改。',
+        author: '周立', role: '市场负责人', avatarColor: '#c2477a', fontSize: 15
+      }, A('fadeUp', 160)));
+      els.push(TE('text', 88, 904, 700, 44, {
+        text: '常见问题', fontSize: 30, fontWeight: 700, color: '#111827'
+      }, A('fadeUp')));
+      els.push(TE('accordion', 88, 956, 1024, 240, {
+        items: '可以商用吗？::可以，导出的网页完全属于你，不加水印也不限制用途。\n换电脑会不会丢？::项目存在浏览器本机，也可以「另存项目」带走文件。\n需要联网吗？::不需要，断网也能编辑和导出。',
+        fontSize: 15
+      }, A('fadeUp', 100)));
+      els.push(TE('footer', 0, 1236, 1200, 96, {
+        brand: '豆芽 Studio', copyright: '© 2027 豆芽 Studio', links: '隐私,条款,联系',
+        bgType: 'color', bgColor: '#f4f8ff', footerColor: '#4b5563', fontSize: 14
+      }));
+      return mkProject('定价与报价', els, { minHeight: 1332, bgType: 'color', bgColor: '#f7faff', theme: 'ocean', accent: '#1d5b8f' });
+    }
+  },
+  {
+    id: 'aboutPage',
+    name: '关于我们',
+    desc: '团队卡 + 时间线 + 三个步骤 + 留言表单',
+    icon: 'team',
+    thumbBg: '#f6f3ff',
+    build: function () {
+      var els = [];
+      els.push(TE('text', 88, 72, 760, 70, {
+        text: '一间小工作室，<br>做了七年网页', fontSize: 40, fontWeight: 800, color: '#1f2937', lineHeight: 1.28
+      }, A('fadeUp')));
+      els.push(TE('text', 88, 172, 720, 44, {
+        text: '人不多，但每个项目都有人从第一版跟到上线。', fontSize: 16, color: '#4b5563'
+      }, A('fadeUp', 100)));
+      els.push(TE('team', 88, 260, 1024, 200, {
+        members: '张三|创始人\n李四|设计\n王五|前端\n赵六|交付', avatarColor: '#5b3d8f', fontSize: 14
+      }, A('fadeUp', 160)));
+      els.push(TE('text', 88, 520, 700, 44, {
+        text: '这些年做过的事', fontSize: 28, fontWeight: 700, color: '#1f2937'
+      }, A('fadeUp')));
+      els.push(TE('timeline', 88, 574, 480, 240, {
+        items: '2019|接下第一个整站项目\n2022|开始只做浏览器里能改的页面\n2025|把编辑器开源出去\n2027|发布豆芽 6.0', fontSize: 14
+      }, A('fadeUp', 80)));
+      els.push(TE('steps', 616, 574, 496, 130, {
+        steps: '聊需求\n出第一版\n改到满意\n上线交付', fontSize: 14
+      }, A('fadeUp', 140)));
+      els.push(TE('quote', 616, 740, 496, 120, {
+        text: '我们不太会做提案，习惯直接把东西做出来给人看。', author: '张三', quoteColor: '#cfc4e8', fontSize: 15
+      }, A('fadeUp', 200)));
+      els.push(TE('text', 88, 900, 700, 44, {
+        text: '想聊聊？留一句话就行', fontSize: 28, fontWeight: 700, color: '#1f2937'
+      }, A('fadeUp')));
+      els.push(TE('form', 88, 954, 480, 300, {
+        fields: '怎么称呼|text\n邮箱|email\n想说的话|textarea', submitText: '发出去', formNote: '工作日内会回复你', fontSize: 14
+      }, A('fadeUp', 80)));
+      els.push(TE('footer', 0, 1290, 1200, 96, {
+        brand: '豆芽 Studio', copyright: '© 2027 豆芽 Studio', links: '作品,团队,联系',
+        bgType: 'color', bgColor: '#f6f3ff', footerColor: '#4b5563', fontSize: 14
+      }));
+      return mkProject('关于我们', els, { minHeight: 1386, bgType: 'color', bgColor: '#fbf9ff', theme: 'grape', accent: '#5b3d8f' });
+    }
   }
 ];
 
@@ -383,5 +466,7 @@ var TEMPLATE_EN = {
   portfolio: { name: 'Portfolio', desc: 'Name banner plus three project cards for showing your work.' },
   blog: { name: 'Simple blog', desc: 'Title, post list and dividers. One page is enough to start.' },
   dashboard: { name: 'Metrics dashboard', desc: 'Stat blocks, progress bars and a table for reporting key numbers.' },
-  launch: { name: 'Product launch', desc: 'Badge, big headline, highlight list and a call-to-action button.' }
+  launch: { name: 'Product launch', desc: 'Badge, big headline, highlight list and a call-to-action button.' },
+  pricingPage: { name: 'Pricing page', desc: 'Three tiers, two testimonials, an FAQ accordion and a footer.' },
+  aboutPage: { name: 'About us', desc: 'Team cards, a timeline, three delivery steps and a contact form.' }
 };

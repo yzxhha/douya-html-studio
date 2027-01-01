@@ -100,14 +100,12 @@ $dir = Split-Path -Parent $Out
 if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir | Out-Null }
 # 圆角处会透出桌面背景，用窗口内部邻近像素把四个角补平（都是纯色区域，看不出接缝）
 $corner = 30
-$topColor = $bmp.GetPixel([int]($w / 2), 14)              # 标题栏颜色
-$leftColor = $bmp.GetPixel(12, [int]($h / 2))             # 左侧深色面板颜色
-$bottomColor = $bmp.GetPixel([int]($w / 2), ($h - 10))    # 底栏颜色
+# 每个角各取「角内 4px」的颜色去补，避免拿错区域的色（左下角是深色面板在缩放窗口时会被替换）
 $fills = @(
-    @(0, 0, $topColor),
-    @(($w - $corner), 0, $topColor),
-    @(0, ($h - $corner), $leftColor),
-    @(($w - $corner), ($h - $corner), $bottomColor)
+    @(0, 0, $bmp.GetPixel(($corner + 4), ($corner + 4))),
+    @(($w - $corner), 0, $bmp.GetPixel(($w - $corner - 4), ($corner + 4))),
+    @(0, ($h - $corner), $bmp.GetPixel(($corner + 4), ($h - $corner - 4))),
+    @(($w - $corner), ($h - $corner), $bmp.GetPixel(($w - $corner - 4), ($h - $corner - 4)))
 )
 foreach ($f in $fills) {
     $brush = New-Object System.Drawing.SolidBrush $f[2]

@@ -81,11 +81,25 @@ function svgIcon(name, size) {
   var d = ICON_PATHS[name] || ICON_PATHS.artboard;
   return '<svg class="ic" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + d + '</svg>';
 }
+/* v6.0.0: icons added by the icon library are merged in here (shared by modules and toolbar buttons) */
+if (window.V6 && V6.icons) {
+  Object.keys(V6.icons).forEach(function (k) {
+    if (!ICON_PATHS[k]) ICON_PATHS[k] = V6.icons[k];
+  });
+}
 
 /* ---------- Changelog (collapsible block in the help dialog, shared by desktop and mobile) ---------- */
 /* single source of the version number: change it here only; meta, status bar and guide all read it */
-var APP_VERSION = '5.0.0';
+var APP_VERSION = '6.0.0';
 
+var CHANGELOG_V60 = [
+  '15 new modules — chart, code block, tabs, accordion, countdown, testimonial, pricing table, team, steps, form, QR code, timeline, footer, back to top, icon library — bringing the total to 34',
+  'Editor: marquee and multi-select, align and distribute, grouping, drag layers to reorder, a history panel, rulers and guides, zoom shortcuts',
+  'Visual: save your own themes on top of the 10 built-in ones and import or export them, texture presets, motion presets, dark preview, an icon library with 80+ icons',
+  'Export: a multi-page site as one ZIP, HTML minification, a pre-export self-check, save and open project files, draft snapshots, a publishing guide',
+  'Paste or drop an image straight onto the canvas; it is embedded as data, so the export is still a single file',
+  '30-step undo, dark UI, carousel, tablet preview, Chinese/English switch, SEO fields — all 19 original modules are still here'
+];
 var CHANGELOG_V50 = [
   'Four new modules: notice bar, stat block, quote and list. Nineteen in total, still one dependency-free file on export',
   'Buttons now come in six presets: solid, outline, soft, ghost, text link and pill. One click sets colour and radius together',
@@ -104,7 +118,7 @@ var CHANGELOG_V31 = [
   'The interface switches between Chinese and English on the fly (dictionary in js/i18n-dict.js) without touching canvas content or export output',
   'The status bar shows the time of the last autosave'
 ];
-var CHANGELOG_V3 = CHANGELOG_V50.slice();
+var CHANGELOG_V3 = CHANGELOG_V60.slice();
 
 function buildChangelog() {
   var log = document.createElement('details');
@@ -277,6 +291,13 @@ var TYPE_META = {
   divider: { icon: 'divider', name: 'Divider' },
   html: { icon: 'html', name: 'HTML code' }
 };
+/* v6.0.0: merge the new modules (defined in js/v6-modules.js) */
+if (window.V6 && V6.modules) {
+  V6.modules.forEach(function (m) {
+    MODULES.push({ type: m.type, icon: m.icon, name: m.name });
+    TYPE_META[m.type] = { icon: m.icon, name: m.name };
+  });
+}
 var FLEX_TYPES = { text: 1, button: 1, icon: 1, input: 1, nav: 1 };
 
 /* ---------- runtime styles (shared by preview and export, so WYSIWYG holds) ---------- */
@@ -342,6 +363,8 @@ var RUNTIME_CSS = [
   '.da-anim-on .da-el[data-trigger="scroll"].da-in{opacity:1}',
   '.da-anim-on .da-el[data-trigger="load"],.da-anim-on .da-el[data-trigger="scroll"].da-in,.da-anim-on .da-el[data-trigger="click"].da-clicked,.da-anim-on .da-el[data-trigger="hover"]:hover{animation-name:var(--da-name);animation-duration:var(--da-dur,700ms);animation-delay:var(--da-delay,0ms);animation-timing-function:var(--da-ease,ease);animation-fill-mode:both;animation-iteration-count:var(--da-iter,1)}'
 ].join('\n');
+/* v6.0.0: runtime styles for the new modules are appended here, shared by the editor and the export */
+if (window.V6 && V6.css) RUNTIME_CSS += '\n' + V6.css;
 
 function injectRuntimeCss() {
   var st = document.createElement('style');
@@ -354,6 +377,7 @@ function injectRuntimeCss() {
 var state = {
   project: null,
   selectedId: null,
+  selectedIds: [],
   zoom: 1,
   grid: false,
   gridStep: 8,
@@ -372,7 +396,7 @@ function baseProps() {
     color: '#111827', fontSize: 16, fontWeight: 400, lineHeight: 1.5, letterSpacing: 0,
     fontFamily: 'system', align: 'left', valign: 'top',
     radius: 0, borderWidth: 0, borderColor: '#e5e7eb', shadow: 'none', opacity: 1, padding: 0,
-    btnStyle: 'solid'
+    btnStyle: 'solid', blur: 0
   };
 }
 function defaultAnim() {
@@ -472,6 +496,14 @@ function createElement(type, x, y) {
     default:
       p.text = 'Text';
   }
+  /* v6.0.0: default size and props for the new modules live in js/v6-modules.js */
+  if (window.V6 && V6.create && V6.create[type]) {
+    var v6out = V6.create[type](p, pageAccent());
+    if (v6out) {
+      if (v6out.size) size = v6out.size;
+      if (v6out.props) p = v6out.props;
+    }
+  }
   var maxZ = 0;
   state.project.elements.forEach(function (e) { maxZ = Math.max(maxZ, e.z || 0); });
   return {
@@ -547,6 +579,14 @@ function applyStyles(node, el) {
   s.alignItems = p.valign === 'center' ? 'center' : (p.valign === 'bottom' ? 'flex-end' : 'flex-start');
   s.justifyContent = 'flex-start';
   s.overflow = (el.type === 'image' || el.type === 'video') ? 'hidden' : 'visible';
+  /* v6.0.0: backdrop blur behind the glass texture (carried into the export too) */
+  if (p.blur) {
+    s.backdropFilter = 'blur(' + p.blur + 'px)';
+    s.webkitBackdropFilter = 'blur(' + p.blur + 'px)';
+  } else {
+    s.backdropFilter = '';
+    s.webkitBackdropFilter = '';
+  }
   s.cursor = (el.locked ? 'not-allowed' : '');
 }
 
@@ -665,6 +705,11 @@ function buildInner(node, el, opts) {
       html = '<div style="width:100%' + (opts.export ? '' : ';pointer-events:none') + '">' + (p.code || '') + '</div>';
       break;
     default:
+      /* v6.0.0: rendering for the new modules is delegated to js/v6-modules.js */
+      if (window.V6 && V6.build && V6.build[el.type]) {
+        V6.build[el.type](node, el, opts);
+        return;
+      }
       html = '';
   }
   node.innerHTML = html;
@@ -869,7 +914,7 @@ function pushHistory(tag) {
   var now = Date.now();
   if (tag && lastHistory.tag === tag && (now - lastHistory.time) < 900) { lastHistory.time = now; return; }
   lastHistory = { tag: tag || null, time: now };
-  hist.undo.push(JSON.stringify(state.project));
+  hist.undo.push({ snap: JSON.stringify(state.project), label: tag || '', t: now });
   if (hist.undo.length > 30) hist.undo.shift();  /* 30 steps is plenty, and long editing sessions stop growing memory */
   hist.redo.length = 0;
   updateHistoryButtons();
@@ -878,18 +923,21 @@ function updateHistoryButtons() {
   var u = $('#btnUndo'), r = $('#btnRedo');
   if (u) u.disabled = hist.undo.length === 0;
   if (r) r.disabled = hist.redo.length === 0;
+  if (window.V6 && V6.onHistoryChange) V6.onHistoryChange();
 }
 function undo() {
   if (!hist.undo.length) return;
-  hist.redo.push(JSON.stringify(state.project));
-  state.project = JSON.parse(hist.undo.pop());
+  var cur = hist.undo.pop();
+  hist.redo.push({ snap: JSON.stringify(state.project), label: cur.label, t: Date.now() });
+  state.project = JSON.parse(cur.snap);
   afterHistory();
   toast('Undone');
 }
 function redo() {
   if (!hist.redo.length) return;
-  hist.undo.push(JSON.stringify(state.project));
-  state.project = JSON.parse(hist.redo.pop());
+  var cur = hist.redo.pop();
+  hist.undo.push({ snap: JSON.stringify(state.project), label: cur.label, t: Date.now() });
+  state.project = JSON.parse(cur.snap);
   afterHistory();
   toast('Redone');
 }
@@ -906,6 +954,8 @@ function afterHistory() {
 /* ---------- selection ---------- */
 function select(id) {
   state.selectedId = id || null;
+  state.selectedIds = id ? [id] : [];
+  if (window.V6 && V6.clearRings) V6.clearRings();
   updateSelectionUI();
   buildPanel();
   refreshLayers();

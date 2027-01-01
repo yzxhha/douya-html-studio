@@ -183,7 +183,9 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
     return { cls: m.className, btns, hasPreview: !!(f && f.contentDocument && f.contentDocument.querySelector('.da-page')) };
   });
   ok('导出前先弹整屏预览', /export-confirm/.test(conf.cls) && conf.hasPreview, JSON.stringify(conf));
-  ok('确认弹窗有「返回编辑 / 确认导出」', conf.btns.length === 2, conf.btns.join(' / '));
+  ok('确认弹窗有「返回编辑 / 压缩后导出 / 确认导出」',
+    conf.btns.length === 3 && conf.btns.some(t => /back|返回|编辑/i.test(t)) && conf.btns.some(t => /minif|压缩/i.test(t)),
+    conf.btns.join(' / '));
 
   // 点「确认导出」应触发下载并关闭弹窗
   const dlDir = path.join(__dirname, 'tmp-download');

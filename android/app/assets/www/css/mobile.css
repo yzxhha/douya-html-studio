@@ -40,6 +40,7 @@ html.mobile-ui button,html.mobile-ui .module-card,html.mobile-ui .template-card{
 
   /* 模块条：横向滚动，图标用 SVG，卡片由内容撑开不再强制等高 */
   .module-search-wrap{display:none}
+  .module-cats{display:none}
   .module-grid{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
   .module-grid::-webkit-scrollbar{display:none}
   .module-card{flex:0 0 72px;min-height:62px;height:auto;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px}

@@ -6,7 +6,7 @@
 
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 ![platform](https://img.shields.io/badge/platform-Windows%20%7C%20Android-blue)
-[![release](https://img.shields.io/badge/release-v5.0.0-2d5f3f)](https://github.com/yzxhha/douya-html-studio/releases/latest)
+[![release](https://img.shields.io/badge/release-v6.0.0-2d5f3f)](https://github.com/yzxhha/douya-html-studio/releases/latest)
 
 ![Douya HTML Studio on Windows](docs/screenshots/en-desktop-editor.png)
 
@@ -22,8 +22,8 @@ Grab a build from [Releases](https://github.com/yzxhha/douya-html-studio/release
 
 | Platform | English | 中文 |
 | --- | --- | --- |
-| Windows 10 / 11 | [Douya HTML Studio v5.0.0 Setup](https://github.com/yzxhha/douya-html-studio/releases/download/v5.0.0/douya-html-studio-5.0.0-en-windows-setup.exe) | [豆芽HTML编辑器 v5.0.0 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v5.0.0/douya-html-studio-5.0.0-windows-setup.exe) |
-| Android 7.0+ | [Douya HTML Studio v5.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v5.0.0/douya-html-studio-5.0.0-en-android.apk) | [豆芽HTML编辑器 v5.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v5.0.0/douya-html-studio-5.0.0-android.apk) |
+| Windows 10 / 11 | [Douya HTML Studio v6.0.0 Setup](https://github.com/yzxhha/douya-html-studio/releases/download/v6.0.0/douya-html-studio-6.0.0-en-windows-setup.exe) | [豆芽HTML编辑器 v6.0.0 安装程序](https://github.com/yzxhha/douya-html-studio/releases/download/v6.0.0/douya-html-studio-6.0.0-windows-setup.exe) |
+| Android 7.0+ | [Douya HTML Studio v6.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v6.0.0/douya-html-studio-6.0.0-en-android.apk) | [豆芽HTML编辑器 v6.0.0 APK](https://github.com/yzxhha/douya-html-studio/releases/download/v6.0.0/douya-html-studio-6.0.0-android.apk) |
 
 The English edition is a **separate app**, not a skin: different program name, its own install folder and its own drafts, and on Android a different package (`com.douya.htmlstudio.en`), so both can live on the same machine without touching each other's files. The Chinese Windows build can also flip its own interface to English from the top bar, but that only relabels the editor — your page content is never translated, and the exported file stays byte-identical.
 
@@ -34,8 +34,8 @@ The English edition is a **separate app**, not a skin: different program name, i
 ## Quick start
 
 1. **Install** — run the setup (or sideload the APK). On Windows it installs per-user, no admin rights.
-2. **Pick a starting point** — the app opens with a demo page on the canvas; apply one of the six templates, or drop modules from the left panel onto the canvas and double-click any text to type over it.
-3. **Export** — click **Export page**. You get a full-screen check first (desktop / tablet / phone widths), then the file lands in your Downloads folder on Windows, or `Download/Douya HTML Studio` on Android.
+2. **Pick a starting point** — the app opens with a demo page on the canvas; apply one of the ten templates, or drop modules from the left panel onto the canvas and double-click any text to type over it.
+3. **Export** — click **Export page**. You get a self-check list plus a full-screen look at the real file (desktop / tablet / phone widths), then the file lands in your Downloads folder on Windows, or `Download/Douya HTML Studio` on Android. Need several pages or a slimmer file? **Pages → Export whole site (ZIP)** and **Export compressed** are one click away.
 
 That's the whole loop. The in-app **Guide** button walks through the first five steps, and a collapsible *What's new* block sits at the bottom of it.
 
@@ -44,23 +44,28 @@ That's the whole loop. The in-app **Guide** button walks through the first five 
 ## Features
 
 **Editing**
-- 19 module types: heading, paragraph, button, image, card, shape, input, navbar, icon, carousel, table, progress bar, badge, notice bar, stat block, quote, list, divider, raw HTML snippet
-- Search box above the module library, so nineteen modules are still one keystroke away
+- 34 module types: heading, paragraph, button, image, card, shape, input, navbar, icon, carousel, table, progress bar, badge, notice bar, stat block, quote, list, divider, raw HTML snippet, plus chart, pricing table, tabs, accordion, countdown, testimonial, team, steps, form, QR code, timeline, footer, back-to-top, icon library and code block
+- Module library split into categories (All / Layout / Content / Data / Interactive) with a search box, so thirty-four modules are still one keystroke away
 - Grid snapping with a selectable 4 / 8 / 16 px step
 - Drag to place with snap guides; lines appear within 5 px of the page centre or the thirds, and the guide names what it locked onto ("Centre", "Thirds"); hold <kbd>Alt</kbd> to drag freely
+- Rulers along the top and left edge, plus guides you drag out of them and drop anywhere on the canvas (toggle the rulers off if you want the space back)
 - Arrow keys nudge by 1 px, 8 resize handles (on touch only the corners — they hide when an element is too small to grab)
-- Double-click to edit text in place (`contenteditable`, WYSIWYG)
-- Layers panel: rename, show/hide, lock, reorder
+- Double-click to edit text in place (`contenteditable`, WYSIWYG); paste an image from the clipboard straight onto the canvas
+- Select several elements — <kbd>Shift</kbd>+click, or drag a marquee on empty canvas — then align them (left / centre / right / top / middle / bottom), distribute them evenly, group them or move them as one
+- Layers panel: rename, show/hide, lock, reorder, drag a row to restack; multi-select works there too
+- History panel that lists the last steps by name ("Added chart", "Moved button") and lets you jump back to any of them, on top of a 30-step undo stack
 - Undo/redo capped at 30 steps, duplicate, delete, clear
 - Autosave to `localStorage` after every change, with the time of the last save in the status bar
+- Snapshots: save the current canvas under a name, keep up to 10, restore any of them later
 
 **Styling**
 - Light and dark editor themes (`:root` CSS variables); the canvas and the preview stay white, because what you see is what you export
 - Font family, size, weight, line height, letter spacing, horizontal/vertical alignment
 - Background: transparent, solid, or two-stop gradient with angle
-- Radius, border, shadow presets, opacity, padding
+- Radius, border, shadow presets, blur, opacity, padding
 - Six button presets — solid, outline, soft, ghost, text link and pill — that set colour, border and radius in one click
 - Ten page themes (Forest green, Deep ocean, Sunset orange, Ink black, Paper beige, Sakura pink, Mint teal, Grape purple, Desert sand, Night navy): each swaps the page background, the global font and the accent colour
+- **My themes**: tweak a theme, save it with your own name, and it joins the gallery next to the built-ins; export them as JSON and import them on another machine
 - The accent colour is written into the exported page as `--da-accent`, and new buttons, progress bars and badges inherit it, so one page keeps one colour voice
 - Button hover effects (lift / darken / outline)
 
@@ -69,12 +74,24 @@ That's the whole loop. The in-app **Guide** button walks through the first five 
 - Trigger on page load or when scrolled into view; duration, delay, easing and loop are adjustable
 - Per-element **Play** preview without leaving the canvas
 
-**Templates & export**
-- 8 built-in templates: blank canvas, product landing page, personal profile, event signup, portfolio, simple blog, metrics dashboard, product launch
+**Templates & pages**
+- 10 built-in templates: blank canvas, product landing page, personal profile, event signup, portfolio, simple blog, metrics dashboard, product launch, pricing page, about page
+- Multi-page project: add, duplicate, rename and delete pages, each with its own canvas and settings; the page list shows every page with its element count
+- Add a dedicated 390 px phone page and export it as its own file — hand-tuned mobile beats a squeezed desktop layout
 - Preview at desktop / tablet (768 px) / phone widths
-- Confirm screen before exporting: the real exported page, full screen, in the width you pick
+- Export the whole site as a ZIP (`index.html`, `page-2.html`, …) with the page links already wired up
+
+**Export**
+- A self-check list before the export happens: empty text, images without a file or URL, elements hanging off the canvas, a blank page title
+- Confirm screen showing the real exported page, full screen, in the width you pick, with a dark-canvas switch to check contrast
+- Two ways out: **Export page** or **Export compressed** (whitespace stripped, typically 10–20 % smaller, opens the same)
 - Export to a dependency-free single-file HTML (inline CSS plus minimal JS), with `meta description`, `keywords` and Open Graph tags taken from the page settings
+- A deploy note after export (where to upload the file: GitHub Pages, Netlify, a folder on your own server)
 - Save the project as `.json` and reopen it later
+
+| Pricing template: price table, testimonials, accordion — module categories on the left, rulers on the canvas | Pages: add a 390 px phone page, or export the whole site as a ZIP |
+| --- | --- |
+| ![Pricing template and module categories](docs/screenshots/en-desktop-v6.png) | ![Pages dialog](docs/screenshots/en-desktop-pages.png) |
 
 | Dark editor theme (canvas stays white) | Confirm export, tablet width |
 | --- | --- |
@@ -151,7 +168,7 @@ $env:JAVA_HOME        = "C:\path\to\jdk-17"
 $env:ANDROID_SDK_ROOT = "C:\path\to\android-sdk"   # needs platforms;android-34 + build-tools;34.0.0
 cd android
 pwsh -File .\build.ps1
-# -> android\豆芽HTML编辑器-5.0.0.apk (signed, installable)
+# -> android\豆芽HTML编辑器-6.0.0.apk (signed, installable)
 ```
 
 Notes:
@@ -164,7 +181,7 @@ Notes:
 
 `tools/i18n/raw-zh.json` is the Chinese inventory, `en-1.tsv` / `en-2.tsv` / `extra-zh-en.json` hold the per-string translations, and `make-en.mjs` replaces whole literals (JS strings, template strings, HTML text nodes and attributes, CSS/Python comments) — never regex-substituting inside sentences.
 
-The editor's own interface can also switch between Chinese and English at runtime. That dictionary (`desktop/app/js/i18n-dict.js`, 558 strings) is generated by `make-dict.mjs` from the same translation files, so both mechanisms stay in sync; it only rewrites text nodes and `title` / `placeholder` / `aria-label`, never the canvas, and it is emptied out in the English build where the source text is already English.
+The editor's own interface can also switch between Chinese and English at runtime. That dictionary (`desktop/app/js/i18n-dict.js`, 1,085 strings) is generated by `make-dict.mjs` from the same translation files, so both mechanisms stay in sync; it only rewrites text nodes and `title` / `placeholder` / `aria-label`, never the canvas, and it is emptied out in the English build where the source text is already English.
 
 ```powershell
 node tools/sync-www.mjs        # desktop/app -> android/app/assets/www (one copy of the editor)
@@ -194,12 +211,14 @@ node test-v31.js                 # 27 checks: same feature set against the Engli
 $env:DOUYA_TEST_PORT='8902'
 node test-v4.js                  # 11 checks: table / progress bar / badge modules, 8 px grid snapping, export SEO meta
 node test-v5.js                  # 15 checks: notice/stat/quote/list modules, button presets, ten page themes, module search, 16 px snapping
+node test-v6.js                  # 21 checks: 34 modules / 10 templates, module categories, multi-select + align, marquee, history panel, rulers and guides, my themes, snapshots, multi-page + site ZIP, compressed export, self-check
 
 cd ..\..\android\test ; npm install
 node mobile-test.js              # 21 checks: touch add, drawer, drag, handle policy, native export bridge, back key, reload
 $env:DOUYA_TEST_WWW='www-en'; $env:DOUYA_TEST_PORT='8894'; $env:DOUYA_TEST_CJK='1'
 node mobile-test.js              # 22 checks: same + "no Chinese left in the UI"
 
+node v6-mobile-check.js          # 6 checks: v6 chrome on a phone viewport — categories hidden, chart/QR/tabs render, More menu fits, pages dialog, self-check
 node resp-check.js               # layout across 5 screen sizes
 ```
 
@@ -231,10 +250,13 @@ Front-end internals, for anyone changing the code:
 
 ## Known limitations
 
+- **Fixed canvas, not fluid layout.** Elements are absolutely positioned on a 1200 px canvas and the export scales that block to fit narrower screens. There is no per-element breakpoint editor; for a real phone layout, add a 390 px page under **Pages** and build it by hand. That is the honest answer to "is it responsive?" — it adapts by scaling, it does not reflow.
+- **Pages are plain files.** A multi-page export is `index.html`, `page-2.html`, … in one folder, so the links work once the folder is opened together or uploaded to a host. A single exported page on its own has nothing to link to.
+- **No backend, no accounts, no CMS.** Static HTML only; nothing to log into and nothing that stores submissions from the form module.
 - The canvas is designed at 1200 px desktop width. On a phone it is scaled down (~30% by default) with pinch-zoom up to 100%; fine-grained layout is better on desktop.
-- Single page only — no multi-page sites, routing or backend. The export is static HTML.
 - The Windows build relies on an installed Edge or Chrome; it does not bundle a browser engine.
 - The APK is self-signed and not on any store; some devices need the "install unknown apps" permission.
+- Drafts live in the app's own browser profile (`localStorage`). Uninstalling, clearing site data or switching machines loses them — save the project as `.json` or take a snapshot if it matters.
 
 ## Contributing
 
@@ -249,6 +271,19 @@ If a translation reads awkwardly in your language, open an issue with the string
 ---
 
 ## What's new
+
+**v6.0.0 — thirty-four modules, real multi-page sites, and a canvas you can measure.**
+
+- **Fifteen new modules.** Chart (inline SVG drawn from your own numbers), pricing table, tabs, accordion, countdown, testimonial, team, steps, form, QR code, timeline, footer, back-to-top, icon library and code block. Thirty-four types in total, and the export is still one dependency-free file — the chart is SVG, the QR code is a real Version-3 matrix generated in the browser, and tabs/accordions are CSS-only.
+- **A module library you can navigate.** Modules are grouped into All / Layout / Content / Data / Interactive, with a search box across all thirty-four.
+- **Multi-select and layout tools.** Shift+click elements or drag a marquee across empty canvas, then align (left, centre, right, top, middle, bottom), distribute evenly, group with <kbd>Ctrl</kbd>+<kbd>G</kbd>, or copy and paste the whole selection. In the layers panel you can drag a row to restack it.
+- **History you can see.** A panel lists the recent steps by name ("Added chart", "Moved button") and jumps back to any of them; it is the same 30-step stack, and the status bar shows how many steps you can undo. A shortcuts sheet in the **More** menu lists every key binding.
+- **Rulers and guides.** Drag a guide out of the top or left ruler and drop it where you want it; elements snap to it, and a double-click deletes it. Rulers can be turned off in **More** when you want the space.
+- **Snapshots.** Save the current canvas under a name, up to ten of them, and roll back when an experiment goes wrong.
+- **My themes.** Restyle a built-in theme, save it with your own name, and it appears next to the ten presets; export the set as JSON and import it elsewhere.
+- **Multi-page projects.** Add, duplicate, rename and delete pages, each with its own canvas; add a dedicated 390 px page for phones, and export the whole site as a ZIP (`index.html`, `page-2.html`, …) with the links already wired.
+- **Export, tightened.** A self-check list catches empty text, images with no file or URL, elements hanging off the canvas and a blank page title; a compressed option strips the whitespace (10–20 % smaller, opens the same); the confirm screen can switch the canvas to dark so you can check contrast; and a short deploy note tells you where the file can go.
+- **Two more templates** — Pricing page (three tiers, testimonials, FAQ accordion) and About page (team, timeline, steps, contact form) — ten in total.
 
 **v5.0.0 — four more modules, ten page themes, and buttons that fit the job.**
 
@@ -273,7 +308,7 @@ If a translation reads awkwardly in your language, open an issue with the string
 - **Snapping tells you what it snapped to.** Guides still appear at 5 px, and now carry a label: `Centre` when edges or the midpoint lock onto the page centre line, `Thirds` for the 1/3 and 2/3 lines. Hold `Alt` while dragging to ignore snapping entirely.
 - **Carousel module, still zero-JS in the export.** Slides are one line of text each (up to 6), laid out with CSS scroll-snap; the only script is a 90 ms debounced dot indicator. No library, no images to host.
 - **Tablet preview and an export confirmation step.** Preview switches between desktop, 768 px tablet and phone widths, and **Export page** now opens the real exported document full-screen first — check it, then save.
-- **The Chinese build can switch its own interface to English** from the top bar (558-string runtime dictionary, generated from the same translation files as the English edition). Page content and the exported HTML are never touched; the English edition stays a separate app.
+- **The Chinese build can switch its own interface to English** from the top bar (1,085-string runtime dictionary, generated from the same translation files as the English edition). Page content and the exported HTML are never touched; the English edition stays a separate app.
 
 **v3.0.0 — visual refactor, zero functional change.** Same features, same interactions, same exported HTML as v2.0.0; the app chrome was rebuilt: no glow shadows or decorative gradients (hierarchy comes from 1px borders and lightness steps), one consistent inline SVG icon set instead of emoji, 8 px scrollbar gutters so the layout never shifts sideways, cards that size to their content, neutral surfaces with a single deep-green accent (`#2D5F3F`), no nested cards or decorative pill badges, left-aligned text, and a 6 / 12 / 50 % radius scale.
 

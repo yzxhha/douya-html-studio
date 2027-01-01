@@ -195,8 +195,13 @@ function updPos(patch) {
 function buildPanel() {
   var host = $('#sidebarRight');
   if (!host) return;
-  var el = findEl(state.selectedId);
   host.innerHTML = '';
+  /* v6.0.0: multi-select panel (align / distribute / group) */
+  if (window.V6 && V6.multiPanel && state.selectedIds && state.selectedIds.length > 1) {
+    host.appendChild(V6.multiPanel());
+    return;
+  }
+  var el = findEl(state.selectedId);
   host.appendChild(el ? elementPanel(el) : pagePanel());
 }
 
@@ -359,11 +364,14 @@ function elementPanel(el) {
       ? 'A card is a solid or gradient container: add the card first, then layer text and images on top (adjust layer order below).'
       : 'A shape works as a color block, background bar or divider; use radius for circles and pills.'));
   }
+  /* v6.0.0: content settings for the new modules come from js/v6-modules.js */
+  if (window.V6 && V6.contentRows) V6.contentRows(el, contentRows);
   if (contentRows.length) body.appendChild(groupBox('Content', contentRows));
 
   /* --- text styles --- */
   if (el.type === 'text' || el.type === 'button' || el.type === 'icon' || el.type === 'nav' || el.type === 'input' ||
-      el.type === 'alert' || el.type === 'quote' || el.type === 'list') {
+      el.type === 'alert' || el.type === 'quote' || el.type === 'list' ||
+      (window.V6 && V6.textStyle && V6.textStyle(el))) {
     body.appendChild(groupBox('Text and font', [
       ctlNumber('Size', p.fontSize, function (v) { upd({ fontSize: v }); }, { min: 8, max: 200 }),
       ctlSelect('Weight', [
@@ -442,6 +450,8 @@ function elementPanel(el) {
     animRows.push(mk('p', 'hint', 'When scrolled into view suits long pages: the element appears as the user scrolls.'));
   }
   body.appendChild(groupBox('Animation', animRows));
+  /* v6.0.0: extra groups such as texture and motion presets */
+  if (window.V6 && V6.extraGroups) V6.extraGroups(el, body);
 
   /* --- layers --- */
   var layerRows = [
@@ -554,6 +564,9 @@ function pagePanel() {
     p.width + ' × ' + pageHeight() + '.</p>';
   body.appendChild(stat);
 
+  /* v6.0.0: multi-page site, draft snapshots, my themes, publishing guide */
+  if (window.V6 && V6.pageGroups) V6.pageGroups(body);
+
   body.appendChild(groupBox('Quick start', [
     ctlButtons([
       { label: svgIcon('layout', 16) + ' Apply template', wide: true, onClick: function () { switchTab('templates'); } },
@@ -602,6 +615,8 @@ function buildModules() {
     search.addEventListener('input', function () { filterModules(search.value); });
   }
   if (search && search.value) filterModules(search.value);
+  /* v6.0.0: module categories (all / layout / content / data / interactive) */
+  if (window.V6 && V6.afterBuildModules) V6.afterBuildModules();
 }
 
 /* Module search: filter by name or type, so a long list is still quick to scan */
@@ -611,8 +626,10 @@ function filterModules(q) {
     var name = String(c.getAttribute('data-name') || '').toLowerCase();
     var type = String(c.getAttribute('data-type') || '').toLowerCase();
     var hit = !s || name.indexOf(s) >= 0 || type.indexOf(s) >= 0;
+    if (hit && window.V6 && V6.matchesCat && !V6.matchesCat(c)) hit = false;
     c.style.display = hit ? '' : 'none';
   });
+  if (window.V6 && V6.afterFilter) V6.afterFilter();
 }
 
 /* ---------- templates ---------- */
@@ -645,6 +662,8 @@ function applyTemplate(t) {
   var project = t.build();
   state.project = migrate(project);
   state.selectedId = null;
+  state.selectedIds = [];
+  if (window.V6 && V6.ensurePages) V6.ensurePages(state.project);
   renderPage(); buildPanel(); refreshLayers(); save();
   toast('Applied: ' + t.name );
 }
@@ -655,6 +674,7 @@ function layerName(el) {
   var raw = '';
   if (el.type === 'nav') raw = p.brand || '';
   else if (p.text) raw = String(p.text).replace(/<[^>]+>/g, ' ');
+  if (!raw && window.V6 && V6.layerLabel) raw = V6.layerLabel(el) || '';
   if (!raw && el.type === 'image') raw = 'Image';
   if (!raw && el.type === 'html') raw = 'HTML snippet';
   raw = raw.replace(/\s+/g, ' ').trim();
@@ -695,6 +715,8 @@ function refreshLayers() {
     item.addEventListener('click', function () { select(el.id); });
     list.appendChild(item);
   });
+  /* v6.0.0: multi-select highlight, grouped indent, drag to reorder */
+  if (window.V6 && V6.afterLayers) V6.afterLayers(list);
 }
 
 /* ---------- image picker ---------- */
